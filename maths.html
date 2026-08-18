@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ICAS Mathematics Practice, Year 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12101F;
+    --panel:#1D1A33;
+    --panel-2:#272242;
+    --line:#403A66;
+    --paper:#ECEAF5;
+    --muted:#9C95BF;
+    --signal:#F2B33D;
+    --signal-dim:#7A5A16;
+    --warn:#FF7B72;
+    --amber:#7DD3FC;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:17px;
+    line-height:1.55;
+    min-height:100vh;
+    padding:0 0 env(safe-area-inset-bottom);
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:20px 18px 64px}
+
+  /* ---------- masthead ---------- */
+  .masthead{
+    display:flex;align-items:baseline;gap:12px;
+    padding:14px 0 18px;border-bottom:1px solid var(--line);margin-bottom:26px;
+  }
+  .masthead .mark{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;
+    color:var(--signal);text-transform:uppercase;
+  }
+  .masthead .sub{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;color:var(--muted);
+    margin-left:auto;
+  }
+
+  h1{
+    font-family:"Space Grotesk",sans-serif;font-weight:700;
+    font-size:clamp(30px,7vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;
+  }
+  h2{
+    font-family:"Space Grotesk",sans-serif;font-weight:700;
+    font-size:clamp(22px,5vw,30px);line-height:1.15;letter-spacing:-.01em;margin:0 0 8px;
+  }
+  .lede{color:var(--muted);margin:0 0 28px;max-width:52ch}
+
+  /* ---------- set cards ---------- */
+  .sets{display:grid;gap:14px}
+  .setcard{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;text-align:left;width:100%;color:inherit;font:inherit;cursor:pointer;
+    display:block;transition:border-color .15s ease, transform .1s ease, background .15s ease;
+  }
+  .setcard:hover{border-color:var(--signal);background:var(--panel-2)}
+  .setcard:active{transform:scale(.995)}
+  .setcard .eyebrow{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--signal);margin-bottom:8px;
+  }
+  .setcard .title{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:21px;margin-bottom:6px}
+  .setcard .meta{color:var(--muted);font-size:15px}
+
+  .note{
+    margin-top:26px;padding:16px 18px;border-left:3px solid var(--signal-dim);
+    background:var(--panel);border-radius:0 10px 10px 0;color:var(--muted);font-size:15px;
+  }
+
+  /* ---------- instrument strip ---------- */
+  .strip{display:flex;gap:3px;margin-bottom:8px;flex-wrap:wrap}
+  .tick{height:6px;flex:1 1 6px;min-width:5px;background:var(--line);border-radius:2px}
+  .tick.done{background:var(--signal-dim)}
+  .tick.here{background:var(--signal)}
+  .stripmeta{
+    display:flex;justify-content:space-between;
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;color:var(--muted);
+    margin-bottom:22px;
+  }
+
+  /* ---------- question ---------- */
+  .qnum{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;
+    color:var(--signal);text-transform:uppercase;margin-bottom:10px;
+  }
+  .qtext{font-size:19px;line-height:1.5;margin:0 0 18px;font-weight:500}
+  .qtext p{margin:0 0 12px}
+  .qtext ul{margin:0 0 12px;padding-left:20px;color:var(--paper)}
+  .qtext li{margin-bottom:4px}
+
+  .readout{
+    border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 20px;
+    background:var(--panel);
+  }
+  table{width:100%;border-collapse:collapse;font-family:"IBM Plex Mono",monospace;font-size:14px}
+  thead th{
+    background:var(--panel-2);color:var(--signal);text-align:left;padding:10px 12px;
+    font-weight:500;letter-spacing:.05em;font-size:12px;text-transform:uppercase;
+    border-bottom:1px solid var(--line);
+  }
+  tbody td{padding:9px 12px;border-bottom:1px solid rgba(39,70,90,.5);color:var(--paper)}
+  tbody tr:last-child td{border-bottom:none}
+
+  .options{display:grid;gap:10px;margin-bottom:26px}
+  .opt{
+    display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;color:inherit;font:inherit;cursor:pointer;
+    transition:border-color .12s ease, background .12s ease;
+  }
+  .opt:hover{border-color:var(--muted)}
+  .opt .letter{
+    font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;
+    color:var(--muted);flex:0 0 auto;padding-top:2px;min-width:18px;
+  }
+  .opt.sel{border-color:var(--signal);background:var(--panel-2)}
+  .opt.sel .letter{color:var(--signal)}
+  .opt.correct{border-color:var(--signal);background:rgba(242,179,61,.12)}
+  .opt.correct .letter{color:var(--signal)}
+  .opt.wrong{border-color:var(--warn);background:rgba(255,123,114,.12)}
+  .opt.wrong .letter{color:var(--warn)}
+  .opt:disabled{cursor:default}
+  .opt .tag{
+    margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;flex:0 0 auto;padding-top:3px;
+  }
+  .opt.correct .tag{color:var(--signal)}
+  .opt.wrong .tag{color:var(--warn)}
+
+  /* ---------- buttons ---------- */
+  .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  button.btn{
+    font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:16px;
+    padding:14px 24px;border-radius:11px;border:1px solid var(--signal);
+    background:var(--signal);color:#241900;cursor:pointer;letter-spacing:-.01em;
+    transition:opacity .12s ease, transform .1s ease;
+  }
+  button.btn:active{transform:scale(.98)}
+  button.btn.ghost{background:transparent;color:var(--paper);border-color:var(--line)}
+  button.btn.ghost:hover{border-color:var(--muted)}
+  button.btn:disabled{opacity:.4;cursor:not-allowed}
+  .spacer{flex:1}
+
+  /* ---------- results ---------- */
+  .score{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;margin-bottom:22px;
+  }
+  .bignum{
+    font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:66px;line-height:1;
+    letter-spacing:-.03em;color:var(--signal);
+  }
+  .bignum small{font-size:26px;color:var(--muted);font-weight:500}
+  .scorelabel{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:12px;
+  }
+  .band{margin-top:14px;color:var(--muted);font-size:15px}
+
+  .breakdown{display:grid;gap:8px;margin-bottom:26px}
+  .brow{
+    display:flex;align-items:center;gap:12px;background:var(--panel);
+    border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:15px;
+  }
+  .brow .bname{flex:1}
+  .brow .bval{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--muted)}
+
+  /* ---------- fix mode ---------- */
+  .fixbanner{
+    border:1px solid var(--amber);background:rgba(125,211,252,.08);
+    border-radius:12px;padding:16px 18px;margin-bottom:24px;
+  }
+  .fixbanner .lab{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--amber);margin-bottom:6px;
+  }
+  .fixbanner p{margin:0;font-size:15px;color:var(--paper)}
+
+  .prompt{
+    font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.04em;
+    color:var(--amber);margin-bottom:14px;
+  }
+  .prompt.miss{color:var(--warn)}
+
+  .explain{
+    border:1px solid var(--signal-dim);background:rgba(242,179,61,.08);
+    border-radius:12px;padding:18px 20px;margin-bottom:24px;
+  }
+  .explain .lab{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--signal);margin-bottom:8px;
+  }
+  .explain p{margin:0;font-size:16px;line-height:1.6}
+
+  .hidden{display:none !important}
+
+  .footlink{
+    margin-top:34px;padding-top:18px;border-top:1px solid var(--line);
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;color:var(--muted);
+  }
+  .footlink button{
+    background:none;border:none;color:var(--muted);font:inherit;text-decoration:underline;
+    cursor:pointer;padding:0;
+  }
+  .footlink button:hover{color:var(--paper)}
+
+  @media (prefers-reduced-motion: reduce){*{transition:none !important}}
+  @media (max-width:520px){
+    body{font-size:16px}
+    .wrap{padding:16px 14px 56px}
+    .qtext{font-size:18px}
+    table{font-size:13px}
+    thead th,tbody td{padding:8px 9px}
+    button.btn{width:100%;text-align:center}
+    .bar{flex-direction:column;align-items:stretch}
+    .spacer{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <span class="mark">ICAS Mathematics</span>
+    <span class="sub" id="mastheadSub">Year 6 &middot; Paper D</span>
+  </div>
+  <div id="app"></div>
+</div>
+
+<script>
+const SETS = [
+{
+  id:"set1", name:"Set 1", title:"Foundation paper",
+  meta:"26 questions &middot; about 45 minutes",
+  desc:"Mid range to hard. Covers all five strands.",
+  questions:[
+    {s:"Number and arithmetic",
+     q:"What is the value of 48 &minus; 6 &times; (3 + 4)?",
+     o:["6","294","90","45"], a:0,
+     e:"Brackets first, so 3 + 4 becomes 7. Multiplication outranks subtraction, so 6 &times; 7 = 42 is worked out next, and only then is it taken away from 48, leaving 6. Working straight across from left to right gives 42 &times; 7 = 294, which is the trap this question is built around."},
+
+    {s:"Number and arithmetic",
+     q:"What is 3/4 of 2/3 of 60?",
+     o:["30","45","20","27"], a:0,
+     e:"Deal with the inner part first. Two thirds of 60 is 40. Three quarters of 40 is 30. You can also multiply the fractions together first, since 3/4 &times; 2/3 = 6/12 = 1/2, and half of 60 is also 30, which is a useful way to check."},
+
+    {s:"Number and arithmetic",
+     q:"A jacket costs $80. The price is increased by 15%, and the new price is later reduced by 15%.<br><br>What is the final price?",
+     o:["$78.20","$80.00","$81.80","$76.50"], a:0,
+     e:"The increase takes $80 to $92. The reduction of 15% is then worked out from $92, not from $80, so it removes $13.80 rather than $12. The final price is $78.20. Two equal percentage changes never cancel out, because the second one is calculated from a different starting amount."},
+
+    {s:"Number and arithmetic",
+     q:"What is 0.6 &times; 0.05?",
+     o:["0.03","0.3","0.003","3.0"], a:0,
+     e:"Multiply as whole numbers first: 6 &times; 5 = 30. Then count the decimal places in the question, one in 0.6 and two in 0.05, making three altogether. Placing three decimal places in 30 gives 0.030, which is written 0.03."},
+
+    {s:"Number and arithmetic",
+     q:"$180 is shared between Sam and Mia in the ratio 4 : 5.<br><br>How much more does Mia receive than Sam?",
+     o:["$20","$100","$80","$45"], a:0,
+     e:"The ratio splits the money into 4 + 5 = 9 equal parts, and $180 &divide; 9 means each part is $20. Sam gets 4 parts, which is $80, and Mia gets 5 parts, which is $100. The question asks for the difference, and that is just the one extra part, $20."},
+
+    {s:"Number and arithmetic",
+     q:"What is the smallest number that is exactly divisible by 4, 6 and 10?",
+     o:["60","120","240","30"], a:0,
+     e:"This asks for the lowest common multiple of the three numbers. Counting up in tens and testing each one, 60 is the first that 4 and 6 both divide into exactly. 120 and 240 also work but they are not the smallest, and 30 fails because 4 does not divide into it."},
+
+    {s:"Number and arithmetic",
+     q:"At dawn the temperature was &minus;7 &deg;C. It rose by 12 degrees by midday, then fell by 5 degrees by evening.<br><br>What was the evening temperature?",
+     o:["0 &deg;C","&minus;12 &deg;C","10 &deg;C","&minus;24 &deg;C"], a:0,
+     e:"Move along the number line one step at a time. Starting at &minus;7 and rising 12 reaches 5. Falling 5 from there lands exactly on 0. Picturing a thermometer keeps the direction of each move clear."},
+
+    {s:"Number and arithmetic",
+     q:"A shop sells pens at 3 for $5.10.<br><br>At the same rate, how much would 7 pens cost?",
+     o:["$11.90","$10.20","$35.70","$15.30"], a:0,
+     e:"Find the cost of one pen first: $5.10 &divide; 3 = $1.70. Seven pens then cost 7 &times; $1.70 = $11.90. Finding the value of a single item is the step that makes every rate question manageable."},
+
+    {s:"Algebra and patterns",
+     q:"Look at this number pattern:<br><br>4, 11, 18, 25, ...<br><br>What is the 20th term?",
+     o:["137","144","140","80"], a:0,
+     e:"The pattern rises by 7 each time. Reaching the 20th term takes 19 jumps of 7 from the first term, not 20, because the 4 is already there before any jump happens. So it is 4 + 19 &times; 7 = 4 + 133 = 137."},
+
+    {s:"Algebra and patterns",
+     q:"What is the value of n?<br><br>5n &minus; 8 = 37",
+     o:["9","5.8","45","29"], a:0,
+     e:"Undo each step in reverse. Add 8 to both sides to get 5n = 45, then divide both sides by 5 to get n = 9. Checking is quick: 5 &times; 9 &minus; 8 does come to 37."},
+
+    {s:"Algebra and patterns",
+     q:"A number machine multiplies the input by 3 and then subtracts 4.<br><br>The output is 26. What was the input?",
+     o:["10","22","30","7"], a:0,
+     e:"Work backwards, undoing the last operation first. Add the 4 back on to get 30, then divide by 3 to reach 10. Doing the operations in the forward order instead gives 26 &divide; 3 first, which is where the wrong answers come from."},
+
+    {s:"Algebra and patterns",
+     q:"Two triangles and one circle have a total mass of 34 grams.<br>One triangle and two circles have a total mass of 29 grams.<br><br>What is the mass of one triangle?",
+     o:["13 grams","8 grams","21 grams","17 grams"], a:0,
+     e:"Compare the two statements. Swapping one triangle for one circle drops the total from 34 to 29, so a triangle is 5 grams heavier than a circle. Writing the circle as the triangle minus 5 and substituting into the first statement gives 3 triangles &minus; 5 = 34, so a triangle is 13 grams and a circle is 8 grams."},
+
+    {s:"Measures and units",
+     q:"An L-shaped garden bed is made by cutting a rectangle measuring 3 m by 4 m out of one corner of a rectangle measuring 12 m by 8 m.<br><br>What is the area of the garden bed?",
+     o:["84 m&sup2;","96 m&sup2;","108 m&sup2;","72 m&sup2;"], a:0,
+     e:"Find the area of the whole rectangle first: 12 &times; 8 = 96 m&sup2;. Then subtract the piece that was cut away: 3 &times; 4 = 12 m&sup2;. That leaves 84 m&sup2;. Starting from a big rectangle and taking pieces off works for any composite shape."},
+
+    {s:"Measures and units",
+     q:"The same L-shaped garden bed is made by cutting a 3 m by 4 m rectangle out of one corner of a 12 m by 8 m rectangle.<br><br>What is the perimeter of the garden bed?",
+     o:["40 m","33 m","47 m","54 m"], a:0,
+     e:"This one catches most people out. Cutting a rectangle out of a corner creates two new edges, but they are exactly as long as the two edges they replaced, only shifted inwards. The perimeter is therefore unchanged at 2 &times; (12 + 8) = 40 m, even though the area has dropped."},
+
+    {s:"Measures and units",
+     q:"How many cubes with sides of 5 cm are needed to completely fill a box measuring 25 cm by 20 cm by 15 cm?",
+     o:["60","300","1500","120"], a:0,
+     e:"Work out how many cubes fit along each edge: 5, 4 and 3. Multiplying those gives 60 cubes. Check it against the volumes if you like, since the box holds 7500 cm&sup3; and each cube fills 125 cm&sup3;, which also gives 60."},
+
+    {s:"Measures and units",
+     q:"A film starts at 6:45 pm and runs for 2 hours and 50 minutes.<br><br>What time does it finish?",
+     o:["9:35 pm","8:35 pm","9:05 pm","9:35 am"], a:0,
+     e:"Add the hours first to reach 8:45 pm. Adding 50 minutes takes the minutes past 60, so an hour is carried across and 35 minutes are left over, giving 9:35 pm. Adding the minutes in two steps, 15 minutes to reach 9:00 pm and then 35 more, is an easy way to avoid slips."},
+
+    {s:"Measures and units",
+     q:"What is 2.4 km + 850 m + 65 000 cm, written in metres?",
+     o:["3900 m","68 250 m","3250 m","67 250 m"], a:0,
+     e:"Convert everything into metres before adding anything. 2.4 km is 2400 m, and 65 000 cm is 650 m because there are 100 centimetres in a metre. Adding 2400 + 850 + 650 gives 3900 m."},
+
+    {s:"Measures and units",
+     q:"A cyclist travels 36 km in 1 hour and 30 minutes.<br><br>What is her average speed?",
+     o:["24 km/h","54 km/h","36 km/h","18 km/h"], a:0,
+     e:"Speed in kilometres per hour means the distance covered in one whole hour. One and a half hours is 1.5, so 36 &divide; 1.5 = 24 km/h. You can also reason it out: she covers 36 km in one and a half hours, so in half an hour she covers 12 km, and in a full hour 24 km."},
+
+    {s:"Space and geometry",
+     q:"Four angles meet at a point. One measures 90&deg;, another measures 130&deg;, and the remaining two are equal to each other.<br><br>What is the size of each of the two equal angles?",
+     o:["70&deg;","140&deg;","35&deg;","110&deg;"], a:0,
+     e:"Angles around a point always add up to 360 degrees. The two known angles account for 90 + 130 = 220 degrees, leaving 140 degrees to be shared. Because the remaining two are equal, each one is 140 &divide; 2 = 70 degrees. Forgetting the final halving is the usual error."},
+
+    {s:"Space and geometry",
+     q:"An isosceles triangle has an apex angle of 44&deg;.<br><br>What is the size of each base angle?",
+     o:["68&deg;","44&deg;","136&deg;","46&deg;"], a:0,
+     e:"The angles of any triangle add to 180 degrees. Taking the apex angle off leaves 180 &minus; 44 = 136 degrees for the two base angles. An isosceles triangle has two equal base angles, so each is 136 &divide; 2 = 68 degrees."},
+
+    {s:"Space and geometry",
+     q:"How many <b>edges</b> does a square pyramid have?",
+     o:["8","5","6","12"], a:0,
+     e:"A square pyramid has 4 edges around the square base and 4 more running up to the apex, making 8 altogether. It also has 5 faces and 5 vertices, which is why the other numbers here look tempting. Counting the base first and then the sloping edges keeps it organised."},
+
+    {s:"Space and geometry",
+     q:"The point (3, 5) is moved 4 units to the right and 6 units down.<br><br>What are the coordinates of its new position?",
+     o:["(7, &minus;1)","(&minus;1, 7)","(7, 11)","(&minus;1, &minus;1)"], a:0,
+     e:"The first number is the horizontal position and the second is the vertical one. Moving right adds to the first, so 3 becomes 7. Moving down subtracts from the second, so 5 becomes &minus;1. The new point is (7, &minus;1)."},
+
+    {s:"Chance and data",
+     q:"The mean of five numbers is 14. Four of the numbers are 10, 12, 16 and 18.<br><br>What is the fifth number?",
+     o:["14","56","70","12"], a:0,
+     e:"Work back from the mean to the total. Five numbers with a mean of 14 must add up to 5 &times; 14 = 70. The four known numbers come to 56, so the missing one is 70 &minus; 56 = 14."},
+
+    {s:"Chance and data",
+     q:"What is the <b>median</b> of this set of numbers?<br><br>7, 3, 9, 12, 5, 8",
+     o:["7.5","8","7","9"], a:0,
+     e:"Put the numbers in order first: 3, 5, 7, 8, 9, 12. With six values there is no single middle one, so the median is the average of the two in the middle, 7 and 8, which gives 7.5. Sorting before you start is what makes this reliable."},
+
+    {s:"Chance and data",
+     q:"A bag holds 5 red counters, 3 blue counters and 4 green counters. One counter is taken out without looking.<br><br>What is the probability that it is <b>not</b> blue?",
+     o:["3/4","1/4","2/3","9/4"], a:0,
+     e:"There are 12 counters altogether, and 5 + 4 = 9 of them are not blue. The probability is 9/12, which simplifies to 3/4. You can also take the probability of blue, 3/12 or 1/4, away from 1, which gives the same answer."},
+
+    {s:"Chance and data",
+     q:"The table shows the rainfall recorded over five months.<br><br>Which month showed the greatest <b>increase</b> compared with the month before it?",
+     t:{h:["Month","Rainfall"],r:[["March","60 mm"],["April","25 mm"],["May","95 mm"],["June","110 mm"],["July","40 mm"]]},
+     o:["May","June","March","July"], a:0,
+     e:"Increase means the change from one month to the next, so work out each difference rather than hunting for the biggest number. The changes are &minus;35, +70, +15 and &minus;70. The largest rise is the 70 mm jump into May. June is the wettest month but it only rose by 15 mm, which is the trap here."}
+  ]
+},
+{
+  id:"set2", name:"Set 2", title:"Extension paper",
+  meta:"40 questions &middot; about 60 minutes",
+  desc:"All new questions. Same difficulty band, wider coverage.",
+  questions:[
+    {s:"Number and arithmetic", q:"What is the value of (8 + 4) &times; 3 &minus; 15 &divide; 5?", o:["33","69","31","21"], a:0,
+     e:"Brackets first, so 8 + 4 = 12. Multiplication and division rank equally and both come before subtraction, so 12 &times; 3 = 36 and 15 &divide; 5 = 3 are worked out next. The subtraction is done last, giving 36 &minus; 3 = 33."},
+    {s:"Number and arithmetic", q:"What is 2/5 + 1/3?", o:["11/15","3/8","2/15","3/15"], a:0,
+     e:"The denominators must match before adding. The lowest common denominator of 5 and 3 is 15, turning the fractions into 6/15 and 5/15. Adding only the numerators gives 11/15. Adding the denominators together to get 3/8 is the classic mistake."},
+    {s:"Number and arithmetic", q:"3/8 of a number is 51.<br><br>What is the number?", o:["136","153","408","24"], a:0,
+     e:"Work backwards. If 3 parts come to 51, one part is 51 &divide; 3 = 17. The whole is made of 8 such parts, so it is 8 &times; 17 = 136."},
+    {s:"Number and arithmetic", q:"What is 0.45 written as a fraction in its simplest form?", o:["9/20","45/10","4/5","1/45"], a:0,
+     e:"The digits run to the hundredths place, so 0.45 is 45/100. Both numbers divide by 5, giving 9/20. Checking the other way confirms it, since 9 &divide; 20 = 0.45."},
+    {s:"Number and arithmetic", q:"Which of these is the <b>largest</b>?", o:["3/4","0.71","68%","0.7"], a:0,
+     e:"Convert everything into the same form before comparing. As decimals they are 0.75, 0.71, 0.68 and 0.7, so 3/4 is the largest. Comparing a fraction against a percentage as they are written is guesswork."},
+    {s:"Number and arithmetic", q:"What is 25% of 60% of 400?", o:["60","100","240","85"], a:0,
+     e:"Work from the inside out. 60% of 400 is 240. A quarter of 240 is 60. Adding the percentages together to make 85% is wrong, because the second percentage is taken from the result of the first, not from the original 400."},
+    {s:"Number and arithmetic", q:"In a sale, the price of a bag is reduced by 20% to $96.<br><br>What was the original price?", o:["$120","$115.20","$116","$480"], a:0,
+     e:"After a 20% reduction the sale price is 80% of the original, so $96 represents 80 parts out of 100. One part is $1.20, so the full 100 parts come to $120. Adding 20% back onto $96 gives $115.20, which is wrong because the percentage is taken from a different starting number."},
+    {s:"Number and arithmetic", q:"An amount of money is shared in the ratio 3 : 7. The smaller share is $42.<br><br>What was the total amount?", o:["$140","$98","$120","$420"], a:0,
+     e:"The smaller share is 3 parts and comes to $42, so one part is $14. The whole amount is 3 + 7 = 10 parts, which is 10 &times; $14 = $140. Finding the value of one part first is the key move in every ratio question."},
+    {s:"Number and arithmetic", q:"What is the highest common factor of 48 and 60?", o:["12","6","240","4"], a:0,
+     e:"The highest common factor is the largest number dividing into both exactly. The factors of 48 include 1, 2, 3, 4, 6, 8, 12, 16, 24 and 48, and the largest of those that also divides 60 is 12. 240 is the lowest common multiple, not the highest common factor."},
+    {s:"Number and arithmetic", q:"How many <b>prime numbers</b> are there between 20 and 40?", o:["4","5","6","3"], a:0,
+     e:"A prime has exactly two factors, itself and one. Testing each number leaves 23, 29, 31 and 37, so there are 4. Numbers like 21, 27 and 33 are caught by the divisibility rule for 3, and every even number above 2 is ruled out immediately."},
+    {s:"Number and arithmetic", q:"What is &minus;15 + 8 &minus; (&minus;6)?", o:["&minus;1","&minus;13","&minus;29","29"], a:0,
+     e:"Subtracting a negative is the same as adding, so &minus;(&minus;6) becomes +6. The calculation is then &minus;15 + 8 + 6, which comes to &minus;1. Two minus signs sitting together always turn into a plus."},
+    {s:"Number and arithmetic", q:"348 students are going on an excursion. Each bus holds 45 students.<br><br>What is the smallest number of buses needed?", o:["8","7","9","45"], a:0,
+     e:"348 &divide; 45 is 7 with 33 left over. Those 33 students still have to travel, so an eighth bus is needed. Real-world division problems often require rounding up, and ignoring the remainder is the common slip."},
+
+    {s:"Algebra and patterns", q:"Look at this number pattern:<br><br>3, 8, 15, 24, ...<br><br>What is the next number?", o:["35","33","31","48"], a:0,
+     e:"The gaps are not equal, so look at the gaps themselves: 5, 7 and 9. Those are rising by 2 each time, so the next gap must be 11. Adding 11 to 24 gives 35."},
+    {s:"Algebra and patterns", q:"Look at this number pattern:<br><br>6, 13, 20, 27, ...<br><br>What is the 50th term?", o:["349","356","350","300"], a:0,
+     e:"The pattern rises by 7 each time, so the rule is 7 lots of the position number minus 1. Reaching the 50th term takes 49 jumps of 7 from the start: 6 + 49 &times; 7 = 6 + 343 = 349. Using 50 jumps instead gives 356, the most common error."},
+    {s:"Algebra and patterns", q:"What is the value of n?<br><br>4(n + 3) = 40", o:["7","10","13","28"], a:0,
+     e:"The whole bracket is multiplied by 4, so divide both sides by 4 first to get n + 3 = 10. Taking 3 off both sides leaves n = 7. Checking: 4 &times; (7 + 3) = 40."},
+    {s:"Algebra and patterns", q:"A number is doubled, and then 7 is subtracted. The result is 33.<br><br>What was the original number?", o:["20","13","26","40"], a:0,
+     e:"Undo the steps in reverse order. Add the 7 back to get 40, then halve it to reach 20. Checking forwards: 20 doubled is 40, minus 7 is 33."},
+    {s:"Algebra and patterns", q:"Matchsticks are used to build a row of squares, each new square sharing a side with the one before it. One square needs 4 matchsticks, two need 7, and three need 10.<br><br>How many matchsticks are needed for 25 squares?", o:["76","100","75","78"], a:0,
+     e:"After the first square, each new one needs only 3 extra matchsticks because it borrows a side from its neighbour. The rule is 3 for every square plus 1 to close off the start: 3 &times; 25 + 1 = 76. Multiplying 4 by 25 counts every shared side twice."},
+    {s:"Algebra and patterns", q:"Three apples balance exactly against two oranges. One orange has a mass of 150 grams.<br><br>What is the mass of one apple?", o:["100 grams","225 grams","300 grams","75 grams"], a:0,
+     e:"Two oranges have a mass of 2 &times; 150 = 300 grams, and that balances three apples. So three apples come to 300 grams, and one apple is 300 &divide; 3 = 100 grams."},
+    {s:"Algebra and patterns", q:"If a = 5 and b = 3, what is the value of 3a &minus; 2b + ab?", o:["24","9","36","21"], a:0,
+     e:"Substitute the numbers in and follow the order of operations. Two letters written together means multiply, so ab is 5 &times; 3 = 15. The expression becomes 15 &minus; 6 + 15, which is 24."},
+
+    {s:"Measures and units", q:"A triangle has a base of 14 cm and a perpendicular height of 9 cm.<br><br>What is its area?", o:["63 cm&sup2;","126 cm&sup2;","23 cm&sup2;","46 cm&sup2;"], a:0,
+     e:"A triangle is exactly half of a rectangle with the same base and height. The rectangle would be 14 &times; 9 = 126 cm&sup2;, so the triangle is 63 cm&sup2;. Forgetting to halve is the most frequent error in this topic."},
+    {s:"Measures and units", q:"An L-shaped courtyard is made by cutting a rectangle measuring 6 m by 4 m out of one corner of a rectangle measuring 15 m by 10 m.<br><br>What is the area of the courtyard?", o:["126 m&sup2;","150 m&sup2;","174 m&sup2;","24 m&sup2;"], a:0,
+     e:"Take the whole rectangle, 15 &times; 10 = 150 m&sup2;, and subtract the piece removed, 6 &times; 4 = 24 m&sup2;. That leaves 126 m&sup2;."},
+    {s:"Measures and units", q:"A rectangle has an area of 72 cm&sup2; and a width of 6 cm.<br><br>What is its perimeter?", o:["36 cm","18 cm","78 cm","144 cm"], a:0,
+     e:"Find the missing side first. Area is length &times; width, so the length is 72 &divide; 6 = 12 cm. The perimeter adds all four sides: 2 &times; (12 + 6) = 36 cm."},
+    {s:"Measures and units", q:"How many cubes with sides of 4 cm are needed to completely fill a box measuring 12 cm by 8 cm by 8 cm?", o:["12","48","192","24"], a:0,
+     e:"Count how many cubes fit along each edge: 3, 2 and 2. Multiplying gives 12 cubes. The volumes agree, since the box holds 768 cm&sup3; and each cube fills 64 cm&sup3;."},
+    {s:"Measures and units", q:"3.5 litres of cordial is poured into cups holding 250 mL each.<br><br>How many cups can be filled?", o:["14","10","35","140"], a:0,
+     e:"Both amounts must be in the same unit before dividing. 3.5 L is 3500 mL, and 3500 &divide; 250 = 14 cups."},
+    {s:"Measures and units", q:"A baker has 2.4 kg of flour and uses 150 g for each loaf.<br><br>How many loaves can be made?", o:["16","12","24","160"], a:0,
+     e:"Convert to a single unit first: 2.4 kg is 2400 g. Dividing by 150 g per loaf gives 16 loaves."},
+    {s:"Measures and units", q:"Sydney is 3 hours ahead of Perth.<br><br>When the time in Sydney is 2:15 pm, what is the time in Perth?", o:["11:15 am","5:15 pm","11:15 pm","1:15 pm"], a:0,
+     e:"Perth is behind Sydney, so subtract 3 hours from 2:15 pm. Two steps make it easy: back 2 hours to 12:15 pm, then back 1 more to 11:15 am. Deciding which direction to move before doing any arithmetic is the part worth slowing down for."},
+    {s:"Measures and units", q:"The first bus of the day leaves at 7:10 am and buses then leave every 25 minutes.<br><br>What time does the 6th bus leave?", o:["9:15 am","9:40 am","8:35 am","10:00 am"], a:0,
+     e:"The first bus leaves before any gap has passed, so by the 6th bus only 5 gaps have gone by. That is 5 &times; 25 = 125 minutes, which is 2 hours and 5 minutes after 7:10 am, giving 9:15 am. Using 6 gaps instead gives 9:40 am, the classic off-by-one error."},
+    {s:"Measures and units", q:"On a map, 1 cm represents 5 km.<br><br>Two towns are 7.5 cm apart on the map. What is the real distance between them?", o:["37.5 km","12.5 km","1.5 km","75 km"], a:0,
+     e:"Every centimetre on the map stands for 5 km on the ground, so multiply: 7.5 &times; 5 = 37.5 km."},
+
+    {s:"Space and geometry", q:"Three angles of a quadrilateral measure 95&deg;, 108&deg; and 72&deg;.<br><br>What is the size of the fourth angle?", o:["85&deg;","95&deg;","275&deg;","105&deg;"], a:0,
+     e:"The angles of a quadrilateral always add to 360 degrees. The three given angles come to 275 degrees, so the fourth is 360 &minus; 275 = 85 degrees. Using 180 by mistake, which applies to triangles, is the usual slip."},
+    {s:"Space and geometry", q:"Two angles sit together on a straight line. One is exactly twice the size of the other.<br><br>What is the size of the smaller angle?", o:["60&deg;","90&deg;","120&deg;","45&deg;"], a:0,
+     e:"Angles on a straight line add to 180 degrees. If the smaller one is one part and the larger is two parts, that is 3 parts altogether, so each part is 180 &divide; 3 = 60 degrees. The smaller angle is 60 degrees and the larger is 120 degrees."},
+    {s:"Space and geometry", q:"How many <b>edges</b> does a triangular prism have?", o:["9","5","6","12"], a:0,
+     e:"A triangular prism has 3 edges around each triangular end, making 6, plus 3 more joining the two ends together, giving 9 altogether. It also has 5 faces and 6 vertices, which is why the other numbers look plausible."},
+    {s:"Space and geometry", q:"How many <b>lines of symmetry</b> does a regular hexagon have?", o:["6","3","12","2"], a:0,
+     e:"A line of symmetry folds a shape into two matching halves. A regular hexagon has 3 lines through opposite corners and 3 through the midpoints of opposite sides, making 6. For any regular polygon the number of lines of symmetry matches the number of sides."},
+    {s:"Space and geometry", q:"Three corners of a rectangle are at (2, 3), (2, 9) and (8, 3).<br><br>Where is the fourth corner?", o:["(8, 9)","(9, 8)","(8, 3)","(6, 6)"], a:0,
+     e:"Opposite sides of a rectangle are equal and parallel, so the fourth corner lines up horizontally with (2, 9) and vertically with (8, 3). That puts it at (8, 9). A quick sketch of the three known points makes it obvious."},
+    {s:"Space and geometry", q:"Through how many degrees does the <b>minute hand</b> of a clock turn in 20 minutes?", o:["120&deg;","20&deg;","60&deg;","240&deg;"], a:0,
+     e:"The minute hand sweeps a full 360 degrees in 60 minutes, so each minute is 6 degrees. In 20 minutes it turns 20 &times; 6 = 120 degrees. You can also see that 20 minutes is a third of an hour, and a third of 360 is 120."},
+
+    {s:"Chance and data", q:"The mean of 6 numbers is 15. Five of the numbers are 12, 14, 16, 18 and 10.<br><br>What is the sixth number?", o:["20","15","90","70"], a:0,
+     e:"Six numbers with a mean of 15 must total 6 &times; 15 = 90. The five known numbers add to 70, so the missing one is 90 &minus; 70 = 20."},
+    {s:"Chance and data", q:"What is the <b>range</b> of this set of numbers?<br><br>4, 7, 7, 9, 12, 15", o:["11","7","9","8"], a:0,
+     e:"The range measures spread and is the largest value minus the smallest: 15 &minus; 4 = 11. The value 7 is the mode, which is a different measure, and 8 is the median."},
+    {s:"Chance and data", q:"What is the <b>median</b> of this set of numbers?<br><br>5, 8, 11, 14, 17, 20", o:["12.5","11","14","15"], a:0,
+     e:"The numbers are already in order. With six values there is no single middle one, so the median is the average of the two central values, 11 and 14, which gives 12.5."},
+    {s:"Chance and data", q:"A spinner has 8 equal sections: 3 are red, 2 are blue and 3 are yellow.<br><br>What is the probability of landing on red or blue?", o:["5/8","3/8","5/3","1/2"], a:0,
+     e:"Add the successful outcomes: 3 red plus 2 blue is 5, out of 8 sections altogether, so the probability is 5/8. Probability is always the number of ways the event can happen over the total number of possibilities."},
+    {s:"Chance and data",
+     q:"The table shows the number of books borrowed from a library each day.<br><br>How many more books were borrowed on the two busiest days than on the two quietest days?",
+     t:{h:["Day","Books borrowed"],r:[["Monday","24"],["Tuesday","18"],["Wednesday","30"],["Thursday","27"],["Friday","21"]]},
+     o:["18","12","57","39"], a:0,
+     e:"The two busiest days are Wednesday and Thursday, giving 30 + 27 = 57. The two quietest are Tuesday and Friday, giving 18 + 21 = 39. The difference is 57 &minus; 39 = 18. Reading the question carefully matters, because 57 and 39 are both offered as answers."},
+    {s:"Chance and data",
+     q:"The table shows the sport chosen by each student in a year group.<br><br>Which sport was chosen by exactly 25% of the students?",
+     t:{h:["Sport","Students"],r:[["Soccer","48"],["Netball","30"],["Cricket","18"],["Swimming","24"]]},
+     o:["Netball","Swimming","Cricket","Soccer"], a:0,
+     e:"Find the total first: 48 + 30 + 18 + 24 = 120 students. A quarter of 120 is 30, and netball is the sport with 30. Working out the total before touching the percentages is essential, since a percentage means nothing without knowing what it is a percentage of."}
+  ]
+}
+];
+
+const RESERVE = [
+  {s:"Number and arithmetic", q:"Estimate the answer to 397 &times; 21 by rounding each number to the nearest ten.", o:["8000","6000","9000","400"], a:0,
+   e:"Rounding 397 to 400 and 21 to 20 gives 400 &times; 20 = 8000. Estimation is about getting close quickly, and it is worth doing before a calculation as a check, because the exact answer of 8337 is reassuringly near 8000."},
+  {s:"Number and arithmetic", q:"Which of these numbers is a <b>square number</b>?", o:["144","120","150","132"], a:0,
+   e:"A square number is what you get by multiplying a whole number by itself. 144 is 12 &times; 12. The others fall between 121 (11 squared) and 169 (13 squared), so none of them can be square numbers."},
+  {s:"Number and arithmetic", q:"Which of these is <b>not</b> equal to the others?", o:["0.6","3/5","60%","6/100"], a:3,
+   e:"Convert everything to decimals to compare properly. 3/5 is 0.6, and 60% is also 0.6, but 6/100 is 0.06, which is ten times smaller. Slipping a decimal place when converting a percentage to a fraction is what this question is testing."},
+  {s:"Number and arithmetic", q:"Which of these numbers is divisible by both 3 and 4?", o:["276","274","278","281"], a:0,
+   e:"A number is divisible by 4 if its last two digits form a multiple of 4, and 76 is 4 &times; 19. It is divisible by 3 if the digits add to a multiple of 3, and 2 + 7 + 6 = 15. Only 276 passes both tests, and the odd number can be ruled out immediately."},
+  {s:"Algebra and patterns", q:"A number is multiplied by 4, then 9 is added, and the result is 45.<br><br>Which calculation finds the original number?", o:["(45 &minus; 9) &divide; 4","(45 + 9) &divide; 4","45 &divide; 4 &minus; 9","(45 &minus; 4) &divide; 9"], a:0,
+   e:"To undo a chain of operations you reverse both the operations and their order. The last thing done was adding 9, so the first thing to undo is subtracting 9, and only then dividing by 4. That gives 36 &divide; 4 = 9 as the original number."},
+  {s:"Algebra and patterns", q:"In a pattern, the number of tiles for step n is given by 5n + 2.<br><br>Which step uses exactly 47 tiles?", o:["Step 9","Step 8","Step 10","Step 45"], a:0,
+   e:"Set the rule equal to 47, so 5n + 2 = 47. Taking 2 off both sides gives 5n = 45, and dividing by 5 gives n = 9. Checking forwards confirms it: 5 &times; 9 + 2 = 47."},
+  {s:"Measures and units", q:"A parallelogram has a base of 12 cm and a perpendicular height of 7 cm.<br><br>What is its area?", o:["84 cm&sup2;","42 cm&sup2;","38 cm&sup2;","19 cm&sup2;"], a:0,
+   e:"A parallelogram can be cut and rearranged into a rectangle with the same base and perpendicular height, so its area is simply base &times; height, which is 12 &times; 7 = 84 cm&sup2;. There is no halving here, unlike a triangle, and the sloping side is not used at all."},
+  {s:"Measures and units", q:"A tap drips 3 times every 5 seconds.<br><br>How many drips fall in 4 minutes?", o:["144","120","240","60"], a:0,
+   e:"Four minutes is 240 seconds, which contains 240 &divide; 5 = 48 lots of 5 seconds. At 3 drips each, that is 48 &times; 3 = 144 drips. Converting the time into the same units as the rate is always the first move."},
+  {s:"Measures and units", q:"A rectangular pool is 25 m long and 10 m wide. A path 1 m wide runs all the way around the outside of it.<br><br>What is the area of the path?", o:["74 m&sup2;","70 m&sup2;","250 m&sup2;","324 m&sup2;"], a:0,
+   e:"The outer rectangle measures 27 m by 12 m, because the path adds 1 m on each of the two opposite sides. Its area is 324 m&sup2;, and the pool takes up 250 m&sup2;, so the path is 324 &minus; 250 = 74 m&sup2;. Adding only 1 m rather than 2 m to each dimension is the usual error."},
+  {s:"Space and geometry", q:"An angle measures 215&deg;.<br><br>What type of angle is it?", o:["Reflex","Obtuse","Straight","Acute"], a:0,
+   e:"Acute angles are under 90 degrees, right angles are exactly 90, obtuse angles fall between 90 and 180, a straight angle is exactly 180, and anything between 180 and 360 is reflex. At 215 degrees this is a reflex angle."},
+  {s:"Space and geometry", q:"A shape looks exactly the same after being rotated a third of a full turn.<br><br>What is the order of its rotational symmetry?", o:["3","2","4","6"], a:0,
+   e:"The order of rotational symmetry is how many times a shape matches itself during one complete turn. Matching after a third of a turn means it also matches after two thirds and after a full turn, so the order is 3. An equilateral triangle is the simplest example."},
+  {s:"Space and geometry", q:"Which statement about a cube's net is correct?", o:["It is made of 6 squares that fold up without overlapping.","It is made of 4 squares and 2 triangles.","It is made of 8 squares, one for each vertex.","It is made of 12 rectangles, one for each edge."], a:0,
+   e:"A net is the flat shape that folds into a solid, so it needs exactly one piece for each face. A cube has 6 square faces, so its net has 6 squares. The 8 and the 12 in the other options are the numbers of vertices and edges, which nets do not represent."},
+  {s:"Chance and data", q:"A survey records the favourite colour of every student in a class.<br><br>Which display is most suitable for this data?", o:["A column graph","A line graph","A scatter plot","A number line"], a:0,
+   e:"Favourite colour is category data, with separate groups that have no numerical order. A column graph compares the size of separate categories clearly. A line graph is for showing how something changes continuously over time, so it would suggest a connection between colours that does not exist."},
+  {s:"Chance and data", q:"A bag contains only red counters.<br><br>What is the probability of drawing a blue counter?", o:["0","1","1/2","Impossible to tell"], a:0,
+   e:"Probability runs from 0 for something impossible to 1 for something certain. Since there are no blue counters at all, drawing one cannot happen, so the probability is 0. Drawing a red counter would have a probability of 1."},
+  {s:"Chance and data", q:"A set of five test scores is 18, 19, 20, 21 and 2.<br><br>What effect does the score of 2 have on the mean?", o:["It pulls the mean well below most of the scores.","It has no effect on the mean.","It raises the mean.","It makes the mean equal to the median."], a:0,
+   e:"The mean of all five is 16, yet four of the five scores are 18 or above, so the mean sits below almost every value in the set. A single extreme value, called an outlier, drags the mean towards it. The median of 19 describes this set far better."},
+  {s:"Chance and data",
+   q:"The table shows how many goals a team scored in each of five games.<br><br>What is the mean number of goals per game?",
+   t:{h:["Game","Goals"],r:[["1","3"],["2","0"],["3","5"],["4","2"],["5","5"]]},
+   o:["3","5","2","15"], a:0,
+   e:"Add every value, including the zero, which gives 3 + 0 + 5 + 2 + 5 = 15. There are 5 games, so the mean is 15 &divide; 5 = 3. Leaving out the game with no goals is a common error, and it would wrongly give a mean of 3.75."}
+];
+
+/* ============================================================
+   MATHS GENERATORS
+   Every generator computes its own numbers, correct answer and
+   explanation, so papers can be built indefinitely.
+   ============================================================ */
+
+function ri(a,b){ return a + Math.floor(Math.random()*(b-a+1)); }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function shuf(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function sample(a,n){ return shuf(a).slice(0,n); }
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ const t=b; b=a%b; a=t; } return a; }
+function lcm(a,b){ return a*b/gcd(a,b); }
+function money(x){ return "$" + x.toFixed(2); }
+function frac(n,d){ const g=gcd(n,d); const D=d/g; return D===1 ? String(n/g) : (n/g) + "/" + D; }
+function art(w){ return /^[aeiou]/i.test(w) ? "an" : "a"; }
+
+/* Rejects any option carrying floating point junk such as 6.666666666666667,
+   which would otherwise mark a distractor out as obviously wrong. */
+function tidy(x){ return !/\d\.\d{3,}/.test(x); }
+
+function mc(correct, pool){
+  if(!tidy(correct)) return null;
+  const seen = {}; const d = [];
+  pool.forEach(x => { if(x !== correct && !seen[x] && tidy(x)){ seen[x]=1; d.push(x); } });
+  if(d.length < 3) return null;
+  return { o:[correct].concat(sample(d,3)), a:0 };
+}
+
+const NUM = "Number and arithmetic";
+const ALG = "Algebra and patterns";
+const MEA = "Measures and units";
+const SPA = "Space and geometry";
+const DAT = "Chance and data";
+
+/* ---------- Number and arithmetic ---------- */
+
+function gOrderOps(){
+  const form = ri(1,3);
+  let expr, val, wrong1, wrong2, wrong3, why;
+  if(form === 1){
+    const a=ri(3,20), b=ri(2,9), c=ri(2,9), d=ri(2,9);
+    expr = a + " + " + b + " &times; (" + c + " + " + d + ")";
+    val = a + b*(c+d);
+    wrong1 = (a+b)*(c+d);
+    wrong2 = a + b*c + d;
+    wrong3 = (a+b)*c + d;
+    why = "Brackets are always worked out first, so " + c + " + " + d + " becomes " + (c+d) + ". Multiplication comes before addition, so next is " + b + " &times; " + (c+d) + ", which is " + b*(c+d) + ". Only then is the " + a + " added on. Working straight from left to right instead would give " + (a+b)*(c+d) + ", which is the usual mistake here.";
+  } else if(form === 2){
+    const a=ri(2,12), b=ri(2,12), c=ri(2,9), e=ri(2,9), d=e*ri(2,9);
+    expr = "(" + a + " + " + b + ") &times; " + c + " &minus; " + d + " &divide; " + e;
+    val = (a+b)*c - d/e;
+    wrong1 = (a+b)*c - d;
+    wrong2 = (a+b)*(c-d)/e;
+    wrong3 = a + b*c - d/e;
+    why = "Work the brackets first: " + a + " + " + b + " is " + (a+b) + ". Then multiplication and division are done before subtraction, and they rank equally, so " + (a+b) + " &times; " + c + " gives " + (a+b)*c + " and " + d + " &divide; " + e + " gives " + d/e + ". The subtraction is done last.";
+  } else {
+    const a=ri(2,9), b=ri(2,9), c=ri(2,9), d=ri(2,9), e=ri(2,6);
+    expr = a + " &times; " + b + " + " + c + " &times; " + d + " &minus; " + e;
+    val = a*b + c*d - e;
+    wrong1 = a*(b+c)*d - e;
+    wrong2 = a*b + c*(d-e);
+    wrong3 = (a*b + c)*d - e;
+    why = "Both multiplications are worked out before any adding or subtracting: " + a + " &times; " + b + " is " + a*b + ", and " + c + " &times; " + d + " is " + c*d + ". Those two results are then added, and the " + e + " is taken off last.";
+  }
+  const q = mc(String(val), [String(wrong1), String(wrong2), String(wrong3), String(val+e_safe(val))]);
+  if(!q) return null;
+  return { s:NUM, q:"What is the value of " + expr + "?", o:q.o, a:q.a, e:why, sig:"oo:"+expr };
+}
+function e_safe(v){ return v > 10 ? 10 : 1; }
+
+function gFracAdd(){
+  const ds = [[2,3],[3,4],[4,5],[3,5],[2,5],[4,6],[3,8],[5,6],[2,7],[4,9]];
+  const p = pick(ds);
+  const d1 = p[0], d2 = p[1];
+  const n1 = ri(1,d1-1), n2 = ri(1,d2-1);
+  const L = lcm(d1,d2);
+  const add = Math.random() < 0.6;
+  const top = add ? n1*(L/d1) + n2*(L/d2) : n1*(L/d1) - n2*(L/d2);
+  if(top <= 0) return null;
+  const ans = frac(top, L);
+  const q = mc(ans, [
+    frac(add ? n1+n2 : Math.abs(n1-n2), add ? d1+d2 : Math.abs(d1-d2) || d1),
+    frac(add ? n1+n2 : Math.abs(n1-n2) || 1, L),
+    frac(top+1, L),
+    frac(n1*n2, d1*d2)
+  ]);
+  if(!q) return null;
+  return {
+    s:NUM,
+    q:"What is " + n1 + "/" + d1 + (add ? " + " : " &minus; ") + n2 + "/" + d2 + "?",
+    o:q.o, a:q.a,
+    e:"Fractions can only be " + (add ? "added" : "subtracted") + " when the denominators match. The lowest common denominator of " + d1 + " and " + d2 + " is " + L + ", which turns the two fractions into " + (n1*(L/d1)) + "/" + L + " and " + (n2*(L/d2)) + "/" + L + ". Now only the numerators are " + (add ? "added" : "subtracted") + ", giving " + top + "/" + L + ", which simplifies to " + ans + ". Adding the denominators together is the classic error.",
+    sig:"fa:"+n1+d1+n2+d2+add
+  };
+}
+
+function gFracOf(){
+  const d = pick([3,4,5,6,8,10]);
+  const n = ri(1,d-1);
+  if(gcd(n,d) !== 1) return null;
+  const whole = d * ri(4,25);
+  if(Math.random() < 0.5){
+    const ans = whole/d*n;
+    const q = mc(String(ans), [String(whole/d), String(whole-ans), String(whole/n*d), String(ans+whole/d)]);
+    if(!q) return null;
+    return {
+      s:NUM,
+      q:"What is " + n + "/" + d + " of " + whole + "?",
+      o:q.o, a:q.a,
+      e:"Divide by the bottom number, then multiply by the top one. One " + d + "th of " + whole + " is " + whole/d + ", so " + n + " of those parts comes to " + n + " &times; " + whole/d + ", which is " + ans + ".",
+      sig:"fo1:"+n+d+whole
+    };
+  }
+  const part = whole/d*n;
+  const q = mc(String(whole), [String(part*d), String(part/n), String(whole+part), String(part*n)]);
+  if(!q) return null;
+  return {
+    s:NUM,
+    q: n + "/" + d + " of a number is " + part + ".<br><br>What is the number?",
+    o:q.o, a:q.a,
+    e:"Work backwards. If " + n + " parts come to " + part + ", then one part is " + part + " &divide; " + n + ", which is " + part/n + ". The whole number is made of " + d + " of those parts, so it is " + d + " &times; " + part/n + ", which is " + whole + ".",
+    sig:"fo2:"+n+d+whole
+  };
+}
+
+function gPercentOf(){
+  const p = pick([5,10,12,15,20,25,30,40,60,75,80]);
+  const base = pick([40,60,80,120,150,200,240,300,400,500,600,800]);
+  const ans = base*p/100;
+  if(ans !== Math.round(ans*100)/100) return null;
+  const q = mc(String(ans), [String(base*p/1000), String(base-ans), String(ans*2), String(base/p)]);
+  if(!q) return null;
+  return {
+    s:NUM,
+    q:"What is " + p + "% of " + base + "?",
+    o:q.o, a:q.a,
+    e:"Per cent means out of one hundred, so " + p + "% is " + p + "/100. One per cent of " + base + " is " + (base/100) + ", so " + p + " per cent is " + p + " &times; " + (base/100) + ", which comes to " + ans + ".",
+    sig:"po:"+p+base
+  };
+}
+
+function gPercentReverse(){
+  const p = pick([10,20,25,40,50]);
+  const orig = pick([60,80,120,140,160,180,200,240,300,360]);
+  const now = orig*(100-p)/100;
+  if(now !== Math.round(now*100)/100) return null;
+  const q = mc(money(orig), [money(now*(100+p)/100), money(now+p), money(now*100/p), money(orig+now)]);
+  if(!q) return null;
+  return {
+    s:NUM,
+    q:"In a sale, the price of a jacket is reduced by " + p + "% to " + money(now) + ".<br><br>What was the original price?",
+    o:q.o, a:q.a,
+    e:"After a " + p + "% reduction the sale price is " + (100-p) + "% of the original, so " + money(now) + " represents " + (100-p) + " parts out of 100. One part is " + money(now/(100-p)) + ", and the full 100 parts come to " + money(orig) + ". Adding " + p + "% back onto the sale price gives the wrong answer, because the percentage is taken from a different starting number.",
+    sig:"pr:"+p+orig
+  };
+}
+
+function gPercentChange(){
+  const p = pick([10,20,25]);
+  const start = pick([80,120,200,240,400,500]);
+  const up = Math.random() < 0.5;
+  const mid = up ? start*(100+p)/100 : start*(100-p)/100;
+  const end = up ? mid*(100-p)/100 : mid*(100+p)/100;
+  const ans = Math.round(end*100)/100;
+  if(ans === start) return null;
+  const q = mc(money(ans), [money(start), money(mid), money(start*(up?1.2:0.8)), money(ans+start*p/100)]);
+  if(!q) return null;
+  return {
+    s:NUM,
+    q:"A television costs " + money(start) + ". The price is " + (up?"increased":"decreased") + " by " + p + "%, and the new price is later " + (up?"decreased":"increased") + " by " + p + "%.<br><br>What is the final price?",
+    o:q.o, a:q.a,
+    e:"Do the two steps one at a time. The first change takes " + money(start) + " to " + money(mid) + ". The second " + p + "% is then worked out from " + money(mid) + ", not from the original price, so it is a different amount of money and the two changes do not cancel out. The final price is " + money(ans) + ". Expecting to land back on " + money(start) + " is the trap.",
+    sig:"pc:"+p+start+up
+  };
+}
+
+function gDecimalOp(){
+  const mode = ri(1,3);
+  if(mode === 1){
+    const a = ri(2,9)/10, b = ri(2,9)/100;
+    const ans = Math.round(a*b*1000)/1000;
+    const q = mc(String(ans), [String(Math.round(a*b*100)/100), String(Math.round(a*b*10000)/10000), String(Math.round(a*b*10)/10*10), String(ans*10)]);
+    if(!q) return null;
+    return {
+      s:NUM,
+      q:"What is " + a + " &times; " + b + "?",
+      o:q.o, a:q.a,
+      e:"Ignore the decimal points and multiply the digits first: " + (a*10) + " &times; " + (b*100) + " is " + (a*10)*(b*100) + ". Now count the decimal places in the question, one in " + a + " and two in " + b + ", making three altogether, so the answer needs three decimal places and comes to " + ans + ".",
+      sig:"dm:"+a+b
+    };
+  }
+  if(mode === 2){
+    const b = pick([0.1,0.01,0.5,0.25]);
+    const a = ri(2,40)/(b===0.01?1:2);
+    const ans = Math.round(a/b*1000)/1000;
+    const q = mc(String(ans), [String(Math.round(a*b*1000)/1000), String(ans/10), String(ans*10), String(a-b)]);
+    if(!q) return null;
+    return {
+      s:NUM,
+      q:"What is " + a + " &divide; " + b + "?",
+      o:q.o, a:q.a,
+      e:"Dividing by a number smaller than one always gives an answer larger than the number you started with, so the result must be bigger than " + a + ". Asking how many lots of " + b + " fit into " + a + " gives " + ans + ".",
+      sig:"dd:"+a+b
+    };
+  }
+  const n = ri(2,9), t = ri(0,9), h = ri(1,9);
+  const val = n + t/10 + h/100;
+  const place = pick(["tenths","hundredths","ones"]);
+  const digit = place === "tenths" ? t : place === "hundredths" ? h : n;
+  const q = mc(String(digit), [String(n), String(t), String(h), String(digit+1)]);
+  if(!q) return null;
+  return {
+    s:NUM,
+    q:"In the number " + val.toFixed(2) + ", which digit is in the <b>" + place + "</b> place?",
+    o:q.o, a:q.a,
+    e:"Place value runs to the right of the decimal point as tenths, then hundredths, then thousandths. Counting across from the decimal point in " + val.toFixed(2) + " puts " + digit + " in the " + place + " place.",
+    sig:"dp:"+val+place
+  };
+}
+
+function gCompareNumbers(){
+  const vals = [];
+  const base = ri(55,88)/100;
+  const set = shuf([base, base+0.04, base+0.08, base+0.12]).slice(0,4);
+  const forms = shuf(["dec","pct","frac","dec2"]);
+  const labels = set.map((v,i) => {
+    const f = forms[i];
+    if(f === "pct") return { txt: Math.round(v*100) + "%", val: Math.round(v*100)/100 };
+    if(f === "frac"){
+      const d = 20; const n = Math.round(v*d);
+      return { txt: frac(n,d), val: n/d };
+    }
+    return { txt: String(Math.round(v*100)/100), val: Math.round(v*100)/100 };
+  });
+  const vs = labels.map(l => l.val);
+  if(new Set(vs).size !== 4) return null;
+  const largest = Math.random() < 0.5;
+  const target = largest ? Math.max.apply(null, vs) : Math.min.apply(null, vs);
+  const correct = labels.find(l => l.val === target).txt;
+  const q = mc(correct, labels.map(l => l.txt));
+  if(!q) return null;
+  return {
+    s:NUM,
+    q:"Which of these is the <b>" + (largest ? "largest" : "smallest") + "</b>?",
+    o:q.o, a:q.a,
+    e:"Convert everything into the same form before comparing, because fractions, decimals and percentages cannot be judged side by side as they are written. Turning each into a decimal gives " + labels.map(l => l.txt + " = " + l.val).join(", ") + ". The " + (largest ? "largest" : "smallest") + " of those is " + target + ".",
+    sig:"cn:"+labels.map(l=>l.txt).join()+largest
+  };
+}
+
+function gRatioShare(){
+  const a = ri(2,7), b = ri(2,9);
+  if(a === b || gcd(a,b) !== 1) return null;
+  const unit = ri(3,30);
+  const total = (a+b)*unit;
+  const mode = pick(["larger","difference","smaller"]);
+  const big = Math.max(a,b)*unit, small = Math.min(a,b)*unit;
+  const ans = mode === "larger" ? big : mode === "smaller" ? small : big - small;
+  const q = mc(money(ans), [money(big), money(small), money(big-small), money(total/2), money(unit)]);
+  if(!q) return null;
+  const askText = mode === "difference" ? "How much more does one of them receive than the other?"
+    : mode === "larger" ? "How much does the one with the larger share receive?"
+    : "How much does the one with the smaller share receive?";
+  return {
+    s:NUM,
+    q: money(total) + " is shared between two people in the ratio " + a + " : " + b + ".<br><br>" + askText,
+    o:q.o, a:q.a,
+    e:"A ratio of " + a + " : " + b + " means the money is cut into " + a + " + " + b + " = " + (a+b) + " equal parts. Each part is " + money(total) + " &divide; " + (a+b) + " = " + money(unit) + ". From there the shares are " + money(a*unit) + " and " + money(b*unit) + ", and the answer to this question is " + money(ans) + ". Finding the value of one part first is the step that makes every ratio question straightforward.",
+    sig:"rs:"+a+b+unit+mode
+  };
+}
+
+function gHCFLCM(){
+  const wantH = Math.random() < 0.5;
+  const a = ri(8,60), b = ri(8,60);
+  if(a === b) return null;
+  const h = gcd(a,b), l = lcm(a,b);
+  if(wantH && h < 2) return null;
+  if(!wantH && l > 400) return null;
+  const ans = wantH ? h : l;
+  const q = mc(String(ans), [String(wantH ? l : h), String(a*b), String(Math.abs(a-b)), String(a+b)]);
+  if(!q) return null;
+  return {
+    s:NUM,
+    q:"What is the " + (wantH ? "highest common factor" : "lowest common multiple") + " of " + a + " and " + b + "?",
+    o:q.o, a:q.a,
+    e: wantH
+      ? "The highest common factor is the largest number that divides into both without a remainder. Checking the factors of " + a + " against the factors of " + b + ", the biggest one they share is " + h + ". It can never be larger than the smaller of the two numbers."
+      : "The lowest common multiple is the smallest number that both " + a + " and " + b + " divide into. Counting up in multiples of the larger number and testing each one against the smaller reaches " + l + ". It can never be smaller than the larger of the two numbers.",
+    sig:"hl:"+a+b+wantH
+  };
+}
+
+function gPrimes(){
+  const lo = ri(1,6)*10, hi = lo + pick([10,20,20,30]);
+  const isP = n => { if(n<2) return false; for(let i=2;i*i<=n;i++) if(n%i===0) return false; return true; };
+  const list = []; for(let n=lo;n<=hi;n++) if(isP(n)) list.push(n);
+  if(list.length < 2 || list.length > 7) return null;
+  const q = mc(String(list.length), [String(list.length+1), String(list.length-1), String(list.length+2), String(hi-lo)]);
+  if(!q) return null;
+  return {
+    s:NUM,
+    q:"How many <b>prime numbers</b> are there between " + lo + " and " + hi + " inclusive?",
+    o:q.o, a:q.a,
+    e:"A prime number has exactly two factors, itself and one. Testing each number in the range for divisibility by 2, 3, 5 and 7 is enough here, and it leaves " + list.join(", ") + ", which is " + list.length + " numbers. Remember that 1 is not prime, because it has only one factor.",
+    sig:"pm:"+lo+hi
+  };
+}
+
+function gNegatives(){
+  if(Math.random() < 0.5){
+    const start = -ri(2,15), rise = ri(3,20), fall = ri(2,15);
+    const ans = start + rise - fall;
+    const q = mc(ans + " &deg;C", [(start+rise) + " &deg;C", (start-rise+fall) + " &deg;C", (Math.abs(start)+rise-fall) + " &deg;C", (ans+fall) + " &deg;C"]);
+    if(!q) return null;
+    return {
+      s:NUM,
+      q:"At dawn the temperature was " + start + " &deg;C. By midday it had risen by " + rise + " degrees, and by midnight it had fallen by " + fall + " degrees.<br><br>What was the temperature at midnight?",
+      o:q.o, a:q.a,
+      e:"Move along the number line one step at a time. Starting at " + start + " and rising " + rise + " reaches " + (start+rise) + ". Falling " + fall + " from there reaches " + ans + ". Picturing a thermometer keeps the direction of each move clear.",
+      sig:"ng1:"+start+rise+fall
+    };
+  }
+  const a = -ri(3,20), b = ri(2,15), c = ri(2,12);
+  const ans = a + b + c;
+  const q = mc(String(ans), [String(a+b-c), String(a-b-c), String(Math.abs(a)+b+c), String(a-b+c)]);
+  if(!q) return null;
+  return {
+    s:NUM,
+    q:"What is " + a + " + " + b + " &minus; (&minus;" + c + ")?",
+    o:q.o, a:q.a,
+    e:"Subtracting a negative is the same as adding, so &minus; (&minus;" + c + ") becomes + " + c + ". The calculation is then " + a + " + " + b + " + " + c + ", which works out to " + ans + ". Two minus signs next to each other always turn into a plus.",
+    sig:"ng2:"+a+b+c
+  };
+}
+
+function gRemainderWord(){
+  const per = pick([12,15,18,24,25,30,40,45,48]);
+  const groups = ri(4,14);
+  const extra = ri(1,per-1);
+  const total = per*groups + extra;
+  const ctx = pick([
+    {t:"students", c:"buses", v:"seats"},
+    {t:"books", c:"boxes", v:"spaces"},
+    {t:"cupcakes", c:"trays", v:"spaces"},
+    {t:"chairs", c:"vans", v:"places"}
+  ]);
+  const ans = groups+1;
+  const q = mc(String(ans), [String(groups), String(groups+2), String(groups-1), String(groups+extra)]);
+  if(!q) return null;
+  return {
+    s:NUM,
+    q:"There are " + total + " " + ctx.t + " to be moved. Each of the " + ctx.c + " holds " + per + " " + ctx.v + ".<br><br>What is the smallest number of " + ctx.c + " needed?",
+    o:q.o, a:q.a,
+    e: total + " &divide; " + per + " is " + groups + " with " + extra + " left over. Those " + extra + " still have to be carried, so one more is needed and the answer is " + ans + ". Division questions in real situations often need rounding up rather than down, and ignoring the remainder is the common slip.",
+    sig:"rw:"+total+per
+  };
+}
+
+/* ---------- Algebra and patterns ---------- */
+
+function gLinearPattern(){
+  const a = ri(2,15), d = ri(3,12);
+  const terms = []; for(let i=0;i<4;i++) terms.push(a + d*i);
+  const which = pick([10,15,20,25,30,50]);
+  const ans = a + d*(which-1);
+  const q = mc(String(ans), [String(a + d*which), String(a*which), String(d*which), String(ans-d)]);
+  if(!q) return null;
+  return {
+    s:ALG,
+    q:"Look at this number pattern:<br><br>" + terms.join(", ") + ", ...<br><br>What is the " + which + "th term?",
+    o:q.o, a:q.a,
+    e:"The pattern goes up by " + d + " each time. To reach the " + which + "th term you make " + (which-1) + " jumps of " + d + " from the first term, not " + which + " jumps, because the first term is already there before any jump. So it is " + a + " + " + (which-1) + " &times; " + d + ", which is " + ans + ".",
+    sig:"lp:"+a+d+which
+  };
+}
+
+function gQuadPattern(){
+  const start = ri(1,6), d0 = ri(2,6), step = ri(1,4);
+  const terms = [start];
+  let d = d0;
+  for(let i=0;i<4;i++){ terms.push(terms[terms.length-1] + d); d += step; }
+  const ans = terms[4];
+  const shown = terms.slice(0,4);
+  const q = mc(String(ans), [String(shown[3] + d0), String(shown[3] + (d - step*2)), String(ans + step), String(shown[3]*2)]);
+  if(!q) return null;
+  return {
+    s:ALG,
+    q:"Look at this number pattern:<br><br>" + shown.join(", ") + ", ...<br><br>What is the next number?",
+    o:q.o, a:q.a,
+    e:"The gaps between the terms are not equal, so look at the gaps themselves: " + (shown[1]-shown[0]) + ", " + (shown[2]-shown[1]) + ", " + (shown[3]-shown[2]) + ". Those are growing by " + step + " each time, so the next gap must be " + (shown[3]-shown[2]+step) + ". Adding that to " + shown[3] + " gives " + ans + ".",
+    sig:"qp:"+start+d0+step
+  };
+}
+
+function gSolveEquation(){
+  const form = ri(1,3);
+  let text, ans, w1, w2, w3, why;
+  if(form === 1){
+    const m = ri(2,9), n = ri(2,15), b = ri(2,30);
+    const c = m*n + b;
+    text = m + "n + " + b + " = " + c;
+    ans = n; w1 = c/m; w2 = c-b; w3 = (c+b)/m;
+    why = "Undo the operations in reverse order. Take " + b + " off both sides to get " + m + "n = " + (c-b) + ", then divide both sides by " + m + " to get n = " + n + ". Checking is quick: " + m + " &times; " + n + " + " + b + " does come to " + c + ".";
+  } else if(form === 2){
+    const m = ri(2,8), n = ri(2,12), b = ri(1,9);
+    const c = m*(n+b);
+    text = m + "(n + " + b + ") = " + c;
+    ans = n; w1 = c/m; w2 = c-b; w3 = c/m+b;
+    why = "The bracket is multiplied by " + m + ", so divide both sides by " + m + " first to get n + " + b + " = " + c/m + ". Taking " + b + " off both sides then leaves n = " + n + ".";
+  } else {
+    const m = ri(2,9), n = ri(3,15), b = ri(2,20);
+    const c = m*n - b;
+    text = m + "n &minus; " + b + " = " + c;
+    ans = n; w1 = c/m; w2 = (c-b)/m; w3 = c+b;
+    why = "Add " + b + " to both sides first, which gives " + m + "n = " + (c+b) + ". Dividing both sides by " + m + " then leaves n = " + n + ". A common slip is to subtract the " + b + " instead of adding it back.";
+  }
+  const q = mc(String(ans), [String(w1), String(w2), String(w3), String(ans+1)]);
+  if(!q) return null;
+  return { s:ALG, q:"What is the value of n?<br><br>" + text, o:q.o, a:q.a, e:why, sig:"sq:"+text };
+}
+
+function gFunctionMachine(){
+  const m = ri(2,9), b = ri(2,20);
+  const sub = Math.random() < 0.5;
+  const inp = ri(3,20);
+  const out = sub ? m*inp - b : m*inp + b;
+  const reverse = Math.random() < 0.5;
+  if(reverse){
+    const q = mc(String(inp), [String(out/m), String(sub ? (out-b)/m : (out+b)/m), String(out-b), String(inp+1)]);
+    if(!q) return null;
+    return {
+      s:ALG,
+      q:"A number machine multiplies the input by " + m + " and then " + (sub ? "subtracts " : "adds ") + b + ".<br><br>The output is " + out + ". What was the input?",
+      o:q.o, a:q.a,
+      e:"To work backwards you undo each step in the opposite order, so start with the last operation. " + (sub ? "Add " + b + " back on" : "Take " + b + " off") + " to get " + (m*inp) + ", then divide by " + m + " to reach " + inp + ". Doing the steps in the original order instead is what produces the wrong answers here.",
+      sig:"fm1:"+m+b+sub+inp
+    };
+  }
+  const q = mc(String(out), [String(m*(sub ? inp-b : inp+b)), String(sub ? inp-b*m : inp+b*m), String(m*inp), String(out+m)]);
+  if(!q) return null;
+  return {
+    s:ALG,
+    q:"A number machine multiplies the input by " + m + " and then " + (sub ? "subtracts " : "adds ") + b + ".<br><br>What is the output when the input is " + inp + "?",
+    o:q.o, a:q.a,
+    e:"Follow the steps in order. First " + inp + " &times; " + m + " gives " + m*inp + ", then " + (sub ? "subtracting " : "adding ") + b + " gives " + out + ". Doing the " + (sub ? "subtraction" : "addition") + " first would change the answer, which is why the order the machine states matters.",
+    sig:"fm2:"+m+b+sub+inp
+  };
+}
+
+function gMatchstick(){
+  const shapes = [
+    {n:"squares", per:3, first:4, desc:"squares"},
+    {n:"triangles", per:2, first:3, desc:"triangles"},
+    {n:"hexagons", per:5, first:6, desc:"hexagons"},
+    {n:"pentagons", per:4, first:5, desc:"pentagons"}
+  ];
+  const sh = pick(shapes);
+  const k = pick([12,15,20,25,30,40,50]);
+  const ans = sh.per*k + 1;
+  const q = mc(String(ans), [String(sh.first*k), String(sh.per*k), String(sh.per*(k+1)+1), String(ans+sh.per)]);
+  if(!q) return null;
+  return {
+    s:ALG,
+    q:"Matchsticks are used to build a row of " + sh.desc + ", each new shape sharing a side with the one before it. One " + sh.n.slice(0,-1) + " needs " + sh.first + " matchsticks, two need " + (sh.per*2+1) + ", and three need " + (sh.per*3+1) + ".<br><br>How many matchsticks are needed for " + k + " " + sh.n + "?",
+    o:q.o, a:q.a,
+    e:"After the first shape, each new one only needs " + sh.per + " extra matchsticks because it borrows a side from the shape before it. So the rule is " + sh.per + " for every shape plus 1 extra to close off the very start: " + sh.per + " &times; " + k + " + 1 = " + ans + ". Multiplying " + sh.first + " by " + k + " counts the shared sides twice.",
+    sig:"ms:"+sh.n+k
+  };
+}
+
+function gSubstitution(){
+  const a = ri(2,9), b = ri(2,9), c = ri(2,6);
+  if(a === b) return null;
+  const form = ri(1,3);
+  let text, ans;
+  if(form === 1){ text = "3a + 2b &minus; " + c; ans = 3*a + 2*b - c; }
+  else if(form === 2){ text = "ab &minus; " + c + "a"; ans = a*b - c*a; }
+  else { text = "2(a + b) + " + c + "b"; ans = 2*(a+b) + c*b; }
+  const q = mc(String(ans), [String(ans+a), String(ans-b), String(a+b+c), String(ans+c)]);
+  if(!q) return null;
+  return {
+    s:ALG,
+    q:"If a = " + a + " and b = " + b + ", what is the value of " + text + "?",
+    o:q.o, a:q.a,
+    e:"Replace each letter with its number and then follow the order of operations. Two letters written together, such as ab, means they are multiplied. Substituting gives " + ans + ".",
+    sig:"su:"+a+b+c+form
+  };
+}
+
+function gBalance(){
+  const items = [
+    {a:"triangle", b:"circle"},
+    {a:"square", b:"star"},
+    {a:"cube", b:"cylinder"},
+    {a:"red block", b:"blue block"}
+  ];
+  const it = pick(items);
+  const x = ri(6,20), y = ri(3,x-1);
+  const s1 = 2*x + y, s2 = x + 2*y;
+  const askX = Math.random() < 0.5;
+  const ans = askX ? x : y;
+  const q = mc(String(ans), [String(askX ? y : x), String(x+y), String(Math.abs(x-y)), String(ans+1)]);
+  if(!q) return null;
+  return {
+    s:ALG,
+    q:"Two " + it.a + "s and one " + it.b + " have a total mass of " + s1 + " grams.<br>One " + it.a + " and two " + it.b + "s have a total mass of " + s2 + " grams.<br><br>What is the mass of one " + (askX ? it.a : it.b) + ", in grams?",
+    o:q.o, a:q.a,
+    e:"Compare the two statements. Swapping one " + it.a + " for one " + it.b + " changes the total from " + s1 + " to " + s2 + " grams, a difference of " + (s1-s2) + " grams, so one " + it.a + " is " + (x-y) + " grams heavier than one " + it.b + ". Substituting that back into either statement gives " + it.a + " = " + x + " grams and " + it.b + " = " + y + " grams.",
+    sig:"bl:"+x+y+askX
+  };
+}
+
+/* ---------- Measures and units ---------- */
+
+function gRectDims(){
+  const w = ri(3,15), l = w + ri(1,12);
+  const area = w*l, per = 2*(w+l);
+  if(Math.random() < 0.5){
+    const q = mc(per + " cm", [(area/2) + " cm", (w+l) + " cm", (4*l) + " cm", (per+w) + " cm"]);
+    if(!q) return null;
+    return {
+      s:MEA,
+      q:"A rectangle has an area of " + area + " cm&sup2; and a width of " + w + " cm.<br><br>What is its perimeter?",
+      o:q.o, a:q.a,
+      e:"Find the missing side first. Area is length &times; width, so the length is " + area + " &divide; " + w + " = " + l + " cm. The perimeter adds up all four sides, which is 2 &times; (" + l + " + " + w + ") = " + per + " cm.",
+      sig:"rd1:"+w+l
+    };
+  }
+  const q = mc(area + " cm&sup2;", [(per) + " cm&sup2;", (w*l/2) + " cm&sup2;", ((per/2)*w) + " cm&sup2;", (area+w) + " cm&sup2;"]);
+  if(!q) return null;
+  return {
+    s:MEA,
+    q:"A rectangle has a perimeter of " + per + " cm and a width of " + w + " cm.<br><br>What is its area?",
+    o:q.o, a:q.a,
+    e:"The perimeter is made of two lengths and two widths. Taking off the two widths leaves " + per + " &minus; " + (2*w) + " = " + (2*l) + " cm for the two lengths, so each length is " + l + " cm. The area is then " + l + " &times; " + w + " = " + area + " cm&sup2;.",
+    sig:"rd2:"+w+l
+  };
+}
+
+function gCompositeArea(){
+  const W = ri(8,20), H = ri(6,15);
+  const w = ri(2,W-4), h = ri(2,H-3);
+  const area = W*H - w*h;
+  const per = 2*(W+H);
+  if(Math.random() < 0.5){
+    const q = mc(area + " m&sup2;", [(W*H) + " m&sup2;", (w*h) + " m&sup2;", (W*H + w*h) + " m&sup2;", (area - w) + " m&sup2;"]);
+    if(!q) return null;
+    return {
+      s:MEA,
+      q:"An L-shaped garden bed is made by cutting a rectangle measuring " + w + " m by " + h + " m out of one corner of a rectangle measuring " + W + " m by " + H + " m.<br><br>What is the area of the garden bed?",
+      o:q.o, a:q.a,
+      e:"Work out the whole rectangle first: " + W + " &times; " + H + " = " + (W*H) + " m&sup2;. Then take away the piece that was removed, " + w + " &times; " + h + " = " + (w*h) + " m&sup2;. That leaves " + area + " m&sup2;. Splitting an awkward shape into rectangles, or starting from a big one and subtracting, works for any composite shape.",
+      sig:"ca1:"+W+H+w+h
+    };
+  }
+  const q = mc(per + " m", [(2*(W+H) - 2*w) + " m", (2*(W+H) + 2*w) + " m", (W+H) + " m", (per - w - h) + " m"]);
+  if(!q) return null;
+  return {
+    s:MEA,
+    q:"An L-shaped garden bed is made by cutting a rectangle measuring " + w + " m by " + h + " m out of one corner of a rectangle measuring " + W + " m by " + H + " m.<br><br>What is the perimeter of the garden bed?",
+    o:q.o, a:q.a,
+    e:"This one surprises people. Cutting a rectangle out of a corner creates two new edges, but they are exactly as long as the two edges they replaced, just shifted inwards. The perimeter is therefore unchanged at 2 &times; (" + W + " + " + H + ") = " + per + " m, even though the area has gone down.",
+    sig:"ca2:"+W+H+w+h
+  };
+}
+
+function gTriangleArea(){
+  const b = ri(2,20)*2, h = ri(3,18);
+  const area = b*h/2;
+  const q = mc(area + " cm&sup2;", [(b*h) + " cm&sup2;", (b+h) + " cm&sup2;", (2*(b+h)) + " cm&sup2;", (area/2) + " cm&sup2;"]);
+  if(!q) return null;
+  return {
+    s:MEA,
+    q:"A triangle has a base of " + b + " cm and a perpendicular height of " + h + " cm.<br><br>What is its area?",
+    o:q.o, a:q.a,
+    e:"A triangle is exactly half of a rectangle with the same base and height. The rectangle would have an area of " + b + " &times; " + h + " = " + (b*h) + " cm&sup2;, so the triangle is half of that, which is " + area + " cm&sup2;. Forgetting to halve is the most common error.",
+    sig:"ta:"+b+h
+  };
+}
+
+function gVolumePrism(){
+  const a = ri(2,12), b = ri(2,12), c = ri(2,12);
+  const v = a*b*c;
+  const q = mc(v + " cm&sup3;", [(a+b+c) + " cm&sup3;", (2*(a*b+b*c+a*c)) + " cm&sup3;", (a*b) + " cm&sup3;", (v*2) + " cm&sup3;"]);
+  if(!q) return null;
+  return {
+    s:MEA,
+    q:"A rectangular box measures " + a + " cm by " + b + " cm by " + c + " cm.<br><br>What is its volume?",
+    o:q.o, a:q.a,
+    e:"Volume is length &times; width &times; height, so " + a + " &times; " + b + " &times; " + c + " = " + v + " cm&sup3;. One of the wrong answers here is the surface area, which is what you get by adding up the areas of the six faces instead.",
+    sig:"vp:"+a+b+c
+  };
+}
+
+function gCubesFit(){
+  const s = pick([2,3,4,5]);
+  const x = s*ri(2,6), y = s*ri(2,5), z = s*ri(2,4);
+  const n = (x/s)*(y/s)*(z/s);
+  const q = mc(String(n), [String(x*y*z/s), String((x*y*z)/(s*s)), String(n*s), String(x*y*z)]);
+  if(!q) return null;
+  return {
+    s:MEA,
+    q:"How many cubes with sides of " + s + " cm are needed to completely fill a box measuring " + x + " cm by " + y + " cm by " + z + " cm?",
+    o:q.o, a:q.a,
+    e:"Work out how many cubes fit along each edge: " + (x/s) + ", " + (y/s) + " and " + (z/s) + ". Multiplying those together gives " + n + " cubes. You can check it against the volumes: the box holds " + (x*y*z) + " cm&sup3; and each cube takes up " + (s*s*s) + " cm&sup3;, which agrees.",
+    sig:"cf:"+s+x+y+z
+  };
+}
+
+function gUnitConvert(){
+  const kind = pick(["length","mass","capacity"]);
+  if(kind === "length"){
+    const km = ri(1,4) + ri(1,9)/10, m = ri(1,9)*50, cm = ri(2,9)*1000;
+    const total = km*1000 + m + cm/100;
+    const q = mc(total + " m", [(km+m+cm) + " m", (km*1000+m+cm) + " m", (total/10) + " m", (total+cm) + " m"]);
+    if(!q) return null;
+    return {
+      s:MEA,
+      q:"What is " + km + " km + " + m + " m + " + cm + " cm, written in metres?",
+      o:q.o, a:q.a,
+      e:"Convert everything to metres before adding. " + km + " km is " + (km*1000) + " m, and " + cm + " cm is " + (cm/100) + " m because there are 100 centimetres in a metre. Adding all three gives " + total + " m.",
+      sig:"uc1:"+km+m+cm
+    };
+  }
+  if(kind === "mass"){
+    const kg = ri(1,6) + ri(1,9)/10, g = ri(1,9)*50;
+    const total = kg*1000 + g;
+    const q = mc(total + " g", [(kg+g) + " g", (kg*100+g) + " g", (total/10) + " g", (total-g) + " g"]);
+    if(!q) return null;
+    return {
+      s:MEA,
+      q:"What is " + kg + " kg + " + g + " g, written in grams?",
+      o:q.o, a:q.a,
+      e:"There are 1000 grams in a kilogram, so " + kg + " kg is " + (kg*1000) + " g. Adding the extra " + g + " g gives " + total + " g altogether.",
+      sig:"uc2:"+kg+g
+    };
+  }
+  const L = ri(1,8) + ri(1,9)/10, ml = ri(1,9)*50;
+  const total = L*1000 + ml;
+  const q = mc(total + " mL", [(L+ml) + " mL", (L*100+ml) + " mL", (total/10) + " mL", (total-ml) + " mL"]);
+  if(!q) return null;
+  return {
+    s:MEA,
+    q:"What is " + L + " L + " + ml + " mL, written in millilitres?",
+    o:q.o, a:q.a,
+    e:"There are 1000 millilitres in a litre, so " + L + " L is " + (L*1000) + " mL. Adding the extra " + ml + " mL gives " + total + " mL.",
+    sig:"uc3:"+L+ml
+  };
+}
+
+function gCapacityDivide(){
+  const per = pick([125,150,200,250,300,400]);
+  const n = ri(6,24);
+  const totalMl = per*n;
+  const totalL = totalMl/1000;
+  const q = mc(String(n), [String(Math.round(totalL/per*1000)/1000), String(n*2), String(Math.floor(totalMl/100)), String(n+1)]);
+  if(!q) return null;
+  return {
+    s:MEA,
+    q: totalL + " litres of juice is poured into cups holding " + per + " mL each.<br><br>How many cups can be filled?",
+    o:q.o, a:q.a,
+    e:"Both amounts have to be in the same unit before dividing. " + totalL + " L is " + totalMl + " mL, and dividing that by " + per + " mL gives " + n + " cups. Dividing litres by millilitres without converting first is what produces the wildly wrong answers.",
+    sig:"cd:"+per+n
+  };
+}
+
+function gElapsedTime(){
+  const h = ri(1,11), m = pick([0,5,10,15,20,25,30,35,40,45,50,55]);
+  const pm = Math.random() < 0.5;
+  const dh = ri(1,4), dm = pick([5,10,15,20,25,35,40,45,50,55]);
+  let th = h + dh, tm = m + dm;
+  if(tm >= 60){ tm -= 60; th += 1; }
+  let ampm = pm ? "pm" : "am";
+  if(th >= 12){ th -= 12; ampm = pm ? "am" : "pm"; }
+  if(th === 0) th = 12;
+  const f = (a,b,c) => a + ":" + (b<10?"0":"") + b + " " + c;
+  const ans = f(th,tm,ampm);
+  const q = mc(ans, [f(th, (tm+30)%60, ampm), f((th%12)+1, tm, ampm), f(th===1?12:th-1, tm, ampm), f(th, tm, ampm==="am"?"pm":"am")]);
+  if(!q) return null;
+  return {
+    s:MEA,
+    q:"A film starts at " + f(h,m,pm?"pm":"am") + " and runs for " + dh + " hours and " + dm + " minutes.<br><br>What time does it finish?",
+    o:q.o, a:q.a,
+    e:"Add the hours first to reach " + f(((h+dh)>12?h+dh-12:h+dh), m, "") .trim() + ", then add the " + dm + " minutes. Because " + m + " + " + dm + " is " + (m+dm) + ", " + (m+dm>=60 ? "that passes 60, so an extra hour is carried and " + (m+dm-60) + " minutes are left over" : "no extra hour is needed") + ". The finishing time is " + ans + ".",
+    sig:"et:"+h+m+pm+dh+dm
+  };
+}
+
+function gTimetable(){
+  const gap = pick([12,15,18,20,25,30,40]);
+  const h = ri(6,9), m = pick([0,5,10,15,20]);
+  const n = ri(4,8);
+  const totalMin = h*60 + m + gap*(n-1);
+  const th = Math.floor(totalMin/60), tm = totalMin%60;
+  const f = (a,b) => (a>12?a-12:a) + ":" + (b<10?"0":"") + b + " " + (a>=12?"pm":"am");
+  const ans = f(th,tm);
+  const wrongMin = h*60 + m + gap*n;
+  const q = mc(ans, [f(Math.floor(wrongMin/60), wrongMin%60), f(th, (tm+gap)%60), f(th-1, tm), f(th, (tm+30)%60)]);
+  if(!q) return null;
+  return {
+    s:MEA,
+    q:"The first bus of the day leaves at " + f(h,m) + " and buses then leave every " + gap + " minutes.<br><br>What time does the " + n + "th bus leave?",
+    o:q.o, a:q.a,
+    e:"The first bus leaves before any gap has passed, so by the " + n + "th bus only " + (n-1) + " gaps have gone by, not " + n + ". That is " + (n-1) + " &times; " + gap + " = " + (gap*(n-1)) + " minutes after " + f(h,m) + ", which brings you to " + ans + ".",
+    sig:"tt:"+gap+h+m+n
+  };
+}
+
+function gTimeZone(){
+  const cities = [
+    {a:"Sydney", b:"Perth", diff:3},
+    {a:"Brisbane", b:"Perth", diff:2},
+    {a:"Sydney", b:"Adelaide", diff:1},
+    {a:"Melbourne", b:"Perth", diff:3}
+  ];
+  const c = pick(cities);
+  const h = ri(1,11), m = pick([0,10,15,20,30,45,50]);
+  const ahead = Math.random() < 0.5;
+  const pm = Math.random() < 0.5;
+  let th = ahead ? h - c.diff : h + c.diff;
+  let ampm = pm ? "pm" : "am";
+  if(th <= 0){ th += 12; ampm = pm ? "am" : "pm"; }
+  if(th > 12){ th -= 12; ampm = pm ? "am" : "pm"; }
+  const f = (a,b,x) => a + ":" + (b<10?"0":"") + b + " " + x;
+  const ans = f(th,m,ampm);
+  const q = mc(ans, [f(((h+c.diff-1)%12)+1, m, pm?"pm":"am"), f(((h-c.diff+11)%12)+1, m, pm?"pm":"am"), f(h, m, pm?"pm":"am"), f(th, (m+30)%60, ampm)]);
+  if(!q) return null;
+  return {
+    s:MEA,
+    q: c.a + " is " + c.diff + " hours ahead of " + c.b + ".<br><br>When the time in " + (ahead ? c.a : c.b) + " is " + f(h,m,pm?"pm":"am") + ", what is the time in " + (ahead ? c.b : c.a) + "?",
+    o:q.o, a:q.a,
+    e: (ahead
+        ? "Going from " + c.a + " to " + c.b + " means going backwards in time, so subtract " + c.diff + " hours."
+        : "Going from " + c.b + " to " + c.a + " means going forwards in time, so add " + c.diff + " hours.") +
+       " That gives " + ans + ". Working out which direction to move before doing any arithmetic is the part worth slowing down for.",
+    sig:"tz:"+c.a+c.b+h+m+ahead+pm
+  };
+}
+
+function gSpeed(){
+  const speed = pick([12,15,18,20,24,30,40,50,60,80]);
+  const mins = pick([30,45,60,90,120,150,180]);
+  const dist = speed*mins/60;
+  if(dist !== Math.round(dist)) return null;
+  if(Math.random() < 0.5){
+    const q = mc(dist + " km", [(speed*mins) + " km", (speed*mins/100) + " km", (dist*2) + " km", (speed+mins) + " km"]);
+    if(!q) return null;
+    return {
+      s:MEA,
+      q:"A cyclist rides at a steady " + speed + " km/h for " + mins + " minutes.<br><br>How far does she travel?",
+      o:q.o, a:q.a,
+      e: mins + " minutes is " + (mins/60) + " of an hour. Distance is speed &times; time, so " + speed + " &times; " + (mins/60) + " = " + dist + " km. The units have to agree first, because multiplying kilometres per hour by a number of minutes gives nonsense.",
+      sig:"sp1:"+speed+mins
+    };
+  }
+  const q = mc(speed + " km/h", [(dist*mins/60) + " km/h", (dist/mins) + " km/h", (speed*2) + " km/h", (dist+mins) + " km/h"]);
+  if(!q) return null;
+  return {
+    s:MEA,
+    q:"A car travels " + dist + " km in " + mins + " minutes.<br><br>What is its average speed in kilometres per hour?",
+    o:q.o, a:q.a,
+    e:"Speed in km/h means the distance covered in one whole hour. " + mins + " minutes is " + (mins/60) + " of an hour, so dividing " + dist + " km by " + (mins/60) + " gives " + speed + " km/h.",
+    sig:"sp2:"+speed+mins
+  };
+}
+
+function gScaleMap(){
+  const s = pick([2,4,5,10,20,25,50]);
+  const cm = ri(2,18)/2;
+  const km = cm*s;
+  if(Math.random() < 0.5){
+    const q = mc(km + " km", [(cm+s) + " km", (km/10) + " km", (cm*s*2) + " km", (s/cm) + " km"]);
+    if(!q) return null;
+    return {
+      s:MEA,
+      q:"On a map, 1 cm represents " + s + " km.<br><br>Two towns are " + cm + " cm apart on the map. What is the real distance between them?",
+      o:q.o, a:q.a,
+      e:"Every centimetre on the map stands for " + s + " km on the ground, so multiply: " + cm + " &times; " + s + " = " + km + " km.",
+      sig:"sm1:"+s+cm
+    };
+  }
+  const q = mc(cm + " cm", [(km*s) + " cm", (km/s/10) + " cm", (cm*2) + " cm", (km-s) + " cm"]);
+  if(!q) return null;
+  return {
+    s:MEA,
+    q:"On a map, 1 cm represents " + s + " km.<br><br>Two towns are " + km + " km apart in real life. How far apart are they on the map?",
+    o:q.o, a:q.a,
+    e:"This is the reverse of the usual question, so divide instead of multiplying: " + km + " &divide; " + s + " = " + cm + " cm. Checking the direction of the scale before calculating stops you multiplying when you should divide.",
+    sig:"sm2:"+s+cm
+  };
+}
+
+/* ---------- Space and geometry ---------- */
+
+function gAngles(){
+  const mode = ri(1,4);
+  let total, given, name, why;
+  if(mode === 1){ total = 180; given = [ri(30,80), ri(30,70)]; name = "on a straight line"; }
+  else if(mode === 2){ total = 360; given = [ri(60,120), ri(50,110), ri(40,90)]; name = "around a point"; }
+  else if(mode === 3){ total = 180; given = [ri(35,85), ri(35,80)]; name = "in a triangle"; }
+  else { total = 360; given = [ri(60,120), ri(60,120), ri(50,100)]; name = "in a quadrilateral"; }
+  const sum = given.reduce((a,b)=>a+b,0);
+  const ans = total - sum;
+  if(ans < 15 || ans > 170) return null;
+  const q = mc(ans + "&deg;", [(total-sum-10) + "&deg;", (sum) + "&deg;", ((total===180?360:180)-sum) + "&deg;", (ans+20) + "&deg;"]);
+  if(!q) return null;
+  const ctx = mode === 1 ? "Three angles sit together on a straight line. Two of them measure " + given.join("&deg; and ") + "&deg;."
+    : mode === 2 ? "Four angles meet at a point. Three of them measure " + given.slice(0,2).join("&deg;, ") + "&deg; and " + given[2] + "&deg;."
+    : mode === 3 ? "Two angles of a triangle measure " + given.join("&deg; and ") + "&deg;."
+    : "Three angles of a quadrilateral measure " + given.slice(0,2).join("&deg;, ") + "&deg; and " + given[2] + "&deg;.";
+  return {
+    s:SPA,
+    q: ctx + "<br><br>What is the size of the remaining angle?",
+    o:q.o, a:q.a,
+    e:"Angles " + name + " always add up to " + total + " degrees. The angles you are given come to " + sum + " degrees, so the one left over must be " + total + " &minus; " + sum + " = " + ans + " degrees. Knowing which total applies, 180 or 360, is the whole question.",
+    sig:"an:"+mode+given.join()
+  };
+}
+
+const SOLIDS = [
+  {n:"cube", f:6, e:12, v:8},
+  {n:"rectangular prism", f:6, e:12, v:8},
+  {n:"triangular prism", f:5, e:9, v:6},
+  {n:"square pyramid", f:5, e:8, v:5},
+  {n:"triangular pyramid", f:4, e:6, v:4},
+  {n:"hexagonal prism", f:8, e:18, v:12},
+  {n:"pentagonal prism", f:7, e:15, v:10}
+];
+
+function gSolidProperties(){
+  const s = pick(SOLIDS);
+  const what = pick(["faces","edges","vertices"]);
+  const ans = what === "faces" ? s.f : what === "edges" ? s.e : s.v;
+  const pool = [];
+  SOLIDS.forEach(x => { pool.push(String(x.f)); pool.push(String(x.e)); pool.push(String(x.v)); });
+  const q = mc(String(ans), pool);
+  if(!q) return null;
+  return {
+    s:SPA,
+    q:"How many <b>" + what + "</b> does " + art(s.n) + " " + s.n + " have?",
+    o:q.o, a:q.a,
+    e:"" + art(s.n).charAt(0).toUpperCase() + art(s.n).slice(1) + " " + s.n + " has " + s.f + " faces, " + s.e + " edges and " + s.v + " vertices, so the answer is " + ans + ". Faces are the flat surfaces, edges are the lines where two faces meet, and vertices are the corner points where edges meet. Counting them in an organised way, such as top, bottom and then around the sides, avoids missing any.",
+    sig:"sl:"+s.n+what
+  };
+}
+
+function gSymmetry(){
+  const shapes = [
+    {n:"square", l:4, r:4},
+    {n:"rectangle", l:2, r:2},
+    {n:"equilateral triangle", l:3, r:3},
+    {n:"regular pentagon", l:5, r:5},
+    {n:"regular hexagon", l:6, r:6},
+    {n:"regular octagon", l:8, r:8},
+    {n:"isosceles triangle", l:1, r:1},
+    {n:"parallelogram", l:0, r:2},
+    {n:"rhombus", l:2, r:2}
+  ];
+  const s = pick(shapes);
+  const q = mc(String(s.l), ["0","1","2","3","4","5","6","8"]);
+  if(!q) return null;
+  return {
+    s:SPA,
+    q:"How many <b>lines of symmetry</b> does " + art(s.n) + " " + s.n + " have?",
+    o:q.o, a:q.a,
+    e:"A line of symmetry cuts a shape so that one half is the exact mirror image of the other. " + art(s.n).charAt(0).toUpperCase() + art(s.n).slice(1) + " " + s.n + " has " + s.l + ". " + (s.n === "parallelogram" ? "A parallelogram catches people out: it looks balanced and it does have rotational symmetry, but no fold line produces matching halves." : "For a regular shape the number of lines of symmetry always matches the number of sides.") ,
+    sig:"sy:"+s.n
+  };
+}
+
+function gCoordinates(){
+  const x = ri(1,9), y = ri(1,9);
+  if(Math.random() < 0.5){
+    const dx = ri(2,7)*(Math.random()<0.5?1:-1);
+    const dy = ri(2,7)*(Math.random()<0.5?1:-1);
+    const nx = x+dx, ny = y+dy;
+    const q = mc("(" + nx + ", " + ny + ")", ["(" + (x-dx) + ", " + (y-dy) + ")", "(" + ny + ", " + nx + ")", "(" + nx + ", " + y + ")", "(" + x + ", " + ny + ")"]);
+    if(!q) return null;
+    return {
+      s:SPA,
+      q:"The point (" + x + ", " + y + ") is moved " + Math.abs(dx) + " units to the " + (dx>0?"right":"left") + " and " + Math.abs(dy) + " units " + (dy>0?"up":"down") + ".<br><br>What are the coordinates of its new position?",
+      o:q.o, a:q.a,
+      e:"The first number in a coordinate pair is the horizontal position and the second is the vertical one. Moving " + (dx>0?"right":"left") + " changes the first from " + x + " to " + nx + ", and moving " + (dy>0?"up":"down") + " changes the second from " + y + " to " + ny + ". The new point is (" + nx + ", " + ny + ").",
+      sig:"co1:"+x+y+dx+dy
+    };
+  }
+  const x2 = x + ri(3,8), y2 = y + ri(3,8);
+  const q = mc("(" + x2 + ", " + y2 + ")", ["(" + x + ", " + y + ")", "(" + y2 + ", " + x2 + ")", "(" + x2 + ", " + y + ")", "(" + x + ", " + y2 + ")"]);
+  if(!q) return null;
+  return {
+    s:SPA,
+    q:"Three corners of a rectangle are at (" + x + ", " + y + "), (" + x2 + ", " + y + ") and (" + x + ", " + y2 + ").<br><br>Where is the fourth corner?",
+    o:q.o, a:q.a,
+    e:"Opposite sides of a rectangle are equal and parallel, so the fourth corner lines up horizontally with (" + x + ", " + y2 + ") and vertically with (" + x2 + ", " + y + "). That puts it at (" + x2 + ", " + y2 + "). Sketching the three known points quickly makes the missing corner obvious.",
+    sig:"co2:"+x+y+x2+y2
+  };
+}
+
+function gClockAngle(){
+  const mins = pick([5,10,15,20,25,30,40,45,50]);
+  const ans = mins*6;
+  const q = mc(ans + "&deg;", [(mins) + "&deg;", (mins*12) + "&deg;", (ans/2) + "&deg;", (360-ans) + "&deg;"]);
+  if(!q) return null;
+  return {
+    s:SPA,
+    q:"Through how many degrees does the <b>minute hand</b> of a clock turn in " + mins + " minutes?",
+    o:q.o, a:q.a,
+    e:"The minute hand sweeps a full 360 degrees in 60 minutes, so each minute is 360 &divide; 60 = 6 degrees. In " + mins + " minutes it turns " + mins + " &times; 6 = " + ans + " degrees.",
+    sig:"cl:"+mins
+  };
+}
+
+function gPolygonAngle(){
+  const polys = [
+    {n:"triangle", s:3}, {n:"quadrilateral", s:4}, {n:"pentagon", s:5},
+    {n:"hexagon", s:6}, {n:"octagon", s:8}
+  ];
+  const p = pick(polys);
+  const sum = (p.s-2)*180;
+  const q = mc(sum + "&deg;", [(p.s*180) + "&deg;", ((p.s-1)*180) + "&deg;", (360) + "&deg;", (p.s*90) + "&deg;"]);
+  if(!q) return null;
+  return {
+    s:SPA,
+    q:"What is the sum of the interior angles of " + art(p.n) + " " + p.n + "?",
+    o:q.o, a:q.a,
+    e:"Any polygon can be split into triangles by drawing lines from one corner to all the others. " + art(p.n).charAt(0).toUpperCase() + art(p.n).slice(1) + " " + p.n + " with " + p.s + " sides splits into " + (p.s-2) + " triangle" + (p.s-2===1?"":"s") + ", and each triangle contributes 180 degrees, so the total is " + (p.s-2) + " &times; 180 = " + sum + " degrees.",
+    sig:"pa:"+p.n
+  };
+}
+
+/* ---------- Chance and data ---------- */
+
+function gMeanMissing(){
+  const n = ri(4,6);
+  const mean = ri(8,30);
+  const vals = [];
+  for(let i=0;i<n-1;i++) vals.push(mean + ri(-6,6));
+  const sum = vals.reduce((a,b)=>a+b,0);
+  const miss = mean*n - sum;
+  if(miss < 1 || miss > 60) return null;
+  const q = mc(String(miss), [String(mean), String(mean*n), String(miss+mean), String(Math.round(sum/(n-1)))]);
+  if(!q) return null;
+  return {
+    s:DAT,
+    q:"The mean of " + n + " numbers is " + mean + ". " + (n-1) + " of the numbers are " + vals.join(", ") + ".<br><br>What is the missing number?",
+    o:q.o, a:q.a,
+    e:"Work backwards from the mean to the total. If " + n + " numbers have a mean of " + mean + ", they must add up to " + n + " &times; " + mean + " = " + (mean*n) + ". The " + (n-1) + " known numbers come to " + sum + ", so the missing one is " + (mean*n) + " &minus; " + sum + " = " + miss + ".",
+    sig:"mm:"+mean+vals.join()
+  };
+}
+
+function gMedianModeRange(){
+  const n = pick([6,7,8]);
+  const vals = [];
+  const mode = ri(3,20);
+  vals.push(mode, mode);
+  while(vals.length < n) vals.push(ri(2,25));
+  const sorted = vals.slice().sort((a,b)=>a-b);
+  const counts = {}; sorted.forEach(v => counts[v] = (counts[v]||0)+1);
+  const modes = Object.keys(counts).filter(k => counts[k] === Math.max.apply(null, Object.values(counts)));
+  if(modes.length !== 1) return null;
+  const what = pick(["median","range","mode"]);
+  let ans;
+  if(what === "median") ans = n%2 ? sorted[(n-1)/2] : (sorted[n/2-1] + sorted[n/2])/2;
+  else if(what === "range") ans = sorted[n-1] - sorted[0];
+  else ans = Number(modes[0]);
+  const q = mc(String(ans), [String(sorted[n-1]-sorted[0]), String(Number(modes[0])), String(sorted[Math.floor(n/2)]), String(Math.round(sorted.reduce((a,b)=>a+b,0)/n)), String(ans+1)]);
+  if(!q) return null;
+  const defs = {
+    median:"the middle value once the numbers are put in order" + (n%2 ? "" : ", and with an even count it is the average of the two middle values"),
+    range:"the difference between the largest and the smallest value",
+    mode:"the value that appears most often"
+  };
+  return {
+    s:DAT,
+    q:"Find the <b>" + what + "</b> of this set of numbers:<br><br>" + shuf(vals).join(", "),
+    o:q.o, a:q.a,
+    e:"The " + what + " is " + defs[what] + ". Putting the numbers in order first gives " + sorted.join(", ") + ", and from there the " + what + " is " + ans + ". Sorting before you start is worth the few seconds, because median and range are both easy to get wrong from an unsorted list.",
+    sig:"mr:"+sorted.join()+what
+  };
+}
+
+function gProbability(){
+  const cols = shuf(["red","blue","green","yellow"]).slice(0,3);
+  const a = ri(2,8), b = ri(2,8), c = ri(2,8);
+  const tot = a+b+c;
+  const mode = pick(["single","not","either"]);
+  let num, text;
+  if(mode === "single"){ num = a; text = "is " + cols[0]; }
+  else if(mode === "not"){ num = tot-a; text = "is <b>not</b> " + cols[0]; }
+  else { num = a+b; text = "is either " + cols[0] + " or " + cols[1]; }
+  const ans = frac(num, tot);
+  const q = mc(ans, [frac(tot-num, tot), frac(a, tot), frac(b, tot), frac(num, tot-num), frac(c, tot)]);
+  if(!q) return null;
+  return {
+    s:DAT,
+    q:"A bag holds " + a + " " + cols[0] + " counters, " + b + " " + cols[1] + " counters and " + c + " " + cols[2] + " counters. One counter is taken out without looking.<br><br>What is the probability that it " + text + "?",
+    o:q.o, a:q.a,
+    e:"Probability is the number of ways the event can happen divided by the total number of possibilities. There are " + tot + " counters altogether and " + num + " of them count as a success here, giving " + num + "/" + tot + ", which simplifies to " + ans + ".",
+    sig:"pb:"+a+b+c+mode+cols[0]
+  };
+}
+
+function gDataTable(){
+  const cats = pick([
+    {n:"Rainfall", u:" mm", items:["March","April","May","June","July"]},
+    {n:"Books borrowed", u:"", items:["Monday","Tuesday","Wednesday","Thursday","Friday"]},
+    {n:"Tickets sold", u:"", items:["Week 1","Week 2","Week 3","Week 4","Week 5"]},
+    {n:"Bottles collected", u:"", items:["Year 3","Year 4","Year 5","Year 6","Year 7"]}
+  ]);
+  const vals = cats.items.map(() => ri(2,20)*5);
+  const rows = cats.items.map((it,i) => [it, vals[i] + cats.u]);
+  const mode = pick(["total","greatestJump","difference","fraction"]);
+  let ansVal, question, why;
+  const total = vals.reduce((a,b)=>a+b,0);
+  if(mode === "total"){
+    ansVal = String(total) + cats.u;
+    question = "What is the total for all five?";
+    why = "Add every value in the table: " + vals.join(" + ") + " = " + total + ". Working down the column in pairs and keeping a running total reduces the chance of a slip.";
+  } else if(mode === "greatestJump"){
+    let best = 1, bestD = -1e9;
+    for(let i=1;i<vals.length;i++){ const d = vals[i]-vals[i-1]; if(d > bestD){ bestD = d; best = i; } }
+    if(bestD <= 0) return null;
+    ansVal = cats.items[best];
+    question = "Which one showed the greatest <b>increase</b> compared with the one before it?";
+    why = "Increase means the change from one row to the next, so work out each difference rather than looking for the largest value. The jumps are " + vals.slice(1).map((v,i) => (v-vals[i] >= 0 ? "+" : "") + (v-vals[i])).join(", ") + ", and the biggest rise is " + bestD + ", at " + cats.items[best] + ".";
+  } else if(mode === "difference"){
+    const mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
+    ansVal = String(mx-mn) + cats.u;
+    question = "What is the difference between the highest and the lowest value?";
+    why = "The highest value is " + mx + " and the lowest is " + mn + ", so the difference is " + mx + " &minus; " + mn + " = " + (mx-mn) + ".";
+  } else {
+    const mx = Math.max.apply(null, vals);
+    const idx = vals.indexOf(mx);
+    ansVal = frac(mx, total);
+    question = "What fraction of the total is " + cats.items[idx] + "?";
+    why = cats.items[idx] + " accounts for " + mx + " out of a total of " + total + ", which is " + mx + "/" + total + ", or " + frac(mx,total) + " in its simplest form.";
+  }
+  const pool = cats.items.concat(vals.map(v => String(v)+cats.u)).concat([String(total)+cats.u, frac(vals[0],total)]);
+  const q = mc(ansVal, pool);
+  if(!q) return null;
+  return {
+    s:DAT,
+    q:"The table shows the " + cats.n.toLowerCase() + " recorded over five periods.<br><br>" + question,
+    t:{h:["Period", cats.n + cats.u], r:rows},
+    o:q.o, a:q.a, e:why,
+    sig:"dt:"+cats.n+vals.join()+mode
+  };
+}
+
+function gMeanCompute(){
+  const n = pick([5,6,8]);
+  const base = ri(6,30);
+  const vals = [];
+  for(let i=0;i<n;i++) vals.push(base + ri(-5,5));
+  const sum = vals.reduce((a,b)=>a+b,0);
+  if(sum % n !== 0) return null;
+  const ans = sum/n;
+  const sorted = vals.slice().sort((a,b)=>a-b);
+  const q = mc(String(ans), [String(sum), String(sorted[n-1]-sorted[0]), String(sorted[Math.floor(n/2)]), String(ans+1)]);
+  if(!q) return null;
+  return {
+    s:DAT,
+    q:"What is the <b>mean</b> of these numbers?<br><br>" + vals.join(", "),
+    o:q.o, a:q.a,
+    e:"The mean is the total shared equally between all the values. Adding them gives " + sum + ", and there are " + n + " numbers, so " + sum + " &divide; " + n + " = " + ans + ". One of the wrong answers is the range, which measures spread rather than average.",
+    sig:"mc:"+vals.join()
+  };
+}
+
+const GENS = {
+  "Number and arithmetic":[gOrderOps,gFracAdd,gFracOf,gPercentOf,gPercentReverse,gPercentChange,gDecimalOp,gCompareNumbers,gRatioShare,gHCFLCM,gPrimes,gNegatives,gRemainderWord],
+  "Algebra and patterns":[gLinearPattern,gQuadPattern,gSolveEquation,gFunctionMachine,gMatchstick,gSubstitution,gBalance],
+  "Measures and units":[gRectDims,gCompositeArea,gTriangleArea,gVolumePrism,gCubesFit,gUnitConvert,gCapacityDivide,gElapsedTime,gTimetable,gTimeZone,gSpeed,gScaleMap],
+  "Space and geometry":[gAngles,gSolidProperties,gSymmetry,gCoordinates,gClockAngle,gPolygonAngle],
+  "Chance and data":[gMeanMissing,gMedianModeRange,gProbability,gDataTable,gMeanCompute]
+};
+
+const QUOTA = [
+  ["Number and arithmetic",12],
+  ["Algebra and patterns",7],
+  ["Measures and units",9],
+  ["Space and geometry",6],
+  ["Chance and data",6]
+];
+
+
+
+
+/* ---------- paper assembly ---------- */
+RESERVE.forEach((q,i) => { q.sig = "r" + i; });
+
+/* Builds a fresh 40 question paper. Unused handwritten questions are spent
+   first, then generators fill the rest, skipping anything already seen this
+   session. If a generator's variants run dry a repeat is allowed, but the
+   numbers and the option order will still differ. */
+function buildPaper(){
+  const out = [];
+  QUOTA.forEach(row => {
+    const strand = row[0], count = row[1];
+    let filled = 0;
+    const res = shuf(RESERVE.filter(q => q.s === strand && !S.seen[q.sig]));
+    while(filled < count && res.length){
+      const q = res.shift();
+      S.seen[q.sig] = 1;
+      out.push(q);
+      filled++;
+    }
+    const gens = GENS[strand];
+    let guard = 0;
+    while(filled < count && guard < 500){
+      guard++;
+      const q = pick(gens)();
+      if(!q) continue;
+      if(S.seen[q.sig] && guard < 470) continue;
+      S.seen[q.sig] = 1;
+      out.push(q);
+      filled++;
+    }
+  });
+  return out;
+}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+
+const LOCK_SECONDS = 6;
+
+let S = {
+  screen: "home",
+  setIndex: 0,
+  qs: [],
+  seen: {},          // signatures used this session, so papers do not repeat
+  genCount: 0,       // how many generated papers have been built
+  paperName: "",
+  paperTitle: "",
+  generated: false,
+  qIndex: 0,
+  answers: [],
+  wrongList: [],
+  fixIndex: 0,
+  fixStage: "attempt",   // attempt | explained
+  fixAttempts: 0,
+  fixMissed: false,
+  lockLeft: 0,
+  lockTimer: null,
+  retestMode: false,
+  fixedCount: 0
+};
+
+var app = null;
+var sub = null;
+const LETTERS = ["A","B","C","D"];
+
+function currentSet(){ return SETS[S.setIndex]; }
+function currentQs(){ return S.qs; }
+
+/* Shuffle the four options on every attempt so the correct letter is never
+   predictable and a repeat attempt is not just a memory test. */
+function shuffleQuestions(list){
+  return list.map(q => {
+    const order = [0,1,2,3];
+    for(let i = order.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+    }
+    return {
+      s: q.s, q: q.q, t: q.t, e: q.e,
+      o: order.map(k => q.o[k]),
+      a: order.indexOf(q.a)
+    };
+  });
+}
+
+function esc(str){ return str; }
+
+function tableHTML(t){
+  if(!t) return "";
+  let h = '<div class="readout"><table><thead><tr>';
+  t.h.forEach(x => h += "<th>" + x + "</th>");
+  h += "</tr></thead><tbody>";
+  t.r.forEach(row => {
+    h += "<tr>";
+    row.forEach(cell => h += "<td>" + cell + "</td>");
+    h += "</tr>";
+  });
+  return h + "</tbody></table></div>";
+}
+
+function stripHTML(total, index, answers){
+  let h = '<div class="strip">';
+  for(let i=0;i<total;i++){
+    let cls = "tick";
+    if(i === index) cls += " here";
+    else if(answers && answers[i] !== null && answers[i] !== undefined) cls += " done";
+    h += '<div class="' + cls + '"></div>';
+  }
+  return h + "</div>";
+}
+
+/* ============================================================
+   SCREENS
+   ============================================================ */
+
+function renderHome(){
+  if(sub) sub.textContent = "Year 6 \u00B7 Paper D";
+  let h = "<h1>Maths practice</h1>";
+  h += '<p class="lede">Two full papers of multiple choice questions. Answer everything first, then work through anything you got wrong. You cannot skip that part.</p>';
+  h += '<div class="sets">';
+  SETS.forEach((set, i) => {
+    h += '<button class="setcard" data-set="' + i + '">';
+    h += '<div class="eyebrow">' + set.name + '</div>';
+    h += '<div class="title">' + set.title + '</div>';
+    h += '<div class="meta">' + set.meta + '<br>' + set.desc + '</div>';
+    h += '</button>';
+  });
+  h += '<button class="setcard" id="endless">';
+  h += '<div class="eyebrow">Paper 3 onwards</div>';
+  h += '<div class="title">Fresh paper</div>';
+  h += '<div class="meta">40 questions &middot; about 60 minutes<br>Built new every time. Start here once the first two are done.</div>';
+  h += '</button>';
+  h += "</div>";
+  h += '<div class="footlink"><a href="index.html" style="color:inherit">&larr; Back to subject choice</a></div>';
+  h += '<div class="note"><b>How this works.</b> Pick an answer for every question, then press Finish. You will get a score, and then you have to go back through every question you missed, choose the right answer, and read why it is right before you can move on.</div>';
+  app.innerHTML = h;
+  document.querySelectorAll("[data-set]").forEach(b => {
+    b.onclick = () => startSet(parseInt(b.dataset.set,10));
+  });
+  document.getElementById("endless").onclick = startPaper;
+}
+
+function startSet(i){
+  S.setIndex = i;
+  S.generated = false;
+  S.paperName = SETS[i].name;
+  S.paperTitle = SETS[i].title;
+  SETS[i].questions.forEach((q,k) => { S.seen["s" + i + "-" + k] = 1; });
+  S.qs = shuffleQuestions(SETS[i].questions);
+  S.qIndex = 0;
+  S.answers = new Array(S.qs.length).fill(null);
+  S.wrongList = [];
+  S.fixIndex = 0;
+  S.fixedCount = 0;
+  S.retestMode = false;
+  S.screen = "quiz";
+  render();
+}
+
+function startPaper(){
+  S.genCount++;
+  S.generated = true;
+  S.paperName = "Paper " + (S.genCount + 2);
+  S.paperTitle = "Fresh paper " + S.genCount;
+  S.qs = shuffleQuestions(buildPaper());
+  S.qIndex = 0;
+  S.answers = new Array(S.qs.length).fill(null);
+  S.wrongList = [];
+  S.fixIndex = 0;
+  S.fixedCount = 0;
+  S.screen = "quiz";
+  render();
+  window.scrollTo(0,0);
+}
+
+function renderQuiz(){
+  const qs = currentQs();
+  const q = qs[S.qIndex];
+  const total = qs.length;
+  if(sub) sub.textContent = S.paperName + " \u00B7 " + (S.qIndex+1) + "/" + total;
+
+  let h = stripHTML(total, S.qIndex, S.answers);
+  const answered = S.answers.filter(a => a !== null).length;
+  h += '<div class="stripmeta"><span>Question ' + (S.qIndex+1) + " of " + total + '</span><span>' + answered + ' answered</span></div>';
+
+  h += '<div class="qnum">' + q.s + '</div>';
+  h += '<div class="qtext">' + q.q + '</div>';
+  h += tableHTML(q.t);
+
+  h += '<div class="options">';
+  q.o.forEach((opt, i) => {
+    const sel = S.answers[S.qIndex] === i ? " sel" : "";
+    h += '<button class="opt' + sel + '" data-opt="' + i + '"><span class="letter">' + LETTERS[i] + '</span><span>' + opt + '</span></button>';
+  });
+  h += "</div>";
+
+  h += '<div class="bar">';
+  if(S.qIndex > 0) h += '<button class="btn ghost" id="prev">Back</button>';
+  h += '<span class="spacer"></span>';
+  if(S.qIndex < total-1) h += '<button class="btn" id="next">Next question</button>';
+  else h += '<button class="btn" id="finish">Finish and mark</button>';
+  h += "</div>";
+
+  h += '<div class="footlink">' + S.paperTitle + '. <button id="quit">Return to the start</button></div>';
+
+  app.innerHTML = h;
+
+  document.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = () => {
+      S.answers[S.qIndex] = parseInt(b.dataset.opt,10);
+      if(S.qIndex < currentQs().length-1){ S.qIndex++; }
+      render();
+      window.scrollTo(0,0);
+    };
+  });
+  const prev = document.getElementById("prev");
+  if(prev) prev.onclick = () => { S.qIndex--; render(); window.scrollTo(0,0); };
+  const next = document.getElementById("next");
+  if(next) next.onclick = () => { S.qIndex++; render(); window.scrollTo(0,0); };
+  const fin = document.getElementById("finish");
+  if(fin) fin.onclick = finish;
+  document.getElementById("quit").onclick = () => {
+    if(confirm("Leave this paper? Your answers will be lost.")){ S.screen="home"; render(); }
+  };
+}
+
+function finish(){
+  const unanswered = S.answers.filter(a => a === null).length;
+  if(unanswered > 0){
+    const jump = confirm(unanswered + " question(s) still have no answer. Press OK to go back to the first one, or Cancel to mark the paper now.");
+    if(jump){
+      S.qIndex = S.answers.findIndex(a => a === null);
+      render(); window.scrollTo(0,0);
+      return;
+    }
+  }
+  S.wrongList = [];
+  currentQs().forEach((q,i) => { if(S.answers[i] !== q.a) S.wrongList.push(i); });
+  S.fixIndex = 0;
+  S.fixedCount = 0;
+  S.screen = "results";
+  render();
+  window.scrollTo(0,0);
+}
+
+function bandText(pct){
+  if(pct >= 85) return "That is High Distinction territory. Your reasoning is strong across the board.";
+  if(pct >= 70) return "Distinction range. Solid work. The fix-up below is where the next few marks are hiding.";
+  if(pct >= 55) return "Credit range. The content is mostly there. Focus on the fair testing and data questions.";
+  if(pct >= 40) return "You are getting the idea. Work slowly through every explanation below, they are the whole point.";
+  return "A tough one. Take your time in the fix-up section and read each explanation properly.";
+}
+
+function renderResults(){
+  const qs = currentQs();
+  const total = qs.length;
+  const score = total - S.wrongList.length;
+  const pct = Math.round(score/total*100);
+  if(sub) sub.textContent = S.paperName + " \u00B7 marked";
+
+  // strand breakdown
+  const strands = {};
+  qs.forEach((q,i) => {
+    if(!strands[q.s]) strands[q.s] = {c:0,t:0};
+    strands[q.s].t++;
+    if(S.answers[i] === q.a) strands[q.s].c++;
+  });
+
+  let h = '<div class="score">';
+  h += '<div class="scorelabel">' + S.paperTitle + '</div>';
+  h += '<div class="bignum">' + score + '<small> / ' + total + '</small></div>';
+  h += '<div class="band">' + pct + ' per cent. ' + bandText(pct) + '</div>';
+  h += "</div>";
+
+  h += '<div class="breakdown">';
+  Object.keys(strands).forEach(k => {
+    h += '<div class="brow"><span class="bname">' + k + '</span><span class="bval">' + strands[k].c + " / " + strands[k].t + '</span></div>';
+  });
+  h += "</div>";
+
+  if(S.wrongList.length === 0){
+    h += '<h2>Nothing to fix</h2>';
+    h += '<p class="lede">Full marks, so there is nothing to go back over. Here is a completely new paper whenever you are ready.</p>';
+    h += '<div class="bar"><button class="btn" id="nextpaper">Start the next 40 questions</button>';
+    h += '<button class="btn ghost" id="home">Back to the start</button></div>';
+    app.innerHTML = h;
+    document.getElementById("nextpaper").onclick = startPaper;
+    document.getElementById("home").onclick = () => { S.screen="home"; render(); };
+    return;
+  }
+
+  h += '<div class="fixbanner"><div class="lab">Next step, not optional</div><p>You missed ' + S.wrongList.length + ' question' + (S.wrongList.length===1?"":"s") + '. Go through each one, pick the right answer, and read the explanation. This is the part that actually moves your score.</p></div>';
+  h += '<div class="bar"><button class="btn" id="fix">Start the fix-up</button></div>';
+
+  app.innerHTML = h;
+  document.getElementById("fix").onclick = () => {
+    S.screen = "fix";
+    S.fixIndex = 0;
+    S.fixStage = "attempt";
+    S.fixAttempts = 0;
+    S.fixMissed = false;
+    render();
+    window.scrollTo(0,0);
+  };
+}
+
+function renderFix(){
+  const qs = currentQs();
+  const qi = S.wrongList[S.fixIndex];
+  const q = qs[qi];
+  const yourAnswer = S.answers[qi];
+  if(sub) sub.textContent = "Fix-up \u00B7 " + (S.fixIndex+1) + "/" + S.wrongList.length;
+
+  let h = stripHTML(S.wrongList.length, S.fixIndex, null);
+  h += '<div class="stripmeta"><span>Fixing ' + (S.fixIndex+1) + " of " + S.wrongList.length + '</span><span>Original question ' + (qi+1) + '</span></div>';
+
+  h += '<div class="qnum">' + q.s + '</div>';
+  h += '<div class="qtext">' + q.q + '</div>';
+  h += tableHTML(q.t);
+
+  if(S.fixStage === "attempt"){
+    if(S.fixMissed){
+      h += '<div class="prompt miss">Not that one either. Read the question again, then choose.</div>';
+    } else {
+      h += '<div class="prompt">You chose ' + LETTERS[yourAnswer] + ' and that was not right. Work out the correct answer and select it.</div>';
+    }
+  }
+
+  h += '<div class="options">';
+  q.o.forEach((opt, i) => {
+    let cls = "opt";
+    let tag = "";
+    let dis = "";
+    if(S.fixStage === "explained"){
+      dis = " disabled";
+      if(i === q.a){ cls += " correct"; tag = '<span class="tag">Correct</span>'; }
+      else if(i === yourAnswer){ cls += " wrong"; tag = '<span class="tag">You chose</span>'; }
+    } else if(i === yourAnswer){
+      cls += " wrong"; tag = '<span class="tag">You chose</span>';
+    }
+    h += '<button class="' + cls + '" data-fix="' + i + '"' + dis + '><span class="letter">' + LETTERS[i] + '</span><span>' + opt + '</span>' + tag + '</button>';
+  });
+  h += "</div>";
+
+  if(S.fixStage === "explained"){
+    h += '<div class="explain"><div class="lab">Why ' + LETTERS[q.a] + ' is right</div><p>' + q.e + '</p></div>';
+    const last = S.fixIndex === S.wrongList.length - 1;
+    const label = last ? "Finish the fix-up" : "Next question";
+    const locked = S.lockLeft > 0;
+    h += '<div class="bar"><button class="btn" id="fixnext"' + (locked ? " disabled" : "") + '>' +
+         (locked ? "Read it first \u00B7 " + S.lockLeft : label) + '</button></div>';
+  }
+
+  app.innerHTML = h;
+
+  if(S.fixStage === "attempt"){
+    document.querySelectorAll("[data-fix]").forEach(b => {
+      b.onclick = () => {
+        const pick = parseInt(b.dataset.fix,10);
+        if(pick === q.a){
+          S.fixStage = "explained";
+          S.fixMissed = false;
+          if(S.fixAttempts === 0) S.fixedCount++;
+          startLock();
+        } else {
+          S.fixAttempts++;
+          S.fixMissed = true;
+          render();
+        }
+      };
+    });
+  } else {
+    const nb = document.getElementById("fixnext");
+    if(nb && S.lockLeft === 0){
+      nb.onclick = () => {
+        if(S.fixIndex === S.wrongList.length - 1){
+          S.screen = "done";
+        } else {
+          S.fixIndex++;
+          S.fixStage = "attempt";
+          S.fixAttempts = 0;
+          S.fixMissed = false;
+        }
+        render();
+        window.scrollTo(0,0);
+      };
+    }
+  }
+}
+
+function startLock(){
+  S.lockLeft = LOCK_SECONDS;
+  render();
+  if(S.lockTimer) clearInterval(S.lockTimer);
+  S.lockTimer = setInterval(() => {
+    S.lockLeft--;
+    if(S.lockLeft <= 0){
+      clearInterval(S.lockTimer);
+      S.lockTimer = null;
+      S.lockLeft = 0;
+    }
+    if(S.screen === "fix") render();
+  }, 1000);
+}
+
+function renderDone(){
+  const qs = currentQs();
+  const total = qs.length;
+  const first = total - S.wrongList.length;
+  if(sub) sub.textContent = S.paperName + " \u00B7 complete";
+
+  let h = "<h1>Fix-up complete</h1>";
+  h += '<p class="lede">You have been through every question you missed and read why the right answer is right. That is the part that sticks.</p>';
+
+  h += '<div class="score">';
+  h += '<div class="scorelabel">This attempt</div>';
+  h += '<div class="bignum">' + first + '<small> / ' + total + '</small></div>';
+  h += '<div class="band">' + S.wrongList.length + ' question' + (S.wrongList.length===1?"":"s") + ' reviewed. Of those, you worked out ' + S.fixedCount + ' on the second attempt without help.</div>';
+  h += "</div>";
+
+  h += '<div class="fixbanner"><div class="lab">Ready when you are</div><p>The next paper is 40 brand new questions, built fresh. Nothing you have already answered will come back.</p></div>';
+
+  h += '<div class="bar">';
+  h += '<button class="btn" id="nextpaper">Start the next 40 questions</button>';
+  if(!S.generated) h += '<button class="btn ghost" id="again">Retake this paper</button>';
+  h += "</div>";
+  h += '<div class="footlink"><button id="home">Back to the start</button></div>';
+
+  app.innerHTML = h;
+  document.getElementById("nextpaper").onclick = startPaper;
+  const ag = document.getElementById("again");
+  if(ag) ag.onclick = () => startSet(S.setIndex);
+  document.getElementById("home").onclick = () => { S.screen="home"; render(); };
+}
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+
+function render(){
+  if(S.screen === "home") renderHome();
+  else if(S.screen === "quiz") renderQuiz();
+  else if(S.screen === "results") renderResults();
+  else if(S.screen === "fix") renderFix();
+  else if(S.screen === "done") renderDone();
+}
+
+
+/* ---------- boot guard ----------
+   Renders any startup error on screen instead of leaving a blank page,
+   and waits for the document if the script somehow runs early. */
+function showFatal(msg){
+  try{
+    var el = document.getElementById("app");
+    if(!el) return;
+    el.innerHTML = '<div class="fixbanner"><div class="lab">Something went wrong</div>' +
+      '<p>The app could not start on this device.</p>' +
+      '<p style="font-family:monospace;font-size:13px;margin-top:10px;word-break:break-word">' +
+      String(msg).replace(/</g,"&lt;") + '</p>' +
+      '<p style="margin-top:10px">Try downloading the file again, then reopening it.</p></div>';
+  }catch(e){}
+}
+window.onerror = function(m,src,line,col){ showFatal(m + "  (line " + line + ":" + col + ")"); };
+
+function boot(){
+  try{
+    app = document.getElementById("app");
+    sub = document.getElementById("mastheadSub");
+    if(!app){ return; }
+    render();
+  }catch(err){
+    showFatal((err && err.message) ? err.message : err);
+  }
+}
+
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", boot);
+} else {
+  boot();
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ICAS Science Practice, Year 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B1620;
+    --panel:#132430;
+    --panel-2:#1A3140;
+    --line:#27465A;
+    --paper:#E8EFF2;
+    --muted:#8FA9B8;
+    --signal:#4CE0B3;
+    --signal-dim:#1F6F5C;
+    --warn:#FF8A5B;
+    --amber:#FFC94D;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    font-size:17px;
+    line-height:1.55;
+    min-height:100vh;
+    padding:0 0 env(safe-area-inset-bottom);
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:20px 18px 64px}
+
+  /* ---------- masthead ---------- */
+  .masthead{
+    display:flex;align-items:baseline;gap:12px;
+    padding:14px 0 18px;border-bottom:1px solid var(--line);margin-bottom:26px;
+  }
+  .masthead .mark{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;
+    color:var(--signal);text-transform:uppercase;
+  }
+  .masthead .sub{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;color:var(--muted);
+    margin-left:auto;
+  }
+
+  h1{
+    font-family:"Space Grotesk",sans-serif;font-weight:700;
+    font-size:clamp(30px,7vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;
+  }
+  h2{
+    font-family:"Space Grotesk",sans-serif;font-weight:700;
+    font-size:clamp(22px,5vw,30px);line-height:1.15;letter-spacing:-.01em;margin:0 0 8px;
+  }
+  .lede{color:var(--muted);margin:0 0 28px;max-width:52ch}
+
+  /* ---------- set cards ---------- */
+  .sets{display:grid;gap:14px}
+  .setcard{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;text-align:left;width:100%;color:inherit;font:inherit;cursor:pointer;
+    display:block;transition:border-color .15s ease, transform .1s ease, background .15s ease;
+  }
+  .setcard:hover{border-color:var(--signal);background:var(--panel-2)}
+  .setcard:active{transform:scale(.995)}
+  .setcard .eyebrow{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--signal);margin-bottom:8px;
+  }
+  .setcard .title{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:21px;margin-bottom:6px}
+  .setcard .meta{color:var(--muted);font-size:15px}
+
+  .note{
+    margin-top:26px;padding:16px 18px;border-left:3px solid var(--signal-dim);
+    background:var(--panel);border-radius:0 10px 10px 0;color:var(--muted);font-size:15px;
+  }
+
+  /* ---------- instrument strip ---------- */
+  .strip{display:flex;gap:3px;margin-bottom:8px;flex-wrap:wrap}
+  .tick{height:6px;flex:1 1 6px;min-width:5px;background:var(--line);border-radius:2px}
+  .tick.done{background:var(--signal-dim)}
+  .tick.here{background:var(--signal)}
+  .stripmeta{
+    display:flex;justify-content:space-between;
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;color:var(--muted);
+    margin-bottom:22px;
+  }
+
+  /* ---------- question ---------- */
+  .qnum{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;
+    color:var(--signal);text-transform:uppercase;margin-bottom:10px;
+  }
+  .qtext{font-size:19px;line-height:1.5;margin:0 0 18px;font-weight:500}
+  .qtext p{margin:0 0 12px}
+  .qtext ul{margin:0 0 12px;padding-left:20px;color:var(--paper)}
+  .qtext li{margin-bottom:4px}
+
+  .readout{
+    border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 20px;
+    background:var(--panel);
+  }
+  table{width:100%;border-collapse:collapse;font-family:"IBM Plex Mono",monospace;font-size:14px}
+  thead th{
+    background:var(--panel-2);color:var(--signal);text-align:left;padding:10px 12px;
+    font-weight:500;letter-spacing:.05em;font-size:12px;text-transform:uppercase;
+    border-bottom:1px solid var(--line);
+  }
+  tbody td{padding:9px 12px;border-bottom:1px solid rgba(39,70,90,.5);color:var(--paper)}
+  tbody tr:last-child td{border-bottom:none}
+
+  .options{display:grid;gap:10px;margin-bottom:26px}
+  .opt{
+    display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;color:inherit;font:inherit;cursor:pointer;
+    transition:border-color .12s ease, background .12s ease;
+  }
+  .opt:hover{border-color:var(--muted)}
+  .opt .letter{
+    font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;
+    color:var(--muted);flex:0 0 auto;padding-top:2px;min-width:18px;
+  }
+  .opt.sel{border-color:var(--signal);background:var(--panel-2)}
+  .opt.sel .letter{color:var(--signal)}
+  .opt.correct{border-color:var(--signal);background:rgba(76,224,179,.10)}
+  .opt.correct .letter{color:var(--signal)}
+  .opt.wrong{border-color:var(--warn);background:rgba(255,138,91,.10)}
+  .opt.wrong .letter{color:var(--warn)}
+  .opt:disabled{cursor:default}
+  .opt .tag{
+    margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;flex:0 0 auto;padding-top:3px;
+  }
+  .opt.correct .tag{color:var(--signal)}
+  .opt.wrong .tag{color:var(--warn)}
+
+  /* ---------- buttons ---------- */
+  .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  button.btn{
+    font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:16px;
+    padding:14px 24px;border-radius:11px;border:1px solid var(--signal);
+    background:var(--signal);color:#062018;cursor:pointer;letter-spacing:-.01em;
+    transition:opacity .12s ease, transform .1s ease;
+  }
+  button.btn:active{transform:scale(.98)}
+  button.btn.ghost{background:transparent;color:var(--paper);border-color:var(--line)}
+  button.btn.ghost:hover{border-color:var(--muted)}
+  button.btn:disabled{opacity:.4;cursor:not-allowed}
+  .spacer{flex:1}
+
+  /* ---------- results ---------- */
+  .score{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;margin-bottom:22px;
+  }
+  .bignum{
+    font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:66px;line-height:1;
+    letter-spacing:-.03em;color:var(--signal);
+  }
+  .bignum small{font-size:26px;color:var(--muted);font-weight:500}
+  .scorelabel{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:12px;
+  }
+  .band{margin-top:14px;color:var(--muted);font-size:15px}
+
+  .breakdown{display:grid;gap:8px;margin-bottom:26px}
+  .brow{
+    display:flex;align-items:center;gap:12px;background:var(--panel);
+    border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:15px;
+  }
+  .brow .bname{flex:1}
+  .brow .bval{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--muted)}
+
+  /* ---------- fix mode ---------- */
+  .fixbanner{
+    border:1px solid var(--amber);background:rgba(255,201,77,.08);
+    border-radius:12px;padding:16px 18px;margin-bottom:24px;
+  }
+  .fixbanner .lab{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--amber);margin-bottom:6px;
+  }
+  .fixbanner p{margin:0;font-size:15px;color:var(--paper)}
+
+  .prompt{
+    font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.04em;
+    color:var(--amber);margin-bottom:14px;
+  }
+  .prompt.miss{color:var(--warn)}
+
+  .explain{
+    border:1px solid var(--signal-dim);background:rgba(76,224,179,.07);
+    border-radius:12px;padding:18px 20px;margin-bottom:24px;
+  }
+  .explain .lab{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--signal);margin-bottom:8px;
+  }
+  .explain p{margin:0;font-size:16px;line-height:1.6}
+
+  .hidden{display:none !important}
+
+  .footlink{
+    margin-top:34px;padding-top:18px;border-top:1px solid var(--line);
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;color:var(--muted);
+  }
+  .footlink button{
+    background:none;border:none;color:var(--muted);font:inherit;text-decoration:underline;
+    cursor:pointer;padding:0;
+  }
+  .footlink button:hover{color:var(--paper)}
+
+  @media (prefers-reduced-motion: reduce){*{transition:none !important}}
+  @media (max-width:520px){
+    body{font-size:16px}
+    .wrap{padding:16px 14px 56px}
+    .qtext{font-size:18px}
+    table{font-size:13px}
+    thead th,tbody td{padding:8px 9px}
+    button.btn{width:100%;text-align:center}
+    .bar{flex-direction:column;align-items:stretch}
+    .spacer{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <span class="mark">ICAS Science</span>
+    <span class="sub" id="mastheadSub">Year 6 &middot; Paper D</span>
+  </div>
+  <div id="app"></div>
+</div>
+
+<script>
+/* ============================================================
+   QUESTION BANK
+   ============================================================ */
+
+const SETS = [
+{
+  id: "set1",
+  name: "Set 1",
+  title: "Foundation paper",
+  meta: "26 questions &middot; about 45 minutes",
+  desc: "Mid range to hard. Covers all five strands.",
+  questions: [
+    {s:"Working scientifically",
+     q:"Priya tested four materials to see which kept a cup of hot water warm for longest. She wrapped each cup in one material and timed how long the water took to cool from 60 &deg;C to 40 &deg;C.<br><br>Which conclusion is best supported by these results?",
+     t:{h:["Material","Thickness","Cooling time"],r:[["Wool","2 cm","24 min"],["Foam","2 cm","30 min"],["Cotton","4 cm","26 min"],["Newspaper","4 cm","28 min"]]},
+     o:["Cotton is a better insulator than wool.","Foam is a better insulator than wool.","Thicker materials are always better insulators.","Newspaper is the best insulator of the four."],
+     a:1,
+     e:"Only materials of the same thickness can be compared fairly. Wool and foam were both 2 cm, and the foam held the heat longer, so that comparison is valid. Cotton was 4 cm thick, so comparing it with 2 cm wool changes two things at once. Foam outlasted newspaper anyway, so newspaper cannot be the best of the four."},
+
+    {s:"Working scientifically",
+     q:"Ella swung a pendulum and timed how long it took to complete 10 full swings.<br><br>Which change would most increase the time for 10 swings?",
+     t:{h:["String length","Bob mass","Time for 10 swings"],r:[["20 cm","50 g","9.0 s"],["40 cm","50 g","12.7 s"],["60 cm","50 g","15.5 s"],["60 cm","100 g","15.6 s"]]},
+     o:["Using a heavier bob.","Pulling the bob back further before releasing it.","Making the string longer.","Swinging the pendulum in a colder room."],
+     a:2,
+     e:"Look at where the numbers actually change. Every time the string got longer the time increased: 9.0, then 12.7, then 15.5 seconds. When the mass was doubled at 60 cm, the time went from 15.5 to 15.6 seconds, which is almost no change at all. So length matters and mass does not."},
+
+    {s:"Working scientifically",
+     q:"Four students dissolved sugar in 100 mL of water.<br><br>Which two trials should be compared to find out how temperature affects dissolving time?",
+     t:{h:["Trial","Temp","Stirred","Sugar","Time"],r:[["W","20 &deg;C","No","Crushed","90 s"],["X","20 &deg;C","Yes","Crushed","45 s"],["Y","40 &deg;C","Yes","Crushed","25 s"],["Z","40 &deg;C","Yes","Whole cube","60 s"]]},
+     o:["W and X","X and Y","Y and Z","W and Z"],
+     a:1,
+     e:"A fair test changes one thing and holds everything else steady. X and Y are both stirred and both use crushed sugar, so temperature is the only difference. W and X differ in stirring, Y and Z differ in the form of the sugar, and W and Z differ in three things at once."},
+
+    {s:"Working scientifically",
+     q:"A student measured the length of a pole's shadow during one day.<br><br>What is the best estimate of the shadow length at 1:00 pm?",
+     t:{h:["Time","Shadow length"],r:[["8:00 am","120 cm"],["10:00 am","70 cm"],["12:00 pm","40 cm"],["2:00 pm","65 cm"],["4:00 pm","115 cm"]]},
+     o:["35 cm","50 cm","65 cm","90 cm"],
+     a:1,
+     e:"The shadow is shortest at midday when the Sun sits highest, then it grows again. At 2:00 pm it was 65 cm, so 1:00 pm must fall between 40 cm and 65 cm. Only 50 cm fits. A value of 35 cm is impossible because midday is the shortest the shadow ever gets."},
+
+    {s:"Working scientifically",
+     q:"Jordan measured how far a toy car rolled from a ramp. He measured each ramp height once and his results did not form a smooth pattern.<br><br>Which change would most improve the <b>reliability</b> of his results?",
+     o:["Using a longer ramp.","Measuring in millimetres instead of centimetres.","Repeating each ramp height three times and averaging.","Testing more ramp heights."],
+     a:2,
+     e:"Reliability is about getting results you can trust because they hold up when you check them. Repeating each trial and averaging cancels out random errors, like releasing the car slightly crooked. Measuring in millimetres gives more precision, not more reliability, and testing more heights still leaves every single result unrepeated."},
+
+    {s:"Working scientifically",
+     q:"Which of these questions could be answered by carrying out a scientific investigation?",
+     o:["Should people be allowed to keep native animals as pets?","Which brand of paper towel is the most beautiful?","Does the colour of a container affect how quickly water inside it warms in sunlight?","Was Isaac Newton the greatest scientist who ever lived?"],
+     a:2,
+     e:"A scientific question has to be answerable by measuring something. You can put water in differently coloured containers and read a thermometer. The others are opinions about what is right, what looks nice, or who was greatest, and no measurement can settle them."},
+
+    {s:"Earth and space",
+     q:"A full moon was seen on 3 May. On approximately which date would the next new moon be seen?",
+     o:["10 May","18 May","25 May","2 June"],
+     a:1,
+     e:"A full lunar cycle takes about 29.5 days, so it is roughly 15 days from a full moon to the next new moon. Adding 15 days to 3 May lands on about 18 May. Going all the way to 2 June would be nearly a whole cycle."},
+
+    {s:"Earth and space",
+     q:"December is summer in Australia and winter in Canada. What is the main reason for this?",
+     o:["Earth is closer to the Sun in December.","Earth spins faster in December.","Earth's axis is tilted, so the southern half receives more direct sunlight in December.","The Sun gives out more energy in December."],
+     a:2,
+     e:"Earth leans over at about 23.5 degrees. In December the southern half tips towards the Sun, so sunlight hits Australia more directly and the days run longer. The distance idea is a very common trap: Earth is actually slightly closer to the Sun in January, which proves distance cannot be the cause."},
+
+    {s:"Earth and space",
+     q:"Water seeps into a crack in a rock on a mountain. Overnight the temperature drops below zero and the water freezes.<br><br>Why does this help break the rock apart?",
+     o:["Ice is heavier than water, so it pushes down on the rock.","Water expands as it freezes, forcing the crack wider.","Ice dissolves the minerals in the rock.","Freezing water reacts chemically with the rock."],
+     a:1,
+     e:"Water is unusual because it takes up more room as a solid than as a liquid. Ice forming inside a crack pushes outwards very hard, and repeated freezing and thawing widens the crack until pieces snap off. Nothing chemical happens here, and ice is actually lighter than water, which is why it floats."},
+
+    {s:"Earth and space",
+     q:"The table shows measurements from four tropical cyclones.<br><br>A new cyclone is measured with a central pressure of 950 hPa. What is the most likely maximum wind speed?",
+     t:{h:["Cyclone","Central pressure","Max wind speed"],r:[["A","985 hPa","110 km/h"],["B","960 hPa","165 km/h"],["C","940 hPa","205 km/h"],["D","970 hPa","145 km/h"]]},
+     o:["100 km/h","130 km/h","185 km/h","240 km/h"],
+     a:2,
+     e:"The pattern runs backwards: as pressure falls, wind speed climbs. A pressure of 950 hPa sits between cyclone B at 960 and cyclone C at 940, so the winds must sit between 165 and 205 km/h. Only 185 km/h lands in that gap."},
+
+    {s:"Matter",
+     q:"Which of these is an <b>irreversible</b> change?",
+     o:["Melting candle wax","Dissolving salt in water","Toasting a slice of bread","Condensing steam on a cold window"],
+     a:2,
+     e:"Toasting creates new substances, and no amount of cooling turns toast back into fresh bread. The other three are physical changes you can undo: let the wax cool, evaporate the water to get the salt back, or warm the window and the droplets vanish."},
+
+    {s:"Matter",
+     q:"A student placed bicarbonate of soda and vinegar in an open beaker on a balance. The mixture fizzed. After the fizzing stopped, the total mass had decreased by 0.9 g.<br><br>What is the best explanation?",
+     o:["Some of the matter was destroyed during the reaction.","A gas was produced and escaped into the air.","The liquid evaporated because the reaction was hot.","The balance was faulty."],
+     a:1,
+     e:"The fizzing is carbon dioxide gas being made. In an open beaker that gas floats away into the room and takes its mass with it. Matter is never destroyed in a reaction, only rearranged, so the idea that some matter vanished breaks a basic rule of science."},
+
+    {s:"Matter",
+     q:"The same experiment is repeated in a sealed plastic bottle with the lid screwed on tightly. What happens to the total mass?",
+     o:["It stays the same.","It decreases by less than 0.9 g.","It decreases by exactly 0.9 g.","It increases."],
+     a:0,
+     e:"Matter is conserved. Sealing the bottle means the carbon dioxide cannot escape, so every atom present at the start is still inside at the end. The bottle may bulge from the pressure, but the number on the balance does not move."},
+
+    {s:"Matter",
+     q:"The table shows how much potassium nitrate dissolves in 100 mL of water.<br><br>A student dissolves 80 g at 60 &deg;C, then cools the solution to 20 &deg;C. Approximately what mass of crystals will appear?",
+     t:{h:["Temperature","Mass that dissolves"],r:[["20 &deg;C","32 g"],["40 &deg;C","64 g"],["60 &deg;C","110 g"],["80 &deg;C","169 g"]]},
+     o:["16 g","30 g","48 g","80 g"],
+     a:2,
+     e:"At 60 &deg;C the water could hold 110 g, so all 80 g dissolves with room to spare. At 20 &deg;C the water can only hold 32 g, so the rest has to come out as solid: 80 minus 32 equals 48 g. The classic mistake is to use 110 minus 32, but only 80 g was ever added."},
+
+    {s:"Matter",
+     q:"A metal spoon and a wooden spoon have been sitting on the same kitchen bench all morning. The metal spoon feels colder.<br><br>Which statement best explains this?",
+     o:["The metal spoon has a lower temperature than the wooden spoon.","Metal conducts heat away from your hand faster than wood does.","Wood produces heat, while metal does not.","Metal contains more cold particles than wood."],
+     a:1,
+     e:"Both spoons have been in the same room, so both are at exactly the same temperature. Your hand is warmer than both. Metal is a good conductor and pulls heat out of your skin quickly, and your nerves read that fast heat loss as cold. There is no such thing as a cold particle."},
+
+    {s:"Matter",
+     q:"Four iron nails were left for one week in these conditions.<br><br>Which two tubes should be compared to show that <b>water</b> is needed for rusting?",
+     t:{h:["Tube","Contents"],r:[["1","Dry air only, all moisture removed"],["2","Tap water, open to the air"],["3","Boiled water covered with oil"],["4","Salty water, open to the air"]]},
+     o:["Tubes 1 and 2","Tubes 2 and 3","Tubes 2 and 4","Tubes 3 and 4"],
+     a:0,
+     e:"To test water, only the water should differ. Tube 1 has air but no water; tube 2 has both. Any difference in rusting must therefore be down to the water. Tubes 2 and 3 test oxygen, because boiling drives out dissolved oxygen and the oil layer keeps air out. Tubes 2 and 4 test salt."},
+
+    {s:"Forces and energy",
+     q:"A skydiver falls at a constant speed with her parachute open. Which statement about the forces on her is correct?",
+     o:["The downward force is larger than the upward force.","The upward force is larger than the downward force.","The upward and downward forces are equal.","There are no forces acting on her."],
+     a:2,
+     e:"Constant speed means no speeding up and no slowing down, which means the forces are balanced. Her weight pulls down and air resistance pushes up, and the two match exactly. If the upward force were bigger she would slow down; if the downward force were bigger she would accelerate."},
+
+    {s:"Forces and energy",
+     q:"In a torch, the energy changes are:",
+     o:["light to electrical to chemical.","chemical to electrical to light and heat.","electrical to chemical to light.","heat to chemical to light."],
+     a:1,
+     e:"The battery holds chemical energy. Closing the circuit turns it into electrical energy, which travels to the globe, and the globe turns that into light. Some always escapes as heat, which is why a torch bulb gets warm."},
+
+    {s:"Forces and energy",
+     q:"Two identical globes are connected to identical batteries. In Circuit 1 the globes are in series. In Circuit 2 they are in parallel. One globe is then removed from each circuit.<br><br>What happens?",
+     o:["Both remaining globes stay lit.","Both remaining globes go out.","The globe in Circuit 1 goes out; the globe in Circuit 2 stays lit.","The globe in Circuit 1 stays lit; the globe in Circuit 2 goes out."],
+     a:2,
+     e:"A series circuit has one single path, so pulling out a globe breaks the loop and everything stops. A parallel circuit gives each globe its own path, so removing one leaves the other path complete and that globe carries on at the same brightness."},
+
+    {s:"Forces and energy",
+     q:"A student uses a plank as a lever to lift a heavy rock. The rock sits at one end and she pushes down on the other end.<br><br>To lift the rock with the least effort, where should the pivot be placed?",
+     o:["Exactly halfway along the plank.","As close as possible to the rock.","As close as possible to where she pushes.","The pivot position makes no difference."],
+     a:1,
+     e:"A lever trades distance for force. Putting the pivot near the rock gives a long effort arm and a short load arm, so a small push moving a long way lifts a heavy load a short way. Putting the pivot near your hands does the reverse and makes the job harder."},
+
+    {s:"Forces and energy",
+     q:"A student put a stone in a measuring cylinder. The water level rose from 50 mL to 68 mL. The stone has a mass of 45 g.<br><br>What is the density of the stone?",
+     o:["0.4 g/cm&sup3;","2.5 g/cm&sup3;","0.9 g/cm&sup3;","18 g/cm&sup3;"],
+     a:1,
+     e:"The stone pushes aside its own volume of water: 68 minus 50 equals 18 mL, which is 18 cm&sup3;. Density is mass divided by volume, so 45 divided by 18 gives 2.5 g/cm&sup3;. That is heavier than water at 1 g/cm&sup3;, which correctly tells us the stone sinks."},
+
+    {s:"Forces and energy",
+     q:"An egg sinks in fresh water but floats in salty water. Which statement explains this best?",
+     o:["Salt makes the egg lighter.","Salty water is denser than the egg, but fresh water is less dense than the egg.","Salt particles push the egg upwards by hitting it.","Fresh water is denser than salty water."],
+     a:1,
+     e:"Something floats when the liquid around it is denser than the object itself. Dissolving salt adds mass to the water without adding much volume, so salty water is denser. The egg's density sits between the two liquids, so it sinks in one and floats in the other. The egg itself never changes."},
+
+    {s:"Living things",
+     q:"Use this food web.<br><ul><li>Grass is eaten by grasshoppers and by mice.</li><li>Grasshoppers are eaten by frogs.</li><li>Frogs are eaten by snakes.</li><li>Mice are eaten by snakes and by hawks.</li></ul>A disease kills all the frogs. What is the most likely <b>immediate</b> effect?",
+     o:["Grasshopper numbers increase and snakes eat more mice.","Grasshopper numbers decrease and mouse numbers decrease.","Grass numbers increase and hawk numbers increase.","Snake numbers increase and mouse numbers increase."],
+     a:0,
+     e:"Removing the frogs removes the only thing eating grasshoppers, so grasshopper numbers climb. Snakes lose one of their two food sources, so they lean harder on mice. Watch out for the answer claiming snake numbers rise. Snakes have just lost a food source, so their numbers would fall, not climb."},
+
+    {s:"Living things",
+     q:"A healthy green plant is sealed inside a clear glass jar and left in a completely dark cupboard for 12 hours.<br><br>What happens to the gases in the jar?",
+     o:["Oxygen increases and carbon dioxide decreases.","Oxygen decreases and carbon dioxide increases.","Both oxygen and carbon dioxide increase.","Neither gas changes, because plants only use gases in the light."],
+     a:1,
+     e:"Plants respire around the clock, using oxygen and giving off carbon dioxide, exactly as we do. Photosynthesis only runs in the light. In a dark cupboard photosynthesis stops but respiration keeps going, so oxygen falls and carbon dioxide builds up."},
+
+    {s:"Living things",
+     q:"A desert mouse is active only at night and has very large ears. Which explanation of these features is best?",
+     o:["Large ears help it hear predators and lose excess heat, and night activity avoids the daytime heat and water loss.","Large ears keep the mouse warm, and darkness helps it see better.","Large ears help it dig burrows, and night activity helps it find plants.","The features developed because the mouse chose to change to suit the desert."],
+     a:0,
+     e:"Big ears give a large surface area for shedding body heat, which matters a lot in a hot desert, and they pick up the sound of predators. Staying underground by day avoids the worst heat and saves water. The classic trap is the idea that the mouse chose to change. Individual animals never choose to adapt; it happens gradually across many generations."},
+
+    {s:"Living things",
+     q:"Sam grew bean seedlings in four pots, each with a different amount of fertiliser. All pots had the same soil, water and light. After three weeks he measured the height of each plant.<br><br>Which is the <b>dependent</b> variable?",
+     o:["The amount of fertiliser","The amount of water","The height of the plants","The type of soil"],
+     a:2,
+     e:"The dependent variable is whatever you measure at the end to see what your change did. Sam chose the fertiliser amounts, so that is the independent variable. Water, light and soil are the controlled variables he deliberately held steady. Height is the result, and it depends on the fertiliser."}
+  ]
+},
+{
+  id: "set2",
+  name: "Set 2",
+  title: "Extension paper",
+  meta: "40 questions &middot; about 60 minutes",
+  desc: "All new questions. Same difficulty band, wider content coverage.",
+  questions: [
+    {s:"Working scientifically",
+     q:"A gardener planted 20 seeds at each of five temperatures and counted how many sprouted.<br><br>Which conclusion is best supported?",
+     t:{h:["Temperature","Seeds germinated (of 20)"],r:[["5 &deg;C","2"],["15 &deg;C","14"],["25 &deg;C","19"],["35 &deg;C","11"],["45 &deg;C","0"]]},
+     o:["Seeds germinate better the warmer it gets.","There is a best temperature range for germination, around 25 &deg;C.","Seeds cannot germinate below 15 &deg;C.","Temperature has no effect on germination."],
+     a:1,
+     e:"The numbers rise to a peak at 25 &deg;C and then fall away again, so warmer is not automatically better. The claim that nothing sprouts below 15 &deg;C is contradicted by the data, because two seeds did sprout at 5 &deg;C. Whenever results rise then fall, look for an optimum rather than a straight line."},
+
+    {s:"Working scientifically",
+     q:"Rebecca timed a trolley rolling down a ramp five times and recorded: 3.2 s, 3.1 s, 3.3 s, 5.8 s, 3.2 s.<br><br>What is the best thing to do about the 5.8 s result?",
+     o:["Include it in the average, because all results matter equally.","Treat it as an anomaly, check what went wrong, and leave it out of the average.","Change it to 3.2 s so it matches the others.","Repeat only that trial and keep whichever value is lower."],
+     a:1,
+     e:"One result sitting far outside the others is called an anomaly, and it usually points to a mistake such as a late start on the stopwatch. Scientists identify it, try to explain it, and exclude it from the average, but they never rub it out or rewrite it. Changing a recorded number is falsifying data."},
+
+    {s:"Working scientifically",
+     q:"A student wants to find out whether fertiliser makes plants grow taller. She sets up pots with 1 g, 2 g and 3 g of fertiliser.<br><br>Which extra pot should she add as a <b>control</b>?",
+     o:["A pot with 4 g of fertiliser","A pot with no fertiliser","A pot with no water","A pot kept in the dark"],
+     a:1,
+     e:"A control is the version with none of the thing you are testing, so you can see what happens without it. Without a no-fertiliser pot, she cannot tell whether the plants grew because of the fertiliser or would have grown anyway. Removing water or light changes something else entirely and ruins the comparison."},
+
+    {s:"Working scientifically",
+     q:"A class is testing whether the size of a parachute canopy affects how long it takes to fall.<br><br>Which variable must be kept the same in every trial?",
+     o:["The area of the canopy","The mass of the load hanging below","The time taken to fall","The number of different canopy sizes tested"],
+     a:1,
+     e:"The canopy area is the thing being deliberately changed, and the falling time is what gets measured. Everything else, including the mass hanging underneath and the drop height, has to stay fixed. If a heavier load went with a bigger canopy, you would never know which one caused the difference."},
+
+    {s:"Working scientifically",
+     q:"A candle was placed under jars of different sizes and the time until the flame went out was recorded.<br><br>What is the best prediction for a 1000 mL jar?",
+     t:{h:["Jar volume","Time flame burned"],r:[["250 mL","8 s"],["500 mL","17 s"],["750 mL","25 s"],["1000 mL","?"]]},
+     o:["20 s","28 s","34 s","50 s"],
+     a:2,
+     e:"Each extra 250 mL of air adds roughly eight or nine seconds of burning time. Continuing that pattern from 25 seconds gives about 33 or 34 seconds. The flame lasts longer in a bigger jar simply because there is more oxygen available before it runs out."},
+
+    {s:"Working scientifically",
+     q:"What is the most accurate way to measure out 25 mL of water?",
+     o:["Fill a 100 mL beaker to the 25 mL mark.","Use a 50 mL measuring cylinder and read the bottom of the curved surface at eye level.","Pour from a 1 litre jug and estimate.","Fill a 250 mL bottle a tenth of the way up."],
+     a:1,
+     e:"A measuring cylinder close to the volume you need has finer, more closely spaced markings than a large beaker, so small errors matter less. Water curves up at the edges, and the correct reading is taken at the bottom of that curve with your eye level with it, otherwise you read the scale at an angle and get it wrong."},
+
+    {s:"Working scientifically",
+     q:"Four students measured their heart rate before and after three minutes of running.<br><br>Which statement is <b>not</b> supported by the data?",
+     t:{h:["Student","Resting","After running"],r:[["Amy","72","128"],["Ben","80","140"],["Cara","64","112"],["Dan","76","132"]]},
+     o:["Exercise increased the heart rate of all four students.","Cara has the lowest resting heart rate.","Cara is the fittest student in the group.","Ben's heart rate rose by 60 beats per minute."],
+     a:2,
+     e:"Fitness was never measured, only heart rate. A low resting rate can hint at fitness, but you cannot conclude it from a single measurement without knowing age, health and how quickly each person recovers. The other three statements can all be checked directly against the numbers in the table."},
+
+    {s:"Working scientifically",
+     q:"Ben tested three brands of paper towel by pouring water on each and seeing which soaked up the most. He used a large sheet of one brand, a small sheet of another and a folded sheet of the third.<br><br>What would improve his test most?",
+     o:["Using the same size and thickness of towel for each brand.","Using coloured water so it is easier to see.","Testing five brands instead of three.","Pouring the water more slowly."],
+     a:0,
+     e:"A bigger sheet will absorb more water no matter which brand it is, so his result tells him about sheet size rather than towel quality. Making every piece the same size and thickness leaves the brand as the only difference. The other changes are minor tweaks that do not fix the underlying flaw."},
+
+    {s:"Working scientifically",
+     q:"A light meter was placed at different distances from a lamp.<br><br>What happens to the reading when the distance doubles from 10 cm to 20 cm?",
+     t:{h:["Distance","Light meter reading"],r:[["10 cm","400"],["20 cm","100"],["30 cm","44"],["40 cm","25"]]},
+     o:["It halves.","It falls to one quarter.","It doubles.","It stays the same."],
+     a:1,
+     e:"The reading drops from 400 to 100, which is a quarter, not a half. Check the pattern again from 20 cm to 40 cm: 100 falls to 25, also a quarter. Light spreads out in all directions as it travels, so doubling the distance spreads the same light over four times the area."},
+
+    {s:"Working scientifically",
+     q:"Why do scientists publish a detailed description of their method along with their results?",
+     o:["To make the report longer and more impressive.","So other scientists can repeat the investigation and check the findings.","Because journals require a set number of pages.","To prove the experiment was expensive."],
+     a:1,
+     e:"A single result on its own proves very little. Science relies on other people being able to run the same procedure and see whether they get the same answer. If nobody can repeat it, the finding cannot be trusted, which is why the method has to be written clearly enough for a stranger to follow."},
+
+    {s:"Earth and space",
+     q:"What causes day and night on Earth?",
+     o:["The Sun orbits Earth once each day.","Earth orbits the Sun once each day.","Earth spins on its axis once about every 24 hours.","Clouds block the Sun at night."],
+     a:2,
+     e:"Earth turns on its own axis roughly once every 24 hours. The half facing the Sun has day, the half turned away has night. It takes a full year for Earth to travel around the Sun, so that orbit cannot explain something that happens daily."},
+
+    {s:"Earth and space",
+     q:"Why do we always see the same side of the Moon from Earth?",
+     o:["The Moon does not spin at all.","The Moon spins once on its axis in exactly the time it takes to orbit Earth.","The far side of the Moon is always in darkness.","Earth's shadow permanently covers the far side."],
+     a:1,
+     e:"The Moon does turn, but it makes exactly one turn for each trip around Earth, so the same face keeps pointing at us. The far side is not permanently dark either. It gets just as much sunlight as the near side, it is simply hidden from our view."},
+
+    {s:"Earth and space",
+     q:"On a cold clear morning, drops of water appear on the grass even though it has not rained.<br><br>What has happened?",
+     o:["Water vapour in the air cooled and condensed on the cold grass.","The grass produced water through photosynthesis.","Water evaporated out of the soil and stayed as a gas.","The cold air melted and turned into water."],
+     a:0,
+     e:"Air always carries invisible water vapour. When it touches something cold, such as grass that has lost heat overnight, the vapour cools and turns back into liquid droplets. That is condensation, the same process that fogs a bathroom mirror or beads on a cold drink can."},
+
+    {s:"Earth and space",
+     q:"A cliff face shows four layers of rock, each containing a different fossil. Layer 1 is at the top and layer 4 is at the bottom.<br><br>Which fossil is most likely the oldest?",
+     o:["The fossil in layer 1","The fossil in layer 2","The fossil in layer 3","The fossil in layer 4"],
+     a:3,
+     e:"Sediment settles a layer at a time, with new material piling on top of old. That means the deepest undisturbed layer was laid down first and is the oldest, and anything buried in it is older than everything above. This rule lets geologists put fossils in order without knowing any exact dates."},
+
+    {s:"Earth and space",
+     q:"Which of these is a <b>renewable</b> energy resource?",
+     o:["Coal","Natural gas","Wind","Petrol"],
+     a:2,
+     e:"Renewable means it is replaced as fast as we use it, or faster. Wind keeps blowing because the Sun keeps heating the atmosphere unevenly. Coal, natural gas and petrol are all fossil fuels that took many millions of years to form, so once they are burned they are gone in any useful timeframe."},
+
+    {s:"Earth and space",
+     q:"A fast-flowing river slows down as it enters a lake, and the sand it was carrying settles to form a sandbank.<br><br>Which process is this?",
+     o:["Weathering","Erosion","Deposition","Evaporation"],
+     a:2,
+     e:"Three related words often get muddled. Weathering breaks rock down where it sits, erosion carries the pieces away, and deposition is the dropping off of that material when the water slows and no longer has the energy to carry it. Here the sand is being dropped, so it is deposition."},
+
+    {s:"Earth and space",
+     q:"Mercury is the closest planet to the Sun, yet Venus has a much hotter surface. Why?",
+     o:["Venus is actually closer to the Sun than Mercury.","Venus has a thick atmosphere that traps heat.","Venus spins faster, which heats its surface.","Venus is made of hotter rock."],
+     a:1,
+     e:"Venus is wrapped in a dense carbon dioxide atmosphere that lets sunlight in but stops heat escaping back to space, a runaway greenhouse effect. Mercury has almost no atmosphere at all, so its heat leaks straight back out and its night side becomes bitterly cold."},
+
+    {s:"Matter",
+     q:"A student seals air in a syringe and pushes the plunger in, squashing the air into half the space.<br><br>What happens to the air particles?",
+     o:["The particles get smaller.","The particles move closer together.","Some of the particles disappear.","The particles turn into a liquid."],
+     a:1,
+     e:"Gases can be squashed because their particles are spread far apart with empty space between them. Pushing the plunger closes that space, so the particles crowd together and hit the walls more often. The particles themselves never change size, and none are destroyed."},
+
+    {s:"Matter",
+     q:"Which conditions would dry a load of washing fastest?",
+     o:["A cold, still day with the clothes bunched together.","A warm, still day with the clothes bunched together.","A cold, windy day with the clothes spread out.","A warm, windy day with the clothes spread out."],
+     a:3,
+     e:"Evaporation speeds up with three things: heat, which gives particles more energy to escape; moving air, which carries damp air away before it saturates; and surface area, which gives more particles a chance to escape. The warm windy day with the washing spread out has all three working together."},
+
+    {s:"Matter",
+     q:"A beaker contains water with sand and salt mixed in.<br><br>What is the correct order of steps to recover both the sand and the salt?",
+     o:["Evaporate the water first, then filter.","Filter to collect the sand, then evaporate the water to leave the salt.","Filter twice, once for sand and once for salt.","Freeze the mixture, then pour off the salt."],
+     a:1,
+     e:"Filtering separates the sand because its grains are too big to pass through the paper, while the dissolved salt slips straight through with the water. Evaporating the remaining liquid leaves the salt behind as crystals. Evaporating first would just leave sand and salt jumbled together again."},
+
+    {s:"Matter",
+     q:"The table shows the melting and boiling points of four substances.<br><br>Which substance is a <b>liquid</b> at 100 &deg;C?",
+     t:{h:["Substance","Melting point","Boiling point"],r:[["W","&minus;7 &deg;C","59 &deg;C"],["X","&minus;218 &deg;C","&minus;183 &deg;C"],["Y","44 &deg;C","280 &deg;C"],["Z","801 &deg;C","1413 &deg;C"]]},
+     o:["W","X","Y","Z"],
+     a:2,
+     e:"A substance is liquid when the temperature sits above its melting point but below its boiling point. For Y, 100 &deg;C is above 44 and below 280, so it is liquid. W and X have already boiled into gas by 100 &deg;C, and Z has not even started melting until 801 &deg;C."},
+
+    {s:"Matter",
+     q:"Which of these is a <b>physical</b> change?",
+     o:["Burning a piece of wood","Cooking an egg","Crushing an aluminium can","Iron rusting in the rain"],
+     a:2,
+     e:"A crushed can is still aluminium, just a different shape, so no new substance appears. Burning, cooking and rusting all create new substances with new properties, and none of them can be reversed by simply changing the shape or temperature back."},
+
+    {s:"Matter",
+     q:"A spot of black ink is placed on filter paper and the edge is dipped in water. As the water travels up, the black spot separates into a blue band and a yellow band.<br><br>What does this show?",
+     o:["The water changed the colour of the ink.","Black ink is a mixture of different coloured dyes.","The paper contained blue and yellow chemicals.","Black is a chemical made from water."],
+     a:1,
+     e:"This technique is called chromatography. The dyes in the ink travel up the wet paper at different speeds, so they end up in separate bands. Seeing two bands proves there were at least two different substances mixed together in the ink all along."},
+
+    {s:"Matter",
+     q:"A student stirs sugar into a glass of cold water until no more will dissolve and a layer sits on the bottom.<br><br>What would make more of the leftover sugar dissolve?",
+     o:["Stirring harder for longer.","Warming the water.","Adding more sugar.","Pouring the mixture into a wider glass."],
+     a:1,
+     e:"Once no more will dissolve, the solution is saturated and stirring only speeds up something that has already stopped. Warmer water can hold considerably more dissolved sugar, so heating it raises the limit and the leftover sugar goes into solution."},
+
+    {s:"Matter",
+     q:"Small gaps are deliberately left between sections of railway track.<br><br>Why?",
+     o:["To let rainwater drain away.","To let the rails expand in hot weather without buckling.","To make the rails cheaper to produce.","To reduce the noise of passing trains."],
+     a:1,
+     e:"Solids expand when heated because their particles vibrate more and push each other further apart. On a hot day steel rails get measurably longer, and with nowhere to go they would bend sideways and derail a train. The gaps give that expansion somewhere to fit."},
+
+    {s:"Forces and energy",
+     q:"A toy car was released from the same ramp onto four different surfaces.<br><br>Which surface produced the greatest friction?",
+     t:{h:["Surface","Distance travelled"],r:[["Polished wood","210 cm"],["Cardboard","160 cm"],["Carpet","85 cm"],["Sandpaper","40 cm"]]},
+     o:["Polished wood","Cardboard","Carpet","Sandpaper"],
+     a:3,
+     e:"Friction is the force opposing motion, so more friction means the car is slowed down sooner and travels a shorter distance. Sandpaper stopped the car in the shortest distance, 40 cm, so it must have gripped hardest. Rough surfaces generally create more friction than smooth ones."},
+
+    {s:"Forces and energy",
+     q:"An astronaut with a mass of 70 kg travels to the Moon, where gravity is about one sixth as strong as on Earth.<br><br>What happens to her mass and her weight?",
+     o:["Both her mass and her weight stay the same.","Her mass stays the same but her weight decreases.","Her mass decreases but her weight stays the same.","Both her mass and her weight decrease."],
+     a:1,
+     e:"Mass is the amount of matter in you, and travelling somewhere else does not remove any of it, so she is still 70 kg. Weight is the pull of gravity on that mass, and the Moon pulls far more weakly, so she weighs about a sixth of what she did and can bounce along in enormous leaps."},
+
+    {s:"Forces and energy",
+     q:"A builder uses a system of pulleys to lift a heavy load. Compared with lifting it straight up by hand, what happens?",
+     o:["He pulls with less force, but he has to pull the rope a greater distance.","He pulls with less force over a shorter distance.","He pulls with more force over a shorter distance.","The pulleys create extra energy to help him."],
+     a:0,
+     e:"Machines make jobs easier but they never give you something for nothing. A pulley system spreads the load across several rope sections, so each pull needs less force, but you have to haul in far more rope to raise the load the same height. The total energy used stays about the same."},
+
+    {s:"Forces and energy",
+     q:"A student tests objects by placing them in a gap in a circuit to see whether the globe lights.<br><br>Which object will make the globe light?",
+     o:["A plastic ruler","A rubber band","The graphite core of a pencil","A dry wooden stick"],
+     a:2,
+     e:"Graphite, the grey core inside a pencil, is a form of carbon and one of the very few non-metals that conducts electricity. Plastic, rubber and dry wood are all insulators, which is exactly why electrical cables are wrapped in plastic and rubber."},
+
+    {s:"Forces and energy",
+     q:"Which object will a magnet attract?",
+     o:["An aluminium drink can","A copper wire","A steel paperclip","A plastic peg"],
+     a:2,
+     e:"Only a few metals are magnetic, chiefly iron, nickel and cobalt, plus steel because steel is mostly iron. Aluminium and copper are metals but they are not attracted to magnets at all. Assuming every metal is magnetic is one of the most common mistakes in this topic."},
+
+    {s:"Forces and energy",
+     q:"A guitarist presses a string against the fretboard, making the vibrating part of the string shorter, then plucks it.<br><br>What happens to the sound?",
+     o:["The pitch gets higher because the string vibrates faster.","The pitch gets lower because the string vibrates faster.","The pitch gets higher because the string vibrates more slowly.","The volume increases but the pitch stays the same."],
+     a:0,
+     e:"A shorter length of string vibrates back and forth more times each second, and more vibrations per second means a higher pitch. Volume is a different thing entirely: it depends on how hard you pluck, which controls the size of the vibration rather than its speed."},
+
+    {s:"Forces and energy",
+     q:"A torch shines on a small toy, casting a shadow on the wall behind it. The toy is then moved closer to the torch.<br><br>What happens to the shadow?",
+     o:["It gets smaller.","It gets larger.","It stays exactly the same size.","It disappears."],
+     a:1,
+     e:"Light travels out from the torch in straight lines that spread apart as they go. An object nearer the source blocks those rays while they are still close together, and the missing light fans out over a much wider area by the time it reaches the wall, so the shadow grows."},
+
+    {s:"Forces and energy",
+     q:"A vacuum flask has two walls with a vacuum between them.<br><br>Why does this keep a drink hot?",
+     o:["A vacuum has almost no particles, so heat cannot travel across it by conduction or convection.","The vacuum sucks the cold out of the drink.","The silver coating produces extra heat.","Glass is an excellent conductor of heat."],
+     a:0,
+     e:"Conduction and convection both need particles to pass energy along or to carry it. Take the particles away and both routes are shut off, leaving only radiation, which the shiny silver coating reflects back inwards. Nothing sucks out cold, because cold is simply the absence of heat."},
+
+    {s:"Living things",
+     q:"A newly discovered animal has moist skin, lays soft jelly-covered eggs in water, and its young breathe with gills before developing lungs.<br><br>Which group does it belong to?",
+     o:["Fish","Reptiles","Amphibians","Mammals"],
+     a:2,
+     e:"That combination is the signature of amphibians, like frogs and salamanders. Fish keep their gills for life and never develop lungs, reptiles have dry scaly skin and lay eggs with leathery shells on land, and mammals have fur and feed their young milk."},
+
+    {s:"Living things",
+     q:"Which animal does <b>not</b> pass through a pupa stage in its life cycle?",
+     o:["Butterfly","Beetle","Grasshopper","Moth"],
+     a:2,
+     e:"Butterflies, beetles and moths undergo complete metamorphosis with four stages: egg, larva, pupa and adult, and the body is completely rebuilt inside the pupa. Grasshoppers undergo incomplete metamorphosis, hatching as nymphs that look like small wingless adults and simply moulting as they grow."},
+
+    {s:"Living things",
+     q:"On dark-coloured tree trunks, dark moths survive far better than pale moths.<br><br>What is the best explanation?",
+     o:["Dark moths are stronger than pale moths.","Dark moths are harder for birds to spot against the bark, so more of them survive to breed.","The bark turns the moths dark over time.","Pale moths choose to fly away and never return."],
+     a:1,
+     e:"This is camouflage acting through natural selection. Predators find the pale moths more easily and eat more of them, so the dark ones live longer and leave more offspring, and dark moths become more common over generations. Individual moths do not change colour to match the bark."},
+
+    {s:"Living things",
+     q:"Oxygen breathed into the lungs has to reach a muscle in your leg. Which two body systems work together to achieve this?",
+     o:["Digestive and nervous","Respiratory and circulatory","Skeletal and muscular","Nervous and muscular"],
+     a:1,
+     e:"The respiratory system brings air into the lungs, where oxygen crosses into the blood. The circulatory system then pumps that blood through arteries to every part of the body, including the leg muscle, and carries the waste carbon dioxide back to the lungs to be breathed out."},
+
+    {s:"Living things",
+     q:"During photosynthesis, what does a green plant take in and what does it give out?",
+     o:["Takes in oxygen, gives out carbon dioxide","Takes in carbon dioxide and water, gives out oxygen","Takes in nitrogen, gives out carbon dioxide","Takes in sugar, gives out water"],
+     a:1,
+     e:"Using energy from sunlight captured by chlorophyll, the plant combines carbon dioxide from the air with water from the roots to make sugar, releasing oxygen as a by-product. Taking in oxygen and giving out carbon dioxide describes respiration, which plants do as well, but that is a separate process."},
+
+    {s:"Living things",
+     q:"Fungi and bacteria break down dead leaves and dead animals on a forest floor.<br><br>Why is this important for the ecosystem?",
+     o:["It keeps the forest tidy for the animals living there.","It returns nutrients to the soil so plants can use them again.","It produces oxygen for the animals to breathe.","It stops new plants from growing too quickly."],
+     a:1,
+     e:"Decomposers unlock the nutrients trapped inside dead material and release them back into the soil, where plant roots can absorb them again. Without them, nutrients would stay locked in dead matter, plants would starve, and everything that depends on plants would follow."},
+
+    {s:"Living things",
+     q:"Which of these features is <b>not</b> inherited from a person's parents?",
+     o:["Natural eye colour","A scar from a bicycle accident","Natural hair colour","Attached or free earlobes"],
+     a:1,
+     e:"Inherited features are passed on through genes before you are born. A scar is acquired during your lifetime as a result of something that happened to you, and it cannot be passed to your children. Eye colour, hair colour and earlobe shape are all set by the genes you received from your parents."}
+  ]
+}
+];
+
+/* ============================================================
+   ENDLESS PAPER ENGINE
+   Handwritten reserve bank + parameterised question generators.
+   Every generated question computes its own data, correct answer
+   and explanation, so papers never run out and never repeat.
+   ============================================================ */
+
+function ri(a,b){ return a + Math.floor(Math.random()*(b-a+1)); }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function shuf(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function sample(a,n){ return shuf(a).slice(0,n); }
+
+/* Build a four-option question. Correct answer sits at index 0 here;
+   the paper shuffles option order later, so position carries no clue. */
+function mc(correct, pool){
+  const seen = {};
+  const d = [];
+  pool.forEach(x => { if(x !== correct && !seen[x]){ seen[x] = 1; d.push(x); } });
+  if(d.length < 3) return null;
+  return { o: [correct].concat(sample(d,3)), a: 0 };
+}
+
+/* ---------- 1. Fair test: which two trials isolate one variable ---------- */
+const FT = [
+  {ctx:"Four students investigated how quickly water evaporated from a dish left on a bench.",
+   meas:"Water lost in 2 hours", unit:" mL", base:10,
+   vars:[{n:"Temperature",lv:["18 &deg;C","30 &deg;C"],e:7},
+         {n:"Fan",lv:["Off","On"],e:5},
+         {n:"Dish shape",lv:["Narrow","Wide"],e:3}]},
+  {ctx:"Four trays of cress seeds were grown and the height of the seedlings measured after one week.",
+   meas:"Seedling height", unit:" mm", base:18,
+   vars:[{n:"Light per day",lv:["4 hours","10 hours"],e:9},
+         {n:"Fertiliser",lv:["None","2 g"],e:6},
+         {n:"Water per day",lv:["5 mL","15 mL"],e:4}]},
+  {ctx:"Four identical cups of hot water were left to cool and the temperature drop recorded after 20 minutes.",
+   meas:"Temperature drop", unit:" &deg;C", base:8,
+   vars:[{n:"Lid",lv:["Off","On"],e:-4},
+         {n:"Wrapping",lv:["None","Wool"],e:-3},
+         {n:"Room temperature",lv:["24 &deg;C","12 &deg;C"],e:5}]},
+  {ctx:"Four toy cars were released down a ramp and the distance each rolled was measured.",
+   meas:"Distance rolled", unit:" cm", base:60,
+   vars:[{n:"Ramp height",lv:["20 cm","40 cm"],e:45},
+         {n:"Floor surface",lv:["Carpet","Wood"],e:35},
+         {n:"Car mass",lv:["100 g","250 g"],e:12}]},
+  {ctx:"Four beakers of water were used to dissolve salt and the time taken was recorded.",
+   meas:"Time to dissolve", unit:" s", base:80,
+   vars:[{n:"Water temperature",lv:["15 &deg;C","45 &deg;C"],e:-35},
+         {n:"Stirring",lv:["None","Constant"],e:-22},
+         {n:"Salt form",lv:["Rock crystals","Fine grains"],e:-14}]}
+];
+
+function gFairTest(){
+  const sc = pick(FT);
+  const idx = shuf([0,1,2]);
+  const t = idx[0], u = idx[1], v = idx[2];        // t = target variable
+  const bits = [[0,0,0],[0,0,0],[0,0,0],[1,1,1]];  // P, Q, R, S
+  bits[1][t] = 1;                                   // Q differs from P only in t
+  bits[2][u] = 1;                                   // R differs from P only in u
+  const labels = shuf(["W","X","Y","Z"]);
+  const rows = bits.map((b,i) => {
+    let val = sc.base;
+    for(let k=0;k<3;k++) if(b[k]) val += sc.vars[k].e;
+    val += ri(-1,1);
+    return [labels[i], sc.vars[0].lv[b[0]], sc.vars[1].lv[b[1]], sc.vars[2].lv[b[2]], val + sc.unit];
+  });
+  const order = shuf([0,1,2,3]);
+  const shown = order.map(i => rows[i]);
+  const pairStr = (a,b) => {
+    const A = labels[a], B = labels[b];
+    return (A < B ? A : B) + " and " + (A < B ? B : A);
+  };
+  const q = mc(pairStr(0,1), [pairStr(0,2), pairStr(1,3), pairStr(2,3), pairStr(0,3)]);
+  if(!q) return null;
+  const held = [sc.vars[u].n.toLowerCase(), sc.vars[v].n.toLowerCase()];
+  return {
+    s:"Working scientifically",
+    q: sc.ctx + "<br><br>Which two trials should be compared to find out how <b>" + sc.vars[t].n.toLowerCase() + "</b> affects the result?",
+    t:{h:["Trial", sc.vars[0].n, sc.vars[1].n, sc.vars[2].n, sc.meas], r:shown},
+    o:q.o, a:q.a,
+    e:"A fair test changes one thing and holds everything else steady. In the correct pair the " + held[0] + " and the " + held[1] + " are identical, so the only difference left is the " + sc.vars[t].n.toLowerCase() + ", and any change in the result must be caused by it. Every other pair differs in at least two ways at once, so you could never tell which one caused the change.",
+    sig:"ft:" + sc.ctx.slice(0,14) + t + labels.join("")
+  };
+}
+
+/* ---------- 2. Anomalous result ---------- */
+const AN = [
+  {ctx:"timed how long a trolley took to roll down a ramp", unit:" s", base:[28,42], div:10, dp:1},
+  {ctx:"measured the temperature of the same beaker of water", unit:" &deg;C", base:[180,240], div:10, dp:1},
+  {ctx:"measured how far a toy car travelled from a ramp", unit:" cm", base:[110,180], div:1, dp:0},
+  {ctx:"counted the drops of water a paper towel could hold", unit:" drops", base:[40,70], div:1, dp:0}
+];
+
+function gAnomaly(){
+  const sc = pick(AN);
+  const b = ri(sc.base[0], sc.base[1]);
+  const spread = Math.max(1, Math.round(b*0.03));
+  const good = [];
+  for(let i=0;i<4;i++) good.push(b + ri(-spread, spread));
+  const out = b + (Math.random() < 0.5 ? -1 : 1) * Math.round(b*0.55 + ri(2,6));
+  const fmt = x => (x/sc.div).toFixed(sc.dp) + sc.unit;
+  const all = shuf(good.concat([out]));
+  const listed = all.map(fmt).join(", ");
+
+  if(Math.random() < 0.5){
+    const q = mc(fmt(out), good.map(fmt));
+    if(!q) return null;
+    return {
+      s:"Working scientifically",
+      q:"A student " + sc.ctx + " five times and recorded these results:<br><br>" + listed + "<br><br>Which result should be treated as an anomaly and investigated?",
+      o:q.o, a:q.a,
+      e:"An anomaly is a result that sits well outside the pattern of all the others, which cluster closely together. One reading here is far away from that group, and that almost always points to a mistake in the measuring rather than a real effect. The right response is to work out what went wrong and repeat it, never to quietly change the number.",
+      sig:"an1:" + sc.ctx.slice(0,10) + b + out
+    };
+  }
+  const mean = good.reduce((x,y)=>x+y,0)/4;
+  const allMean = (good.reduce((x,y)=>x+y,0) + out)/5;
+  const q = mc(fmt(Math.round(mean)), [fmt(Math.round(allMean)), fmt(out), fmt(Math.round(mean + spread*3)), fmt(Math.round(mean - spread*3))]);
+  if(!q) return null;
+  return {
+    s:"Working scientifically",
+    q:"A student " + sc.ctx + " five times and recorded these results:<br><br>" + listed + "<br><br>One result is clearly anomalous. What is the best estimate of the true value?",
+    o:q.o, a:q.a,
+    e:"Four of the readings sit close together and one sits far outside them. The odd reading almost certainly comes from a measuring error, so it is excluded and the average is taken from the four that agree. Including it would drag the average away from the value the four reliable readings point to.",
+    sig:"an2:" + sc.ctx.slice(0,10) + b + out
+  };
+}
+
+/* ---------- 3. Interpolation from a table ---------- */
+const IN = [
+  {ctx:"A beaker of hot water was left to cool and its temperature recorded.", x:"Time", xu:" min", y:"Temperature", yu:" &deg;C", step:2, dir:-1},
+  {ctx:"A student recorded the height of a bean plant every two weeks.", x:"Week", xu:"", y:"Height", yu:" cm", step:2, dir:1},
+  {ctx:"A pressure sensor was lowered into a deep tank of water.", x:"Depth", xu:" m", y:"Pressure", yu:" kPa", step:2, dir:1},
+  {ctx:"A car's distance from its starting point was recorded on a straight road.", x:"Time", xu:" s", y:"Distance", yu:" m", step:2, dir:1}
+];
+
+function gInterp(){
+  const sc = pick(IN);
+  const start = ri(60,90);
+  const rate = ri(6,14);
+  const rows = [];
+  for(let i=0;i<5;i++){
+    rows.push([ (i*sc.step) + sc.xu, (start + sc.dir*rate*i) + sc.yu ]);
+  }
+  const k = ri(1,3);                       // gap between row k and k+1
+  const lo = start + sc.dir*rate*k;
+  const hi = start + sc.dir*rate*(k+1);
+  const mid = Math.round((lo+hi)/2);
+  const askX = (k*sc.step) + sc.step/2;
+  const q = mc(mid + sc.yu, [lo + sc.dir*rate + sc.dir*rate + sc.yu, (lo - sc.dir*rate) + sc.yu, (hi + sc.dir*rate) + sc.yu, (start) + sc.yu]);
+  if(!q) return null;
+  return {
+    s:"Working scientifically",
+    q: sc.ctx + "<br><br>What is the best estimate of the " + sc.y.toLowerCase() + " at " + (sc.xu ? askX + sc.xu : sc.x.toLowerCase() + " " + askX) + "?",
+    t:{h:[sc.x + sc.xu, sc.y + sc.yu], r:rows.map(r=>[r[0], r[1]])},
+    o:q.o, a:q.a,
+    e:"The value asked for falls between two readings you already have, " + lo + sc.yu + " and " + hi + sc.yu + ", so the answer has to sit between them. Reading between known points like this is called interpolation, and because the readings change by a steady amount each step, the midpoint is the sensible estimate. Any answer outside that range contradicts the data either side of it.",
+    sig:"in:" + sc.y + start + rate + k
+  };
+}
+
+/* ---------- 4. Extrapolation, continue the pattern ---------- */
+function gExtrap(){
+  const mode = pick(["linear","double"]);
+  if(mode === "double"){
+    const start = pick([20,25,40,50]);
+    const rows = [];
+    for(let i=0;i<4;i++) rows.push([ i + " hours", (start * Math.pow(2,i)) + "" ]);
+    const ans = start * Math.pow(2,4);
+    const q = mc(ans + "", [(start*Math.pow(2,3) + start) + "", (start*10) + "", (start*Math.pow(2,5)) + "", (start*Math.pow(2,3)) + ""]);
+    if(!q) return null;
+    return {
+      s:"Working scientifically",
+      q:"A scientist counted the bacteria in a dish every hour.<br><br>If the pattern continues, how many bacteria would there be after 4 hours?",
+      t:{h:["Time","Number of bacteria"], r:rows},
+      o:q.o, a:q.a,
+      e:"Check what the numbers do rather than assuming they climb by a fixed amount. Each hour the count is multiplied by two, not increased by the same number, so the jumps get bigger and bigger. Doubling the 3 hour figure one more time gives the answer.",
+      sig:"ex1:" + start
+    };
+  }
+  const vol = 250, per = ri(7,11);
+  const rows = [];
+  for(let i=1;i<=3;i++) rows.push([ (vol*i) + " mL", (per*i + ri(-1,1)) + " s" ]);
+  rows.push(["1000 mL","?"]);
+  const ans = per*4;
+  const q = mc(ans + " s", [(per*2) + " s", (per*6) + " s", (per*3) + " s", (ans + per*3) + " s"]);
+  if(!q) return null;
+  return {
+    s:"Working scientifically",
+    q:"A candle was covered with jars of different sizes and the time until the flame went out was recorded.<br><br>What is the best prediction for the 1000 mL jar?",
+    t:{h:["Jar volume","Time flame burned"], r:rows},
+    o:q.o, a:q.a,
+    e:"Each extra 250 mL of trapped air adds roughly the same number of seconds to the burning time, so continuing that steady pattern one more step gives the prediction. The flame lasts longer in a bigger jar simply because there is more oxygen inside before it runs out.",
+    sig:"ex2:" + per
+  };
+}
+
+/* ---------- 5. Inverse relationship ---------- */
+const IV = [
+  {ctx:"Readings were taken at different heights up a mountain.", a:"Altitude", au:" m", b:"Air pressure", bu:" hPa", a0:0, ad:500, b0:1010, bd:-55},
+  {ctx:"A thermometer was moved to different distances from a heater.", a:"Distance", au:" cm", b:"Temperature", bu:" &deg;C", a0:20, ad:20, b0:62, bd:-9},
+  {ctx:"Divers recorded the water temperature at different depths in a lake.", a:"Depth", au:" m", b:"Temperature", bu:" &deg;C", a0:0, ad:5, b0:24, bd:-3},
+  {ctx:"The temperature of soil was measured at different distances from a campfire.", a:"Distance", au:" cm", b:"Temperature", bu:" &deg;C", a0:40, ad:20, b0:58, bd:-8}
+];
+
+function gInverse(){
+  const sc = pick(IV);
+  const rows = [];
+  for(let i=0;i<4;i++) rows.push([ (sc.a0 + sc.ad*i) + sc.au, (sc.b0 + sc.bd*i) + sc.bu ]);
+  const k = ri(0,2);
+  const askA = sc.a0 + sc.ad*k + sc.ad/2;
+  const lo = sc.b0 + sc.bd*(k+1), hi = sc.b0 + sc.bd*k;
+  const ans = Math.round((lo+hi)/2);
+  const q = mc(ans + sc.bu, [(hi + Math.abs(sc.bd)) + sc.bu, (lo - Math.abs(sc.bd)) + sc.bu, sc.b0 + sc.bu, (sc.b0 + sc.bd*4) + sc.bu]);
+  if(!q) return null;
+  return {
+    s:"Working scientifically",
+    q: sc.ctx + "<br><br>What is the most likely " + sc.b.toLowerCase() + " at " + askA + sc.au + "?",
+    t:{h:[sc.a + sc.au, sc.b + sc.bu], r:rows},
+    o:q.o, a:q.a,
+    e:"The two columns move in opposite directions: as the " + sc.a.toLowerCase() + " rises, the " + sc.b.toLowerCase() + " falls. The value asked for sits between two rows you already have, " + hi + sc.bu + " and " + lo + sc.bu + ", so the answer must lie between those two figures. Anything above or below that range breaks the pattern the data clearly shows.",
+    sig:"iv:" + sc.b + sc.a0 + k
+  };
+}
+
+/* ---------- 6. Optimum, rise then fall ---------- */
+const OP = [
+  {ctx:"Yeast was mixed with sugar solution at different temperatures and the gas produced in 10 minutes was measured.", x:"Temperature", xu:" &deg;C", y:"Gas produced", yu:" mL", th:"temperature"},
+  {ctx:"Tomato seedlings were watered with different amounts of water each day and their growth measured.", x:"Water per day", xu:" mL", y:"Growth in 2 weeks", yu:" mm", th:"amount of water"},
+  {ctx:"Pond water was kept at different temperatures and the number of surviving water fleas counted.", x:"Temperature", xu:" &deg;C", y:"Water fleas surviving", yu:"", th:"temperature"},
+  {ctx:"Bread dough was left to rise for one hour at different temperatures and the increase in volume measured.", x:"Temperature", xu:" &deg;C", y:"Rise in volume", yu:" mL", th:"temperature"}
+];
+
+function gOptimum(){
+  const sc = pick(OP);
+  const xs = [];
+  const x0 = ri(1,5)*5, dx = ri(2,5)*5;
+  for(let i=0;i<5;i++) xs.push(x0 + dx*i);
+  const peak = ri(1,3);
+  const top = ri(40,80);
+  const ys = xs.map((_,i) => Math.max(0, top - Math.abs(i-peak)*ri(10,18) - ri(0,3)));
+  const rows = xs.map((x,i) => [ x + sc.xu, ys[i] + sc.yu ]);
+  const best = xs[peak];
+  const q = mc(
+    "There is a best " + sc.th + " for this, at about " + best + sc.xu + ".",
+    ["The result always improves as the " + sc.th + " increases.",
+     "The result always improves as the " + sc.th + " decreases.",
+     "The " + sc.th + " has no effect on the result.",
+     "The result would keep rising beyond " + xs[4] + sc.xu + "."]
+  );
+  if(!q) return null;
+  return {
+    s:"Working scientifically",
+    q: sc.ctx + "<br><br>Which conclusion is best supported by these results?",
+    t:{h:[sc.x + sc.xu, sc.y + sc.yu], r:rows},
+    o:q.o, a:q.a,
+    e:"The figures climb to a high point at " + best + sc.xu + " and then drop away again, so more is not automatically better and neither is less. Whenever results rise and then fall, the pattern is pointing to an optimum, a middle value that suits the process best, with conditions on either side of it working less well.",
+    sig:"op:" + sc.y + x0 + dx + peak + top
+  };
+}
+
+/* ---------- 7. Crystallising from a saturated solution ---------- */
+const SOL = ["potassium nitrate","copper sulfate","sodium nitrate","ammonium chloride"];
+
+function gSolubility(){
+  const name = pick(SOL);
+  const s20 = ri(3,6)*5;               // 15 to 30
+  const s40 = s20*2;
+  const s60 = s20*3 + ri(0,10);
+  const s80 = s60 + ri(30,60);
+  const m = s20 + ri(3,9)*5;           // dissolved mass, above the cold limit
+  if(s60 - m < 10) return null;        // keep the wrong-figure distractor clearly distinct
+  const ans = m - s20;
+  const q = mc(ans + " g", [(s60 - s20) + " g", (s60 - m) + " g", s20 + " g", m + " g", (ans + s20/2) + " g"]);
+  if(!q) return null;
+  return {
+    s:"Matter",
+    q:"The table shows the mass of " + name + " that will dissolve in 100 mL of water.<br><br>A student dissolves " + m + " g of " + name + " in 100 mL of water at 60 &deg;C, then cools the solution to 20 &deg;C. Approximately what mass of crystals will appear?",
+    t:{h:["Temperature","Mass that dissolves"], r:[["20 &deg;C", s20 + " g"],["40 &deg;C", s40 + " g"],["60 &deg;C", s60 + " g"],["80 &deg;C", s80 + " g"]]},
+    o:q.o, a:q.a,
+    e:"At 60 &deg;C the water can hold " + s60 + " g, so all " + m + " g dissolves with room to spare. Cooling to 20 &deg;C drops the limit to " + s20 + " g, and everything above that limit has to come out of solution as solid crystals: " + m + " minus " + s20 + " gives " + ans + " g. The common trap is to subtract using the hot figure, but only " + m + " g was ever added.",
+    sig:"sol:" + name + s20 + s60 + m
+  };
+}
+
+/* ---------- 8. State of matter at a given temperature ---------- */
+function gState(){
+  const target = pick([-50, 25, 100, 200, 400]);
+  const want = pick(["solid","liquid","gas"]);
+  const subs = [];
+  const mk = (state) => {
+    if(state === "gas"){ const bp = target - ri(20,120); return [bp - ri(30,200), bp]; }
+    if(state === "solid"){ const mp = target + ri(20,150); return [mp, mp + ri(100,400)]; }
+    const mp = target - ri(20,150); return [mp, target + ri(20,200)];
+  };
+  const others = ["solid","liquid","gas"].filter(x => x !== want);
+  const states = shuf([want, pick(others), pick(others), pick(others)]);
+  const labels = ["W","X","Y","Z"];
+  let correctLabel = null;
+  states.forEach((st,i) => {
+    const mp = mk(st);
+    subs.push([labels[i], mp[0] + " &deg;C", mp[1] + " &deg;C"]);
+    if(st === want && correctLabel === null) correctLabel = labels[i];
+  });
+  // guarantee only one substance matches the wanted state
+  const matches = states.filter(x => x === want).length;
+  if(matches !== 1) return null;
+  const q = mc(correctLabel, labels);
+  if(!q) return null;
+  const rule = want === "solid" ? "below its melting point"
+             : want === "gas" ? "above its boiling point"
+             : "above its melting point but below its boiling point";
+  return {
+    s:"Matter",
+    q:"The table shows the melting and boiling points of four substances.<br><br>Which substance is a <b>" + want + "</b> at " + target + " &deg;C?",
+    t:{h:["Substance","Melting point","Boiling point"], r:subs},
+    o:q.o, a:q.a,
+    e:"Work through each substance against the same rule: a substance is a " + want + " when the temperature is " + rule + ". At " + target + " &deg;C only one of the four meets that test. Comparing the temperature with both numbers, not just one of them, is what separates this from a guess.",
+    sig:"st:" + want + target + subs.map(r=>r[1]).join("")
+  };
+}
+
+/* ---------- 9. Density by displacement ---------- */
+function gDensity(){
+  const d = pick([0.6,0.8,1.2,1.5,2.0,2.4,2.5,3.0,4.0]);
+  const v = pick([10,15,20,25,30]);
+  const m = d*v;
+  if(m !== Math.round(m)) return null;
+  const v1 = ri(3,7)*10;
+  const v2 = v1 + v;
+  const fmt = x => (Math.round(x*100)/100) + " g/cm&sup3;";
+  if(Math.random() < 0.5){
+    const q = mc(fmt(d), [fmt(m/v2), fmt(v/m), fmt(m/v1), fmt(d*2)]);
+    if(!q) return null;
+    return {
+      s:"Forces and energy",
+      q:"An object was lowered into a measuring cylinder. The water level rose from " + v1 + " mL to " + v2 + " mL. The object has a mass of " + m + " g.<br><br>What is the density of the object?",
+      o:q.o, a:q.a,
+      e:"The object pushes aside its own volume of water, so its volume is " + v2 + " minus " + v1 + ", which is " + v + " cm&sup3;. Density is mass divided by volume, so " + m + " divided by " + v + " gives the answer. The usual mistake is to divide by the final water level instead of by the rise.",
+      sig:"de1:" + m + v1 + v
+    };
+  }
+  const floats = d < 1;
+  const correct = floats
+    ? "It floats, because its density is less than the density of water."
+    : "It sinks, because its density is greater than the density of water.";
+  const q = mc(correct, [
+    floats ? "It sinks, because its density is greater than the density of water." : "It floats, because its density is less than the density of water.",
+    "It floats, because it has a large volume.",
+    "It sinks, because it has a mass of more than 10 g.",
+    "It floats, because water is heavier than any solid."
+  ]);
+  if(!q) return null;
+  return {
+    s:"Forces and energy",
+    q:"An object with a mass of " + m + " g is lowered into water. The water level rises from " + v1 + " mL to " + v2 + " mL.<br><br>Will the object float or sink in water, and why?",
+    o:q.o, a:q.a,
+    e:"First find the volume from the rise in water level: " + v2 + " minus " + v1 + " equals " + v + " cm&sup3;. Then density is " + m + " divided by " + v + ", which comes to " + fmt(d).replace(" g/cm&sup3;","") + " g/cm&sup3;. Water has a density of 1 g/cm&sup3;, so anything below that floats and anything above it sinks. Mass alone tells you nothing, because a heavy ship floats and a small pebble sinks.",
+    sig:"de2:" + m + v1 + v
+  };
+}
+
+/* ---------- 10. Variables in an investigation ---------- */
+const VAR = [
+  {ctx:"A student tested how the number of coils in an electromagnet affects the number of paperclips it can lift. The battery, the nail and the wire were the same each time.", iv:"The number of coils of wire", dv:"The number of paperclips lifted", cv:"The size of the battery"},
+  {ctx:"A student tested how the surface a ball is dropped onto affects the height it bounces. The same ball was dropped from the same height each time.", iv:"The type of surface", dv:"The height of the bounce", cv:"The height the ball is dropped from"},
+  {ctx:"A student tested how the amount of salt dissolved in water affects the time the water takes to freeze. The same volume of water and the same freezer were used each time.", iv:"The mass of salt added", dv:"The time taken to freeze", cv:"The volume of water"},
+  {ctx:"A student tested how the length of a ramp affects the speed of a marble at the bottom. The same marble and the same ramp angle were used each time.", iv:"The length of the ramp", dv:"The speed of the marble", cv:"The mass of the marble"},
+  {ctx:"A student tested how the colour of a container affects how much the water inside warms up in sunlight. The same volume of water and the same spot in the garden were used each time.", iv:"The colour of the container", dv:"The temperature rise of the water", cv:"The volume of water"},
+  {ctx:"A student tested how the thickness of insulation affects how quickly a cup of hot water cools. The same cup and the same starting temperature were used each time.", iv:"The thickness of the insulation", dv:"The temperature after 20 minutes", cv:"The starting temperature of the water"},
+  {ctx:"A student tested how the angle of a ramp affects how far a toy car rolls across the floor. The same car and the same floor surface were used each time.", iv:"The angle of the ramp", dv:"The distance the car rolls", cv:"The type of floor surface"},
+  {ctx:"A student tested how the amount of yeast affects how far bread dough rises in one hour. The same flour, water and room temperature were used each time.", iv:"The mass of yeast added", dv:"The height the dough rises", cv:"The room temperature"},
+  {ctx:"A student tested how the length of a wire affects how brightly a globe shines. The same battery and the same globe were used each time.", iv:"The length of the wire", dv:"The brightness of the globe", cv:"The size of the battery"}
+];
+
+function gVariable(){
+  const sc = pick(VAR);
+  const which = pick(["independent","dependent","controlled"]);
+  const correct = which === "independent" ? sc.iv : which === "dependent" ? sc.dv : sc.cv;
+  const q = mc(correct, [sc.iv, sc.dv, sc.cv, "The number of times the test is repeated"]);
+  if(!q) return null;
+  const defs = {
+    independent:"the one thing the student deliberately changes",
+    dependent:"the thing that is measured at the end to see what the change did",
+    controlled:"something deliberately kept the same so it cannot affect the result"
+  };
+  return {
+    s:"Working scientifically",
+    q: sc.ctx + "<br><br>Which is the <b>" + which + "</b> variable?",
+    o:q.o, a:q.a,
+    e:"The " + which + " variable is " + defs[which] + ". Here the student changes " + sc.iv.toLowerCase().replace("the ","") + ", measures " + sc.dv.toLowerCase().replace("the ","") + ", and holds everything else steady, including " + sc.cv.toLowerCase().replace("the ","") + ". Sorting the three roles out before you start is what makes a test fair.",
+    sig:"va:" + sc.iv + which
+  };
+}
+
+/* ---------- 11. Food web disturbance ---------- */
+const WEBS = [
+  {p:"grass", h1:"grasshoppers", h2:"mice", m:"frogs", t:"hawks"},
+  {p:"leaves", h1:"caterpillars", h2:"beetles", m:"spiders", t:"small birds"},
+  {p:"algae", h1:"water fleas", h2:"tadpoles", m:"dragonfly nymphs", t:"fish"},
+  {p:"seaweed", h1:"sea snails", h2:"small fish", m:"crabs", t:"seabirds"},
+  {p:"seeds", h1:"ants", h2:"finches", m:"lizards", t:"snakes"},
+  {p:"gum leaves", h1:"beetle larvae", h2:"possums", m:"kookaburras", t:"goannas"},
+  {p:"river weed", h1:"shrimp", h2:"yabbies", m:"perch", t:"cormorants"},
+  {p:"clover", h1:"aphids", h2:"rabbits", m:"ladybirds", t:"magpies"}
+];
+
+function gFoodWeb(){
+  const w = pick(WEBS);
+  const web = "<ul><li>" + w.p.charAt(0).toUpperCase() + w.p.slice(1) + " is eaten by " + w.h1 + " and by " + w.h2 + ".</li>" +
+              "<li>" + w.h1.charAt(0).toUpperCase() + w.h1.slice(1) + " are eaten by " + w.m + ".</li>" +
+              "<li>" + w.m.charAt(0).toUpperCase() + w.m.slice(1) + " are eaten by " + w.t + ".</li>" +
+              "<li>" + w.h2.charAt(0).toUpperCase() + w.h2.slice(1) + " are eaten by " + w.t + ".</li></ul>";
+  if(Math.random() < 0.5){
+    const q = mc(
+      w.h1.charAt(0).toUpperCase() + w.h1.slice(1) + " increase in number, and " + w.t + " eat more " + w.h2 + ".",
+      [w.h1.charAt(0).toUpperCase() + w.h1.slice(1) + " decrease in number, and " + w.h2 + " decrease in number.",
+       w.t.charAt(0).toUpperCase() + w.t.slice(1) + " increase in number, and " + w.h1 + " decrease in number.",
+       w.p.charAt(0).toUpperCase() + w.p.slice(1) + " increases, and " + w.h2 + " decrease in number.",
+       "Nothing changes, because " + w.t + " can eat " + w.h2 + " instead."]
+    );
+    if(!q) return null;
+    return {
+      s:"Living things",
+      q:"Use this food web." + web + "A disease kills all the " + w.m + ". What is the most likely <b>immediate</b> effect?",
+      o:q.o, a:q.a,
+      e:"Removing the " + w.m + " takes away the only thing eating " + w.h1 + ", so " + w.h1 + " numbers climb. At the same time the " + w.t + " lose one of their two food sources, so they must rely more heavily on " + w.h2 + ". Follow each arrow one step at a time rather than guessing at the overall effect.",
+      sig:"fw1:" + w.p
+    };
+  }
+  const q = mc(
+    w.m.charAt(0).toUpperCase() + w.m.slice(1) + " and " + w.h2 + " both increase in number.",
+    [w.m.charAt(0).toUpperCase() + w.m.slice(1) + " and " + w.h2 + " both decrease in number.",
+     w.h1.charAt(0).toUpperCase() + w.h1.slice(1) + " increase and " + w.m + " decrease.",
+     w.p.charAt(0).toUpperCase() + w.p.slice(1) + " increases and " + w.h1 + " increase.",
+     "Only the " + w.p + " is affected."]
+  );
+  if(!q) return null;
+  return {
+    s:"Living things",
+    q:"Use this food web." + web + "All the " + w.t + " leave the area. What is the most likely <b>immediate</b> effect?",
+    o:q.o, a:q.a,
+    e:"The " + w.t + " were eating both the " + w.m + " and the " + w.h2 + ", so removing them takes the pressure off both at once and each population grows. A knock-on effect follows shortly after, because more " + w.m + " means fewer " + w.h1 + ", but the first and most direct change is the one asked for here.",
+    sig:"fw2:" + w.p
+  };
+}
+
+/* ---------- 12. Circuits ---------- */
+function gCircuit(){
+  const v = pick(["removeSeries","removeParallel","addSeries","switchParallel"]);
+  const n = (v === "removeSeries" || v === "removeParallel") ? ri(3,4) : ri(2,3);
+  if(v === "removeSeries" || v === "removeParallel"){
+    const par = v === "removeParallel";
+    const type = par ? "parallel" : "series";
+    const correct = par
+      ? "The other globes stay lit at the same brightness."
+      : "All the other globes go out.";
+    const q = mc(correct, [
+      par ? "All the other globes go out." : "The other globes stay lit at the same brightness.",
+      "The other globes get brighter and then burn out.",
+      "The battery stops working permanently.",
+      "The other globes flash on and off."
+    ]);
+    if(!q) return null;
+    return {
+      s:"Forces and energy",
+      q: n + " identical globes are connected to a battery in a <b>" + type + "</b> circuit. One globe is then unscrewed and removed.<br><br>What happens to the remaining globes?",
+      o:q.o, a:q.a,
+      e: par
+        ? "A parallel circuit gives every globe its own separate path back to the battery. Breaking one path leaves the others complete, so the remaining globes carry on exactly as before. This is why one blown light in a house does not switch off the rest."
+        : "A series circuit has a single path that runs through every globe in turn. Removing one globe breaks that path, the current stops everywhere, and every other globe goes out with it.",
+      sig:"ci1:" + type + n
+    };
+  }
+  if(v === "addSeries"){
+    const q = mc("All the globes become dimmer.", ["All the globes become brighter.","The globes stay exactly as bright as before.","Only the new globe lights up.","The battery voltage increases."]);
+    if(!q) return null;
+    return {
+      s:"Forces and energy",
+      q:"A circuit has " + n + " globes connected in series to a battery. Another identical globe is added to the same series circuit.<br><br>What happens?",
+      o:q.o, a:q.a,
+      e:"In a series circuit the battery's energy is shared between all the globes on the single path. Adding another globe means the same energy is split more ways, so each globe receives less and every one of them dims. Adding globes in parallel would be different, because each new globe gets its own full path.",
+      sig:"ci2:" + n
+    };
+  }
+  const q = mc("Only the globe on that branch goes out.", ["Every globe in the circuit goes out.","Every globe becomes brighter.","Nothing changes anywhere in the circuit.","The globes on the other branches flash."]);
+  if(!q) return null;
+  return {
+    s:"Forces and energy",
+    q:"A parallel circuit has " + n + " branches, each with its own globe, and each branch has its own switch. One switch is opened.<br><br>What happens?",
+    o:q.o, a:q.a,
+    e:"Opening a switch breaks only the branch it sits on. The other branches still have complete paths from one end of the battery to the other, so their globes stay lit. Being able to control one part without affecting the rest is the main practical advantage of wiring things in parallel.",
+    sig:"ci3:" + n
+  };
+}
+
+/* ---------- 13. Energy transformations ---------- */
+const DEV = [
+  {d:"a battery-powered torch", c:"chemical to electrical to light and heat"},
+  {d:"an electric kettle", c:"electrical to heat"},
+  {d:"a wind turbine", c:"movement to electrical"},
+  {d:"a solar-powered calculator", c:"light to electrical"},
+  {d:"a hydroelectric dam", c:"stored gravitational to movement to electrical"},
+  {d:"a loudspeaker", c:"electrical to sound"},
+  {d:"a person climbing a ladder", c:"chemical to movement to stored gravitational"},
+  {d:"a burning candle", c:"chemical to light and heat"},
+  {d:"a solar panel on a roof", c:"light to electrical"},
+  {d:"an electric fan", c:"electrical to movement"},
+  {d:"a wind-up toy being released", c:"stored elastic to movement"},
+  {d:"a bow firing an arrow", c:"stored elastic to movement"},
+  {d:"a microphone picking up a voice", c:"sound to electrical"},
+  {d:"a car engine burning petrol", c:"chemical to heat to movement"}
+];
+
+function gEnergy(){
+  const sc = pick(DEV);
+  const others = DEV.filter(x => x.c !== sc.c).map(x => x.c);
+  const q = mc(sc.c.charAt(0).toUpperCase() + sc.c.slice(1), others.map(x => x.charAt(0).toUpperCase() + x.slice(1)));
+  if(!q) return null;
+  return {
+    s:"Forces and energy",
+    q:"Which energy transformation best describes " + sc.d + "?",
+    o:q.o, a:q.a,
+    e:"Trace the energy from where it starts to what the device is actually for. For " + sc.d + " the chain runs " + sc.c + ". Energy is never created or used up, only changed from one form into another, and some always escapes as heat along the way.",
+    sig:"en:" + sc.d
+  };
+}
+
+/* ---------- 14. Materials: magnetic and conducting ---------- */
+const MAGNETIC = ["a steel paperclip","an iron nail","a steel screwdriver","a steel spoon"];
+const NONMAG = ["an aluminium can","a copper wire","a plastic peg","a rubber band","a glass marble","a wooden ruler","a gold ring","a brass key"];
+const CONDUCT = ["a copper wire","an aluminium strip","the graphite core of a pencil","a steel nail","a brass key"];
+const INSULATE = ["a plastic ruler","a rubber band","a dry wooden stick","a glass rod","a piece of paper","a cotton thread"];
+
+function gMaterials(){
+  if(Math.random() < 0.5){
+    const c = pick(MAGNETIC);
+    const q = mc(c, NONMAG);
+    if(!q) return null;
+    return {
+      s:"Forces and energy",
+      q:"Which of these objects will a magnet attract?",
+      o:q.o, a:q.a,
+      e:"Only a few metals are magnetic, chiefly iron, nickel and cobalt, plus steel because steel is mostly iron. Plenty of other metals, including aluminium, copper, gold and brass, are not attracted to magnets at all. Assuming every metal is magnetic is the most common mistake in this topic.",
+      sig:"ma1:" + c
+    };
+  }
+  const c = pick(CONDUCT);
+  const q = mc(c, INSULATE);
+  if(!q) return null;
+  return {
+    s:"Forces and energy",
+    q:"A student places objects into a gap in a circuit to see whether the globe lights.<br><br>Which object will make the globe light?",
+    o:q.o, a:q.a,
+    e:"Conductors let electric current pass through them, and most are metals, although graphite conducts as well even though it is not a metal. Plastic, rubber, glass, paper and dry wood are insulators, which is exactly why electrical cables are wrapped in plastic and rubber.",
+    sig:"ma2:" + c
+  };
+}
+
+const GENERATORS = [
+  gFairTest, gAnomaly, gInterp, gExtrap, gInverse, gOptimum,
+  gSolubility, gState, gDensity, gVariable, gFoodWeb, gCircuit,
+  gEnergy, gMaterials
+];
+
+
+
+/* ---------- 15. Moon phases ---------- */
+const PHASES = ["new moon","first quarter","full moon","last quarter"];
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+function gMoonPhase(){
+  const from = ri(0,3);
+  let to = ri(0,3);
+  if(to === from) to = (from + ri(1,3)) % 4;
+  const steps = (to - from + 4) % 4;
+  const days = Math.round(steps * 7.4);
+  const m = ri(0,11), d = ri(1,15);
+  const start = new Date(2026, m, d);
+  const fmt = dt => dt.getDate() + " " + MONTHS[dt.getMonth()];
+  const mk = n => { const x = new Date(start.getTime()); x.setDate(x.getDate() + n); return fmt(x); };
+  const q = mc(mk(days), [mk(days+7), mk(days-7), mk(days+15), mk(days+22), mk(Math.max(1,days-4))]);
+  if(!q) return null;
+  return {
+    s:"Earth and space",
+    q:"A " + PHASES[from] + " was seen on " + fmt(start) + ".<br><br>On approximately which date would the next <b>" + PHASES[to] + "</b> be seen?",
+    o:q.o, a:q.a,
+    e:"One complete cycle of moon phases takes about 29.5 days, and the four main phases are spaced roughly 7.4 days apart. Going from a " + PHASES[from] + " forward to the next " + PHASES[to] + " means moving " + steps + " step" + (steps===1?"":"s") + " around that cycle, which is about " + days + " days. Counting the steps rather than guessing is what makes this reliable.",
+    sig:"mn:" + from + to + m + d
+  };
+}
+
+/* ---------- 16. Rock layers and relative age ---------- */
+const FOSSILS = ["a spiral shell","a fern leaf","a small fish","a trilobite","a coiled snail","a leaf imprint","a bone fragment","a coral piece"];
+
+function gRockLayers(){
+  const n = ri(4,5);
+  const names = sample(FOSSILS, n);
+  const rows = names.map((f,i) => [ "Layer " + (i+1) + (i===0 ? " (top)" : i===n-1 ? " (bottom)" : ""), f ]);
+  const wantOldest = Math.random() < 0.5;
+  const correct = wantOldest ? names[n-1] : names[0];
+  const q = mc(correct, names);
+  if(!q) return null;
+  return {
+    s:"Earth and space",
+    q:"A cliff face shows " + n + " undisturbed layers of sedimentary rock, each containing a different fossil.<br><br>Which fossil is most likely the <b>" + (wantOldest ? "oldest" : "youngest") + "</b>?",
+    t:{h:["Layer","Fossil found"], r:rows},
+    o:q.o, a:q.a,
+    e:"Sediment settles one layer at a time, with new material piling on top of what is already there. In undisturbed rock that means the bottom layer was laid down first and is the oldest, while the top layer was laid down most recently and is the youngest. " + (wantOldest ? "So the deepest fossil has been there longest." : "So the fossil nearest the surface was buried most recently.") + " This rule lets geologists put fossils in order without knowing any exact dates.",
+    sig:"rk:" + names.join("") + wantOldest
+  };
+}
+
+/* ---------- 17. Planet data ---------- */
+const PLANETS = [
+  {n:"Mercury", d:0.4, y:88, u:" Earth days"},
+  {n:"Venus", d:0.7, y:225, u:" Earth days"},
+  {n:"Earth", d:1.0, y:365, u:" Earth days"},
+  {n:"Mars", d:1.5, y:687, u:" Earth days"},
+  {n:"Jupiter", d:5.2, y:4333, u:" Earth days"},
+  {n:"Saturn", d:9.5, y:10759, u:" Earth days"}
+];
+
+function gPlanetData(){
+  const chosen = shuf(PLANETS.slice(0, ri(4,6))).slice(0,4).sort((a,b) => a.d - b.d);
+  const rows = chosen.map(p => [p.n, p.d + " units", p.y.toLocaleString("en-AU") + " Earth days"]);
+  if(Math.random() < 0.5){
+    const far = chosen[chosen.length-1];
+    const q = mc(far.n, chosen.map(p => p.n));
+    if(!q) return null;
+    return {
+      s:"Earth and space",
+      q:"The table shows the distance of four planets from the Sun and the time each takes to complete one orbit.<br><br>Which planet takes the longest to travel once around the Sun?",
+      t:{h:["Planet","Distance from Sun","Time for one orbit"], r:rows},
+      o:q.o, a:q.a,
+      e:"Read the orbit column and compare the numbers directly rather than relying on what you remember about the planets. The pattern in the table is that the further a planet sits from the Sun, the longer its orbit takes, because it has a much longer path to travel and it also moves more slowly along it.",
+      sig:"pl1:" + chosen.map(p=>p.n).join("")
+    };
+  }
+  const lo = chosen[1], hi = chosen[2];
+  const mid = Math.round((lo.d + hi.d)*10)/10;
+  const ans = "Between " + lo.y.toLocaleString("en-AU") + " and " + hi.y.toLocaleString("en-AU") + " Earth days";
+  const q = mc(ans, [
+    "Less than " + lo.y.toLocaleString("en-AU") + " Earth days",
+    "More than " + hi.y.toLocaleString("en-AU") + " Earth days",
+    "Exactly 365 Earth days",
+    "The orbit time cannot depend on the distance"
+  ]);
+  if(!q) return null;
+  return {
+    s:"Earth and space",
+    q:"The table shows the distance of four planets from the Sun and the time each takes to complete one orbit.<br><br>A new planet is discovered " + mid + " units from the Sun. What is the most likely time for one orbit?",
+    t:{h:["Planet","Distance from Sun","Time for one orbit"], r:rows},
+    o:q.o, a:q.a,
+    e:"The two columns rise together: every planet further from the Sun takes longer to go around it. A planet at " + mid + " units sits between " + lo.n + " and " + hi.n + ", so its orbit time should sit between theirs as well. Reading a value between two known points like this is a standard way to use a pattern in a table.",
+    sig:"pl2:" + lo.n + hi.n
+  };
+}
+
+/* ---------- 18. Life cycles ---------- */
+const COMPLETE = ["a butterfly","a moth","a beetle","a housefly","a bee","an ant","a mosquito","a ladybird","a wasp","a flea","a weevil","a blowfly"];
+const INCOMPLETE = ["a grasshopper","a cricket","a cockroach","a dragonfly","a cicada","a praying mantis","a stick insect","an aphid","a termite","a locust"];
+
+function gLifeCycle(){
+  if(Math.random() < 0.5){
+    const c = pick(INCOMPLETE);
+    const q = mc(c, COMPLETE);
+    if(!q) return null;
+    return {
+      s:"Living things",
+      q:"Which of these animals does <b>not</b> pass through a pupa stage in its life cycle?",
+      o:q.o, a:q.a,
+      e:"Insects follow one of two patterns. Complete metamorphosis has four stages, egg, larva, pupa and adult, and the body is rebuilt completely inside the pupa. Incomplete metamorphosis has three stages, egg, nymph and adult, where the nymph hatches looking like a small wingless version of the adult and simply moults as it grows.",
+      sig:"lc1:" + c
+    };
+  }
+  const c = pick(COMPLETE);
+  const q = mc(c, INCOMPLETE);
+  if(!q) return null;
+  return {
+    s:"Living things",
+    q:"Which of these animals passes through a <b>pupa</b> stage in its life cycle?",
+    o:q.o, a:q.a,
+    e:"A pupa is the resting stage in complete metamorphosis, where the larva's body is broken down and rebuilt into a completely different adult form. Insects with only three stages, egg, nymph and adult, never form a pupa, because their young already resemble small adults and just moult as they grow.",
+    sig:"lc2:" + c
+  };
+}
+
+/* ---------- 19. Classification by features ---------- */
+const GROUPS = [
+  {g:"mammals", f:["has fur covering its body","feeds its young on milk","gives birth to live young","keeps a steady warm body temperature"]},
+  {g:"birds", f:["has feathers","has a beak and no teeth","lays eggs with hard shells","keeps a steady warm body temperature"]},
+  {g:"reptiles", f:["has dry scaly skin","lays eggs with leathery shells on land","basks in the sun to warm up","breathes with lungs from the moment it hatches"]},
+  {g:"amphibians", f:["has moist smooth skin","lays soft jelly-covered eggs in water","has young that breathe with gills before developing lungs","can live both in water and on land as an adult"]},
+  {g:"fish", f:["has wet overlapping scales","breathes with gills for its whole life","has fins instead of limbs","lays its eggs in water"]}
+];
+
+function gClassification(){
+  const sc = pick(GROUPS);
+  const feats = sample(sc.f, 3);
+  const q = mc(sc.g, GROUPS.map(x => x.g));
+  if(!q) return null;
+  return {
+    s:"Living things",
+    q:"A newly discovered animal " + feats[0] + ", " + feats[1] + ", and " + feats[2] + ".<br><br>Which group does it belong to?",
+    o:q.o, a:q.a,
+    e:"Sort animals by checking several features together rather than relying on one. This animal shows a combination that only one group has: " + feats.join("; ") + ". Judging by a single feature is what leads people astray, because a whale swims like a fish and a bat flies like a bird, yet both are mammals.",
+    sig:"cl:" + sc.g + feats.join("").length
+  };
+}
+
+/* ---------- 20. Physical or chemical change ---------- */
+const CHEMICAL = ["a nail rusting in the rain","wood burning in a fireplace","an egg being cooked","milk turning sour","a slice of bread being toasted","a firework exploding","bicarbonate of soda fizzing in vinegar"];
+const PHYSICAL = ["an ice cube melting","a can being crushed","salt dissolving in water","steam condensing on a window","a rubber band being stretched","paper being torn in half","water freezing into ice"];
+
+function gChangeType(){
+  const chem = Math.random() < 0.5;
+  const c = chem ? pick(CHEMICAL) : pick(PHYSICAL);
+  const q = mc(c.charAt(0).toUpperCase() + c.slice(1), (chem ? PHYSICAL : CHEMICAL).map(x => x.charAt(0).toUpperCase() + x.slice(1)));
+  if(!q) return null;
+  return {
+    s:"Matter",
+    q:"Which of these is a <b>" + (chem ? "chemical" : "physical") + "</b> change?",
+    o:q.o, a:q.a,
+    e: chem
+      ? "A chemical change makes one or more brand new substances, usually with signs such as a colour change, a smell, bubbles, heat given out, or a result you cannot undo. The other options only change shape or state, and the substance itself stays exactly what it was."
+      : "A physical change alters the shape, size or state of a substance without making anything new, and it can usually be reversed. The other options all create new substances with new properties, and no amount of cooling or reshaping brings the original back.",
+    sig:"ch:" + c
+  };
+}
+
+/* ---------- 21. Separating mixtures ---------- */
+const SEP = [
+  {mix:"sand mixed into water", m:"Filtering", why:"the sand grains are too big to pass through the filter paper, while the water runs straight through"},
+  {mix:"salt dissolved in water", m:"Evaporating the water", why:"the dissolved salt is far too small to be caught by filter paper, but it stays behind as crystals once the water turns to vapour"},
+  {mix:"iron filings mixed with sand", m:"Using a magnet", why:"iron is magnetic and sand is not, so the filings can be lifted straight out of the mixture"},
+  {mix:"small pebbles mixed with fine sand", m:"Sieving", why:"the sand grains fall through the holes in the sieve and the larger pebbles stay on top"},
+  {mix:"the different dyes in a spot of black ink", m:"Chromatography", why:"each dye travels up the wet paper at a different speed, so they end up in separate bands"},
+  {mix:"sawdust floating on water", m:"Filtering", why:"the sawdust pieces are far too large to pass through the filter paper, while the water drains through"},
+  {mix:"sugar dissolved in water", m:"Evaporating the water", why:"the dissolved sugar passes straight through filter paper, but it is left behind once the water turns to vapour"},
+  {mix:"steel pins dropped into a bag of flour", m:"Using a magnet", why:"steel is magnetic and flour is not, so the pins can be drawn out without disturbing the flour"},
+  {mix:"marbles mixed through dry rice", m:"Sieving", why:"the rice grains fall through the mesh and the larger marbles are held back"}
+];
+
+function gSeparation(){
+  const sc = pick(SEP);
+  const q = mc(sc.m, SEP.map(x => x.m));
+  if(!q) return null;
+  return {
+    s:"Matter",
+    q:"What is the best method for separating <b>" + sc.mix + "</b>?",
+    o:q.o, a:q.a,
+    e:"Choose the method that matches the property telling the two parts apart. Here " + sc.why + ". Picking a separation method is always about asking what is different between the two substances, such as particle size, whether something has dissolved, or whether it is magnetic.",
+    sig:"se:" + sc.mix
+  };
+}
+
+/* ---------- 22. Balanced and unbalanced forces ---------- */
+const MOTION = [
+  {sc:"A parachutist is falling at a steady speed with her parachute open.", bal:true},
+  {sc:"A car is travelling along a straight road at a constant 60 km/h.", bal:true},
+  {sc:"A book is resting on a table.", bal:true},
+  {sc:"A boat is drifting across a lake at an unchanging speed in a straight line.", bal:true},
+  {sc:"A ball is speeding up as it rolls down a hill.", bal:false},
+  {sc:"A cyclist is slowing down after she stops pedalling.", bal:false},
+  {sc:"A rocket is accelerating upwards just after launch.", bal:false},
+  {sc:"A netball is changing direction after bouncing off a wall.", bal:false},
+  {sc:"A lamp is hanging motionless from the ceiling.", bal:true},
+  {sc:"A train is moving along a straight track without speeding up or slowing down.", bal:true},
+  {sc:"A swimmer is floating still on the surface of a pool.", bal:true},
+  {sc:"An apple has just come loose and is falling from a branch.", bal:false},
+  {sc:"A skateboarder is speeding up along a flat path by pushing off the ground.", bal:false},
+  {sc:"A car is braking hard at a set of traffic lights.", bal:false}
+];
+
+function gForces(){
+  const sc = pick(MOTION);
+  const correct = sc.bal
+    ? "The forces on it are balanced."
+    : "The forces on it are unbalanced.";
+  const q = mc(correct, [
+    sc.bal ? "The forces on it are unbalanced." : "The forces on it are balanced.",
+    "There are no forces acting on it at all.",
+    "Only one force is acting on it.",
+    "Gravity has stopped acting on it."
+  ]);
+  if(!q) return null;
+  return {
+    s:"Forces and energy",
+    q: sc.sc + "<br><br>What can you say about the forces acting on it?",
+    o:q.o, a:q.a,
+    e: sc.bal
+      ? "Balanced does not mean still. It means the forces cancel out, so the motion does not change: something stationary stays stationary and something moving keeps going at the same speed in the same direction. Steady speed in a straight line is the giveaway here."
+      : "Whenever the speed or the direction of something changes, the forces on it must be unbalanced, with one side winning. Notice that forces are still acting in every case, including when something is stationary, so an answer claiming no forces at all is never right.",
+    sig:"fo:" + sc.sc.slice(0,20)
+  };
+}
+
+/* ---------- handwritten reserve, used before generated questions ---------- */
+const RESERVE = [
+  {s:"Earth and space",
+   q:"Why does the Sun appear to move across the sky from east to west during the day?",
+   o:["The Sun orbits Earth once every 24 hours.","Earth spins on its axis from west to east.","The Sun moves along its own path through the solar system each day.","Earth's tilt changes throughout the day."],
+   a:1,
+   e:"Earth turns towards the east, which makes everything in the sky appear to drift the opposite way, from east to west. It is the same effect you get looking sideways out of a moving car, where the fence posts seem to rush backwards even though they are standing still."},
+
+  {s:"Earth and space",
+   q:"During a total solar eclipse, what is lined up between what?",
+   o:["The Moon passes directly between the Sun and Earth.","Earth passes directly between the Sun and the Moon.","The Sun passes directly between Earth and the Moon.","A cloud layer blocks the Sun completely."],
+   a:0,
+   e:"In a solar eclipse the Moon slides directly in front of the Sun and casts its shadow onto a narrow strip of Earth's surface. The other arrangement, with Earth in the middle, is a lunar eclipse, and that is when Earth's shadow falls across the face of the Moon instead."},
+
+  {s:"Earth and space",
+   q:"A puddle on a footpath disappears on a warm day, even though the water did not soak into the concrete.<br><br>Where has the water gone?",
+   o:["It has evaporated into the air as water vapour.","It has been destroyed by the heat of the Sun.","It has turned into oxygen and hydrogen gas.","It has frozen into invisible ice."],
+   a:0,
+   e:"Heat gives the water particles enough energy to escape from the surface and drift away as an invisible gas called water vapour. Nothing is destroyed, and the water is still water. Later it may cool somewhere else, condense into droplets and fall again as rain, which is the water cycle in action."},
+
+  {s:"Earth and space",
+   q:"Which statement about a cyclone and a bushfire is correct?",
+   o:["Both are extreme events that can be predicted with some warning, allowing communities to prepare.","Both are caused by movement of Earth's tectonic plates.","Neither can be forecast in advance.","Both happen only at night."],
+   a:0,
+   e:"Cyclones are tracked by satellite for days before landfall, and bushfire danger is forecast from temperature, wind, humidity and how dry the vegetation is. Neither has anything to do with tectonic plates, which cause earthquakes and volcanoes instead."},
+
+  {s:"Earth and space",
+   q:"Coastal sand dunes are often planted with tough grasses.<br><br>What is the main reason?",
+   o:["The roots hold the sand in place and reduce erosion by wind and waves.","The grass makes the beach look more attractive to visitors.","The grass provides shade for swimmers.","The grass turns sand into soil within a few weeks."],
+   a:0,
+   e:"Loose dry sand is blown and washed away easily. Dune grasses send out dense networks of roots that bind the grains together and slow the wind at ground level, so the dune stays put and keeps protecting the land behind it during storms."},
+
+  {s:"Living things",
+   q:"A plant is left on a windowsill and after two weeks its stem has bent towards the window.<br><br>What is the best explanation?",
+   o:["The plant grows towards the light because light is needed for photosynthesis.","The glass pulls the plant towards it.","The plant is trying to escape from the pot.","The side away from the window has run out of water."],
+   a:0,
+   e:"Plants respond to the direction light comes from, growing so that their leaves catch as much of it as possible, because light powers the food-making process of photosynthesis. This growth response happens gradually through unequal growth on the two sides of the stem, not because anything is pulling the plant."},
+
+  {s:"Living things",
+   q:"Why do many trees in cool climates drop all their leaves before winter?",
+   o:["It reduces water loss during a season when the ground may be frozen and light is limited.","The leaves become too heavy under snow.","The tree stops being alive during winter.","Leaves are only needed for reproduction."],
+   a:0,
+   e:"Leaves lose a great deal of water through their surface, and in winter there is little light for photosynthesis and water may be locked up as ice. Dropping the leaves cuts those losses and lets the tree survive on stored food. The tree is dormant, not dead, and buds are already waiting for spring."},
+
+  {s:"Living things",
+   q:"A student notices that the leaves of a plant kept in a dark cupboard for three weeks have turned pale yellow.<br><br>Why?",
+   o:["Without light the plant cannot make chlorophyll or food, so the green colour fades.","The plant has been attacked by insects in the cupboard.","Darkness bleaches the leaves in the same way sunlight bleaches fabric.","The plant has changed into a different species."],
+   a:0,
+   e:"The green colour comes from chlorophyll, the substance that captures light energy. In darkness the plant cannot photosynthesise, chlorophyll is not maintained, and the leaves lose their colour while the plant lives off dwindling stored food. Move it back into the light early enough and the green returns."},
+
+  {s:"Living things",
+   q:"Which of these best describes the role of a producer in a food chain?",
+   o:["It makes its own food using energy from the Sun.","It eats only other animals.","It breaks down dead material.","It carries pollen between flowers."],
+   a:0,
+   e:"Producers are almost always green plants or algae, and they capture sunlight to build their own food. Every food chain starts with one, because all the energy flowing through the chain has to enter it somewhere, and photosynthesis is the doorway."},
+
+  {s:"Matter",
+   q:"A sealed balloon is placed in a freezer. After an hour it looks smaller.<br><br>What has happened to the air inside?",
+   o:["The particles have lost energy and moved closer together, so the air takes up less space.","Some of the air particles have leaked out through the rubber.","The air particles have shrunk in size.","The air has turned into a solid."],
+   a:0,
+   e:"Cooling takes energy away from the particles, so they move more slowly, push against the balloon walls less often and crowd closer together. The number of particles has not changed and the particles themselves are exactly the same size. Warm the balloon again and it expands back."},
+
+  {s:"Matter",
+   q:"Which statement about the particles in a solid, a liquid and a gas is correct?",
+   o:["Particles in a solid vibrate in fixed positions, particles in a liquid slide past each other, and particles in a gas move freely and are far apart.","Particles only exist in gases.","Particles in a solid are much larger than particles in a gas.","Particles in a liquid do not move at all."],
+   a:0,
+   e:"The arrangement and movement of the particles is what makes a solid hold its shape, a liquid flow and take the shape of a container, and a gas spread out to fill any space. The particles themselves are identical in all three states, which is why melting ice gives you exactly the same water."},
+
+  {s:"Matter",
+   q:"Why does a hot air balloon rise?",
+   o:["Heating the air inside makes it less dense than the cooler air outside.","Hot air weighs nothing.","The balloon fabric repels the ground.","Hot air particles are attracted upwards by the Sun."],
+   a:0,
+   e:"Heating makes the air particles spread further apart, so the same space now holds fewer particles and the air inside becomes less dense than the air outside. Anything less dense than the fluid around it floats, which is the same rule that decides whether an object floats in water."},
+
+  {s:"Forces and energy",
+   q:"Why is it easier to slide a heavy box across a smooth wooden floor than across a thick carpet?",
+   o:["There is less friction between the box and the smooth floor.","The box becomes lighter on a smooth floor.","Gravity is weaker on smooth surfaces.","Wood pushes the box along."],
+   a:0,
+   e:"Friction is the force that resists sliding, and it grows when surfaces are rough because the tiny irregularities catch against each other. A smooth floor gives less to catch on, so less of your push is wasted fighting friction. The weight of the box does not change at all."},
+
+  {s:"Forces and energy",
+   q:"A student rubs a balloon on her jumper and it then sticks to the wall.<br><br>Why?",
+   o:["Rubbing gives the balloon an electric charge, which attracts it to the uncharged wall.","Rubbing makes the balloon magnetic.","Rubbing warms the balloon so it melts slightly onto the wall.","Rubbing removes the air from inside the balloon."],
+   a:0,
+   e:"Rubbing transfers tiny charged particles between the jumper and the balloon, leaving the balloon electrically charged. That charge attracts the opposite charge it induces in the wall surface, holding the balloon there until the charge gradually leaks away. Static electricity and magnetism are different effects, despite both acting at a distance."},
+
+  {s:"Forces and energy",
+   q:"Sound travels faster through steel than through air.<br><br>What is the best explanation?",
+   o:["The particles in steel are packed closely together, so a vibration passes from one to the next more quickly.","Steel is heavier than air.","Sound does not need particles in steel.","Steel is a better insulator than air."],
+   a:0,
+   e:"Sound travels as a vibration passed from particle to particle. In a solid the particles are packed tightly and locked in position, so each one passes the vibration on almost immediately, while gas particles are far apart and have to travel some distance first. This is why sound will not travel through a vacuum at all."},
+
+  {s:"Working scientifically",
+   q:"Two students measure the same length of string. One records 42 cm and the other records 42.3 cm.<br><br>What is the most likely reason for the difference?",
+   o:["The two rulers have scales marked in different smallest divisions.","One of the students is lying about the result.","String changes length when it is measured twice.","One measurement is right and the other is impossible."],
+   a:0,
+   e:"A ruler marked only in centimetres cannot give you a tenth of a centimetre, while one marked in millimetres can. Small differences like this are normal and come from the precision of the instrument rather than from anyone making an error, which is why scientists record the equipment they used."}
+];
+
+/* ---------- paper assembly ---------- */
+RESERVE.forEach((q,i) => { q.sig = "r" + i; });
+
+const GENS = {
+  "Working scientifically":[gFairTest,gAnomaly,gInterp,gExtrap,gInverse,gOptimum,gVariable],
+  "Matter":[gSolubility,gState,gChangeType,gSeparation],
+  "Forces and energy":[gDensity,gCircuit,gEnergy,gMaterials,gForces],
+  "Earth and space":[gMoonPhase,gRockLayers,gPlanetData],
+  "Living things":[gFoodWeb,gLifeCycle,gClassification]
+};
+
+const QUOTA = [
+  ["Working scientifically",12],
+  ["Matter",7],
+  ["Forces and energy",7],
+  ["Earth and space",7],
+  ["Living things",7]
+];
+
+/* Builds a fresh 40 question paper. Unused handwritten questions are spent
+   first, then generators fill the rest, skipping anything already seen this
+   session. If a generator's variants run dry, a repeat is allowed but the
+   numbers and the option order will still differ. */
+function buildPaper(){
+  const out = [];
+  QUOTA.forEach(row => {
+    const strand = row[0], count = row[1];
+    let filled = 0;
+    const res = shuf(RESERVE.filter(q => q.s === strand && !S.seen[q.sig]));
+    while(filled < count && res.length){
+      const q = res.shift();
+      S.seen[q.sig] = 1;
+      out.push(q);
+      filled++;
+    }
+    const gens = GENS[strand];
+    let guard = 0;
+    while(filled < count && guard < 500){
+      guard++;
+      const q = pick(gens)();
+      if(!q) continue;
+      if(S.seen[q.sig] && guard < 470) continue;
+      S.seen[q.sig] = 1;
+      out.push(q);
+      filled++;
+    }
+  });
+  return out;
+}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+
+const LOCK_SECONDS = 6;
+
+let S = {
+  screen: "home",
+  setIndex: 0,
+  qs: [],
+  seen: {},          // signatures used this session, so papers do not repeat
+  genCount: 0,       // how many generated papers have been built
+  paperName: "",
+  paperTitle: "",
+  generated: false,
+  qIndex: 0,
+  answers: [],
+  wrongList: [],
+  fixIndex: 0,
+  fixStage: "attempt",   // attempt | explained
+  fixAttempts: 0,
+  fixMissed: false,
+  lockLeft: 0,
+  lockTimer: null,
+  retestMode: false,
+  fixedCount: 0
+};
+
+var app = null;
+var sub = null;
+const LETTERS = ["A","B","C","D"];
+
+function currentSet(){ return SETS[S.setIndex]; }
+function currentQs(){ return S.qs; }
+
+/* Shuffle the four options on every attempt so the correct letter is never
+   predictable and a repeat attempt is not just a memory test. */
+function shuffleQuestions(list){
+  return list.map(q => {
+    const order = [0,1,2,3];
+    for(let i = order.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+    }
+    return {
+      s: q.s, q: q.q, t: q.t, e: q.e,
+      o: order.map(k => q.o[k]),
+      a: order.indexOf(q.a)
+    };
+  });
+}
+
+function esc(str){ return str; }
+
+function tableHTML(t){
+  if(!t) return "";
+  let h = '<div class="readout"><table><thead><tr>';
+  t.h.forEach(x => h += "<th>" + x + "</th>");
+  h += "</tr></thead><tbody>";
+  t.r.forEach(row => {
+    h += "<tr>";
+    row.forEach(cell => h += "<td>" + cell + "</td>");
+    h += "</tr>";
+  });
+  return h + "</tbody></table></div>";
+}
+
+function stripHTML(total, index, answers){
+  let h = '<div class="strip">';
+  for(let i=0;i<total;i++){
+    let cls = "tick";
+    if(i === index) cls += " here";
+    else if(answers && answers[i] !== null && answers[i] !== undefined) cls += " done";
+    h += '<div class="' + cls + '"></div>';
+  }
+  return h + "</div>";
+}
+
+/* ============================================================
+   SCREENS
+   ============================================================ */
+
+function renderHome(){
+  if(sub) sub.textContent = "Year 6 \u00B7 Paper D";
+  let h = "<h1>Science practice</h1>";
+  h += '<p class="lede">Two full papers of multiple choice questions. Answer everything first, then work through anything you got wrong. You cannot skip that part.</p>';
+  h += '<div class="sets">';
+  SETS.forEach((set, i) => {
+    h += '<button class="setcard" data-set="' + i + '">';
+    h += '<div class="eyebrow">' + set.name + '</div>';
+    h += '<div class="title">' + set.title + '</div>';
+    h += '<div class="meta">' + set.meta + '<br>' + set.desc + '</div>';
+    h += '</button>';
+  });
+  h += '<button class="setcard" id="endless">';
+  h += '<div class="eyebrow">Paper 3 onwards</div>';
+  h += '<div class="title">Fresh paper</div>';
+  h += '<div class="meta">40 questions &middot; about 60 minutes<br>Built new every time. Start here once the first two are done.</div>';
+  h += '</button>';
+  h += "</div>";
+  h += '<div class="footlink"><a href="index.html" style="color:inherit">&larr; Back to subject choice</a></div>';
+  h += '<div class="note"><b>How this works.</b> Pick an answer for every question, then press Finish. You will get a score, and then you have to go back through every question you missed, choose the right answer, and read why it is right before you can move on.</div>';
+  app.innerHTML = h;
+  document.querySelectorAll("[data-set]").forEach(b => {
+    b.onclick = () => startSet(parseInt(b.dataset.set,10));
+  });
+  document.getElementById("endless").onclick = startPaper;
+}
+
+function startSet(i){
+  S.setIndex = i;
+  S.generated = false;
+  S.paperName = SETS[i].name;
+  S.paperTitle = SETS[i].title;
+  SETS[i].questions.forEach((q,k) => { S.seen["s" + i + "-" + k] = 1; });
+  S.qs = shuffleQuestions(SETS[i].questions);
+  S.qIndex = 0;
+  S.answers = new Array(S.qs.length).fill(null);
+  S.wrongList = [];
+  S.fixIndex = 0;
+  S.fixedCount = 0;
+  S.retestMode = false;
+  S.screen = "quiz";
+  render();
+}
+
+function startPaper(){
+  S.genCount++;
+  S.generated = true;
+  S.paperName = "Paper " + (S.genCount + 2);
+  S.paperTitle = "Fresh paper " + S.genCount;
+  S.qs = shuffleQuestions(buildPaper());
+  S.qIndex = 0;
+  S.answers = new Array(S.qs.length).fill(null);
+  S.wrongList = [];
+  S.fixIndex = 0;
+  S.fixedCount = 0;
+  S.screen = "quiz";
+  render();
+  window.scrollTo(0,0);
+}
+
+function renderQuiz(){
+  const qs = currentQs();
+  const q = qs[S.qIndex];
+  const total = qs.length;
+  if(sub) sub.textContent = S.paperName + " \u00B7 " + (S.qIndex+1) + "/" + total;
+
+  let h = stripHTML(total, S.qIndex, S.answers);
+  const answered = S.answers.filter(a => a !== null).length;
+  h += '<div class="stripmeta"><span>Question ' + (S.qIndex+1) + " of " + total + '</span><span>' + answered + ' answered</span></div>';
+
+  h += '<div class="qnum">' + q.s + '</div>';
+  h += '<div class="qtext">' + q.q + '</div>';
+  h += tableHTML(q.t);
+
+  h += '<div class="options">';
+  q.o.forEach((opt, i) => {
+    const sel = S.answers[S.qIndex] === i ? " sel" : "";
+    h += '<button class="opt' + sel + '" data-opt="' + i + '"><span class="letter">' + LETTERS[i] + '</span><span>' + opt + '</span></button>';
+  });
+  h += "</div>";
+
+  h += '<div class="bar">';
+  if(S.qIndex > 0) h += '<button class="btn ghost" id="prev">Back</button>';
+  h += '<span class="spacer"></span>';
+  if(S.qIndex < total-1) h += '<button class="btn" id="next">Next question</button>';
+  else h += '<button class="btn" id="finish">Finish and mark</button>';
+  h += "</div>";
+
+  h += '<div class="footlink">' + S.paperTitle + '. <button id="quit">Return to the start</button></div>';
+
+  app.innerHTML = h;
+
+  document.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = () => {
+      S.answers[S.qIndex] = parseInt(b.dataset.opt,10);
+      if(S.qIndex < currentQs().length-1){ S.qIndex++; }
+      render();
+      window.scrollTo(0,0);
+    };
+  });
+  const prev = document.getElementById("prev");
+  if(prev) prev.onclick = () => { S.qIndex--; render(); window.scrollTo(0,0); };
+  const next = document.getElementById("next");
+  if(next) next.onclick = () => { S.qIndex++; render(); window.scrollTo(0,0); };
+  const fin = document.getElementById("finish");
+  if(fin) fin.onclick = finish;
+  document.getElementById("quit").onclick = () => {
+    if(confirm("Leave this paper? Your answers will be lost.")){ S.screen="home"; render(); }
+  };
+}
+
+function finish(){
+  const unanswered = S.answers.filter(a => a === null).length;
+  if(unanswered > 0){
+    const jump = confirm(unanswered + " question(s) still have no answer. Press OK to go back to the first one, or Cancel to mark the paper now.");
+    if(jump){
+      S.qIndex = S.answers.findIndex(a => a === null);
+      render(); window.scrollTo(0,0);
+      return;
+    }
+  }
+  S.wrongList = [];
+  currentQs().forEach((q,i) => { if(S.answers[i] !== q.a) S.wrongList.push(i); });
+  S.fixIndex = 0;
+  S.fixedCount = 0;
+  S.screen = "results";
+  render();
+  window.scrollTo(0,0);
+}
+
+function bandText(pct){
+  if(pct >= 85) return "That is High Distinction territory. Your reasoning is strong across the board.";
+  if(pct >= 70) return "Distinction range. Solid work. The fix-up below is where the next few marks are hiding.";
+  if(pct >= 55) return "Credit range. The content is mostly there. Focus on the fair testing and data questions.";
+  if(pct >= 40) return "You are getting the idea. Work slowly through every explanation below, they are the whole point.";
+  return "A tough one. Take your time in the fix-up section and read each explanation properly.";
+}
+
+function renderResults(){
+  const qs = currentQs();
+  const total = qs.length;
+  const score = total - S.wrongList.length;
+  const pct = Math.round(score/total*100);
+  if(sub) sub.textContent = S.paperName + " \u00B7 marked";
+
+  // strand breakdown
+  const strands = {};
+  qs.forEach((q,i) => {
+    if(!strands[q.s]) strands[q.s] = {c:0,t:0};
+    strands[q.s].t++;
+    if(S.answers[i] === q.a) strands[q.s].c++;
+  });
+
+  let h = '<div class="score">';
+  h += '<div class="scorelabel">' + S.paperTitle + '</div>';
+  h += '<div class="bignum">' + score + '<small> / ' + total + '</small></div>';
+  h += '<div class="band">' + pct + ' per cent. ' + bandText(pct) + '</div>';
+  h += "</div>";
+
+  h += '<div class="breakdown">';
+  Object.keys(strands).forEach(k => {
+    h += '<div class="brow"><span class="bname">' + k + '</span><span class="bval">' + strands[k].c + " / " + strands[k].t + '</span></div>';
+  });
+  h += "</div>";
+
+  if(S.wrongList.length === 0){
+    h += '<h2>Nothing to fix</h2>';
+    h += '<p class="lede">Full marks, so there is nothing to go back over. Here is a completely new paper whenever you are ready.</p>';
+    h += '<div class="bar"><button class="btn" id="nextpaper">Start the next 40 questions</button>';
+    h += '<button class="btn ghost" id="home">Back to the start</button></div>';
+    app.innerHTML = h;
+    document.getElementById("nextpaper").onclick = startPaper;
+    document.getElementById("home").onclick = () => { S.screen="home"; render(); };
+    return;
+  }
+
+  h += '<div class="fixbanner"><div class="lab">Next step, not optional</div><p>You missed ' + S.wrongList.length + ' question' + (S.wrongList.length===1?"":"s") + '. Go through each one, pick the right answer, and read the explanation. This is the part that actually moves your score.</p></div>';
+  h += '<div class="bar"><button class="btn" id="fix">Start the fix-up</button></div>';
+
+  app.innerHTML = h;
+  document.getElementById("fix").onclick = () => {
+    S.screen = "fix";
+    S.fixIndex = 0;
+    S.fixStage = "attempt";
+    S.fixAttempts = 0;
+    S.fixMissed = false;
+    render();
+    window.scrollTo(0,0);
+  };
+}
+
+function renderFix(){
+  const qs = currentQs();
+  const qi = S.wrongList[S.fixIndex];
+  const q = qs[qi];
+  const yourAnswer = S.answers[qi];
+  if(sub) sub.textContent = "Fix-up \u00B7 " + (S.fixIndex+1) + "/" + S.wrongList.length;
+
+  let h = stripHTML(S.wrongList.length, S.fixIndex, null);
+  h += '<div class="stripmeta"><span>Fixing ' + (S.fixIndex+1) + " of " + S.wrongList.length + '</span><span>Original question ' + (qi+1) + '</span></div>';
+
+  h += '<div class="qnum">' + q.s + '</div>';
+  h += '<div class="qtext">' + q.q + '</div>';
+  h += tableHTML(q.t);
+
+  if(S.fixStage === "attempt"){
+    if(S.fixMissed){
+      h += '<div class="prompt miss">Not that one either. Read the question again, then choose.</div>';
+    } else {
+      h += '<div class="prompt">You chose ' + LETTERS[yourAnswer] + ' and that was not right. Work out the correct answer and select it.</div>';
+    }
+  }
+
+  h += '<div class="options">';
+  q.o.forEach((opt, i) => {
+    let cls = "opt";
+    let tag = "";
+    let dis = "";
+    if(S.fixStage === "explained"){
+      dis = " disabled";
+      if(i === q.a){ cls += " correct"; tag = '<span class="tag">Correct</span>'; }
+      else if(i === yourAnswer){ cls += " wrong"; tag = '<span class="tag">You chose</span>'; }
+    } else if(i === yourAnswer){
+      cls += " wrong"; tag = '<span class="tag">You chose</span>';
+    }
+    h += '<button class="' + cls + '" data-fix="' + i + '"' + dis + '><span class="letter">' + LETTERS[i] + '</span><span>' + opt + '</span>' + tag + '</button>';
+  });
+  h += "</div>";
+
+  if(S.fixStage === "explained"){
+    h += '<div class="explain"><div class="lab">Why ' + LETTERS[q.a] + ' is right</div><p>' + q.e + '</p></div>';
+    const last = S.fixIndex === S.wrongList.length - 1;
+    const label = last ? "Finish the fix-up" : "Next question";
+    const locked = S.lockLeft > 0;
+    h += '<div class="bar"><button class="btn" id="fixnext"' + (locked ? " disabled" : "") + '>' +
+         (locked ? "Read it first \u00B7 " + S.lockLeft : label) + '</button></div>';
+  }
+
+  app.innerHTML = h;
+
+  if(S.fixStage === "attempt"){
+    document.querySelectorAll("[data-fix]").forEach(b => {
+      b.onclick = () => {
+        const pick = parseInt(b.dataset.fix,10);
+        if(pick === q.a){
+          S.fixStage = "explained";
+          S.fixMissed = false;
+          if(S.fixAttempts === 0) S.fixedCount++;
+          startLock();
+        } else {
+          S.fixAttempts++;
+          S.fixMissed = true;
+          render();
+        }
+      };
+    });
+  } else {
+    const nb = document.getElementById("fixnext");
+    if(nb && S.lockLeft === 0){
+      nb.onclick = () => {
+        if(S.fixIndex === S.wrongList.length - 1){
+          S.screen = "done";
+        } else {
+          S.fixIndex++;
+          S.fixStage = "attempt";
+          S.fixAttempts = 0;
+          S.fixMissed = false;
+        }
+        render();
+        window.scrollTo(0,0);
+      };
+    }
+  }
+}
+
+function startLock(){
+  S.lockLeft = LOCK_SECONDS;
+  render();
+  if(S.lockTimer) clearInterval(S.lockTimer);
+  S.lockTimer = setInterval(() => {
+    S.lockLeft--;
+    if(S.lockLeft <= 0){
+      clearInterval(S.lockTimer);
+      S.lockTimer = null;
+      S.lockLeft = 0;
+    }
+    if(S.screen === "fix") render();
+  }, 1000);
+}
+
+function renderDone(){
+  const qs = currentQs();
+  const total = qs.length;
+  const first = total - S.wrongList.length;
+  if(sub) sub.textContent = S.paperName + " \u00B7 complete";
+
+  let h = "<h1>Fix-up complete</h1>";
+  h += '<p class="lede">You have been through every question you missed and read why the right answer is right. That is the part that sticks.</p>';
+
+  h += '<div class="score">';
+  h += '<div class="scorelabel">This attempt</div>';
+  h += '<div class="bignum">' + first + '<small> / ' + total + '</small></div>';
+  h += '<div class="band">' + S.wrongList.length + ' question' + (S.wrongList.length===1?"":"s") + ' reviewed. Of those, you worked out ' + S.fixedCount + ' on the second attempt without help.</div>';
+  h += "</div>";
+
+  h += '<div class="fixbanner"><div class="lab">Ready when you are</div><p>The next paper is 40 brand new questions, built fresh. Nothing you have already answered will come back.</p></div>';
+
+  h += '<div class="bar">';
+  h += '<button class="btn" id="nextpaper">Start the next 40 questions</button>';
+  if(!S.generated) h += '<button class="btn ghost" id="again">Retake this paper</button>';
+  h += "</div>";
+  h += '<div class="footlink"><button id="home">Back to the start</button></div>';
+
+  app.innerHTML = h;
+  document.getElementById("nextpaper").onclick = startPaper;
+  const ag = document.getElementById("again");
+  if(ag) ag.onclick = () => startSet(S.setIndex);
+  document.getElementById("home").onclick = () => { S.screen="home"; render(); };
+}
+
+/* ============================================================
+   ROUTER
+   ============================================================ */
+
+function render(){
+  if(S.screen === "home") renderHome();
+  else if(S.screen === "quiz") renderQuiz();
+  else if(S.screen === "results") renderResults();
+  else if(S.screen === "fix") renderFix();
+  else if(S.screen === "done") renderDone();
+}
+
+
+/* ---------- boot guard ----------
+   Renders any startup error on screen instead of leaving a blank page,
+   and waits for the document if the script somehow runs early. */
+function showFatal(msg){
+  try{
+    var el = document.getElementById("app");
+    if(!el) return;
+    el.innerHTML = '<div class="fixbanner"><div class="lab">Something went wrong</div>' +
+      '<p>The app could not start on this device.</p>' +
+      '<p style="font-family:monospace;font-size:13px;margin-top:10px;word-break:break-word">' +
+      String(msg).replace(/</g,"&lt;") + '</p>' +
+      '<p style="margin-top:10px">Try downloading the file again, then reopening it.</p></div>';
+  }catch(e){}
+}
+window.onerror = function(m,src,line,col){ showFatal(m + "  (line " + line + ":" + col + ")"); };
+
+function boot(){
+  try{
+    app = document.getElementById("app");
+    sub = document.getElementById("mastheadSub");
+    if(!app){ return; }
+    render();
+  }catch(err){
+    showFatal((err && err.message) ? err.message : err);
+  }
+}
+
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", boot);
+} else {
+  boot();
+}
+
+</script>
+</body>
+</html>
