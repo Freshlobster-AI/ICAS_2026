@@ -1585,18 +1585,342 @@ function gMeanCompute(){
   };
 }
 
+/* ============================================================
+   TARGETED MATHS GENERATORS
+   Built against Lachlan's 2026 paper. Each one maps to a
+   question type he missed.
+   ============================================================ */
+
+function plu(n,w){ return n + " " + w + (n===1 ? "" : "s"); }
+
+/* Q40, AU 8%: elapsed time converted to days, hours and minutes */
+function gTimeConvert(){
+  const d = ri(1,4), h = ri(1,22), m = pick([5,10,15,20,25,35,40,45,50,55]);
+  const total = d*1440 + h*60 + m;
+  const ans = plu(d,"day") + ", " + plu(h,"hour") + " and " + plu(m,"minute");
+  const q = mc(ans, [
+    plu(d,"day") + ", " + plu(h+1,"hour") + " and " + plu(m,"minute"),
+    plu(d+1,"day") + ", " + plu(h,"hour") + " and " + plu(m,"minute"),
+    plu(d,"day") + ", " + plu(m,"hour") + " and " + plu(h,"minute"),
+    plu(Math.floor(total/60),"hour") + " and " + plu(m,"minute")
+  ]);
+  if(!q) return null;
+  return {
+    s:"Measures and units",
+    q:"An expedition lasted " + total.toLocaleString("en-AU") + " minutes.<br><br>How long is that in days, hours and minutes?",
+    o:q.o, a:q.a,
+    e:"Work down through the units one at a time. There are 1440 minutes in a day, and " + total + " &divide; 1440 = " + d + " with " + (total - d*1440) + " minutes left over. Those remaining minutes give " + (total-d*1440) + " &divide; 60 = " + plu(h,"hour") + ", leaving " + plu(m,"minute") + ". So it is " + ans + ". Doing the biggest unit first and carrying the remainder forward is what keeps this reliable.",
+    sig:"tc:"+total
+  };
+}
+
+/* Q18, AU 71%: comparing time intervals across am and pm */
+function gTimeInterval(){
+  const sh = ri(8,11), sm = pick([0,10,15,20,25,40,45,50]);
+  const dh = ri(2,5), dm = pick([5,15,20,25,35,40,50]);
+  let eh = sh + dh, em = sm + dm;
+  if(em >= 60){ em -= 60; eh += 1; }
+  const f = (H,M) => (H>12?H-12:H) + ":" + (M<10?"0":"") + M + " " + (H>=12?"pm":"am");
+  const totalMin = dh*60 + dm;
+  const ans = plu(dh,"hour") + " and " + plu(dm,"minute");
+  const q = mc(ans, [
+    plu(dh+1,"hour") + " and " + plu(dm,"minute"),
+    plu(dh,"hour") + " and " + plu(60-dm,"minute"),
+    plu(dh-1,"hour") + " and " + plu(dm,"minute"),
+    plu(Math.floor(totalMin/100),"hour") + " and " + plu(totalMin%100,"minute")
+  ]);
+  if(!q) return null;
+  return {
+    s:"Measures and units",
+    q:"A school excursion left at " + f(sh,sm) + " and returned at " + f(eh,em) + ".<br><br>How long did the excursion last?",
+    o:q.o, a:q.a,
+    e:"Crossing midday is where these go wrong, so count forward in stages rather than subtracting the clock numbers. From " + f(sh,sm) + " to " + f(12, sm) + " is " + plu(12-sh,"hour") + ", and from there to " + f(eh,em) + " is the rest. Altogether that is " + ans + ". Treating the times as ordinary numbers and subtracting gives nonsense, because there are 60 minutes in an hour, not 100.",
+    sig:"ti:"+sh+sm+dh+dm
+  };
+}
+
+/* Q16, AU 68%: reading a scale whose divisions are not single units */
+function gScaleReading(){
+  const sc = pick([
+    {n:"thermometer", u:" &deg;C", labels:[0,5,10,15,20,25], gap:5},
+    {n:"measuring jug", u:" mL", labels:[0,100,200,300,400], gap:100},
+    {n:"kitchen scale", u:" g", labels:[0,200,400,600,800], gap:200},
+    {n:"rain gauge", u:" mm", labels:[0,10,20,30,40], gap:10}
+  ]);
+  const divs = pick([2,4,5]);
+  const per = sc.gap/divs;
+  if(per !== Math.round(per*10)/10) return null;
+  const li = ri(1,3);
+  const base = sc.labels[li];
+  const k = ri(1,divs-1);
+  const val = base + k*per;
+  const ans = (Math.round(val*10)/10) + sc.u;
+  const q = mc(ans, [
+    (base + k) + sc.u,
+    (base + sc.gap) + sc.u,
+    (Math.round((base + k*per*2)*10)/10) + sc.u,
+    (base) + sc.u
+  ]);
+  if(!q) return null;
+  return {
+    s:"Measures and units",
+    q:"A " + sc.n + " is labelled " + sc.labels.slice(0,4).map(x=>x+sc.u).join(", ") + " and so on, with " + divs + " equal small divisions between each labelled mark.<br><br>The pointer sits " + k + " small division" + (k===1?"":"s") + " above " + base + sc.u + ". What is the reading?",
+    o:q.o, a:q.a,
+    e:"Never assume one small division means one unit. The labels are " + sc.gap + sc.u + " apart with " + divs + " divisions between them, so each division is " + sc.gap + " &divide; " + divs + " = " + (Math.round(per*10)/10) + sc.u + ". Moving " + k + " division" + (k===1?"":"s") + " up from " + base + " adds " + (Math.round(k*per*10)/10) + ", giving " + ans + ". Working out the value of one division before reading the scale is the whole skill here.",
+    sig:"sr:"+sc.n+divs+li+k
+  };
+}
+
+/* Q27 and Q36, AU 16% and 23%: area and perimeter on grid paper */
+function gGridArea(){
+  const whole = ri(8,22), halves = ri(2,8)*2;
+  const area = whole + halves/2;
+  if(Math.random() < 0.55){
+    const q = mc(area + " cm&sup2;", [
+      (whole + halves) + " cm&sup2;",
+      whole + " cm&sup2;",
+      (whole + halves/4) + " cm&sup2;",
+      (area + halves/2) + " cm&sup2;"
+    ]);
+    if(!q) return null;
+    return {
+      s:"Measures and units",
+      q:"A shape is drawn on 1 cm square grid paper. It covers " + whole + " whole squares and " + halves + " half squares.<br><br>What is the area of the shape?",
+      o:q.o, a:q.a,
+      e:"Count the whole squares first, which gives " + whole + " cm&sup2;. The " + halves + " half squares pair up into " + (halves/2) + " whole squares, adding " + (halves/2) + " cm&sup2;. The total is " + area + " cm&sup2;. Counting every part square as a whole one is the usual error and would give " + (whole+halves) + " cm&sup2;.",
+      sig:"ga1:"+whole+halves
+    };
+  }
+  const w = ri(3,9), h = ri(2,8);
+  const per = 2*(w+h);
+  const q = mc(per + " units", [(w*h) + " units", (w+h) + " units", (2*w+h) + " units", (per+2) + " units"]);
+  if(!q) return null;
+  return {
+    s:"Measures and units",
+    q:"On square grid paper, a rectangle is " + w + " grid squares wide and " + h + " grid squares tall.<br><br>What is its perimeter, measured in grid square side lengths?",
+    o:q.o, a:q.a,
+    e:"Perimeter is the distance all the way around the edge, so add every side: " + w + " + " + h + " + " + w + " + " + h + " = " + per + " units. Area and perimeter are easy to mix up, and " + (w*h) + " would be the area, which counts the squares inside rather than the steps around the outside.",
+    sig:"ga2:"+w+h
+  };
+}
+
+/* Q32, AU 46%: volume of a composite 3D shape */
+function gCompositeVolume(){
+  const a1=ri(2,6), b1=ri(2,6), c1=ri(2,5);
+  const a2=ri(2,5), b2=ri(2,4), c2=ri(1,4);
+  const v1=a1*b1*c1, v2=a2*b2*c2;
+  const joined = Math.random() < 0.5;
+  if(!joined){
+    // a cut-out piece has to fit inside the block on every dimension
+    const B=[a1,b1,c1].sort((x,y)=>x-y), P=[a2,b2,c2].sort((x,y)=>x-y);
+    if(P[0]>=B[0] || P[1]>=B[1] || P[2]>=B[2]) return null;
+  }
+  const ans = joined ? v1+v2 : v1-v2;
+  if(ans <= 0) return null;
+  const q = mc(ans + " cm&sup3;", [v1 + " cm&sup3;", v2 + " cm&sup3;", (joined ? v1-v2 : v1+v2) + " cm&sup3;", (v1*v2) + " cm&sup3;"]);
+  if(!q) return null;
+  return {
+    s:"Measures and units",
+    q: joined
+      ? "A solid is made by joining a " + a1 + " cm by " + b1 + " cm by " + c1 + " cm block onto a " + a2 + " cm by " + b2 + " cm by " + c2 + " cm block.<br><br>What is the total volume?"
+      : "A " + a1 + " cm by " + b1 + " cm by " + c1 + " cm block has a " + a2 + " cm by " + b2 + " cm by " + c2 + " cm piece cut out of it.<br><br>What is the volume of the solid that remains?",
+    o:q.o, a:q.a,
+    e:"Break the solid into simple boxes and handle each one separately. The first block is " + a1 + " &times; " + b1 + " &times; " + c1 + " = " + v1 + " cm&sup3;, and the second is " + a2 + " &times; " + b2 + " &times; " + c2 + " = " + v2 + " cm&sup3;. " + (joined ? "Joining them means adding, giving " + ans + " cm&sup3;." : "Cutting one away means subtracting, giving " + ans + " cm&sup3;.") + " Splitting a composite solid into rectangular boxes works every time.",
+    sig:"cv:"+a1+b1+c1+a2+b2+c2+joined
+  };
+}
+
+/* Q14, AU 86%: counting combinations */
+function gCombinations(){
+  const sets = pick([
+    {ctx:"a canteen meal deal", a:["sandwich fillings",ri(3,6)], b:["drinks",ri(2,5)], c:["snacks",ri(2,4)]},
+    {ctx:"a school uniform", a:["shirts",ri(2,5)], b:["shorts",ri(2,4)], c:["hats",ri(2,3)]},
+    {ctx:"an ice cream order", a:["flavours",ri(3,6)], b:["cone types",ri(2,4)], c:["toppings",ri(2,4)]},
+    {ctx:"a bike", a:["frame colours",ri(3,5)], b:["wheel sizes",ri(2,4)], c:["handlebar styles",ri(2,3)]}
+  ]);
+  const three = Math.random() < 0.5;
+  const n = three ? sets.a[1]*sets.b[1]*sets.c[1] : sets.a[1]*sets.b[1];
+  const sum = three ? sets.a[1]+sets.b[1]+sets.c[1] : sets.a[1]+sets.b[1];
+  const q = mc(String(n), [String(sum), String(n+1), String(sets.a[1]*sets.b[1]), String(sum*2)]);
+  if(!q) return null;
+  const listed = three
+    ? sets.a[1] + " " + sets.a[0] + ", " + sets.b[1] + " " + sets.b[0] + " and " + sets.c[1] + " " + sets.c[0]
+    : sets.a[1] + " " + sets.a[0] + " and " + sets.b[1] + " " + sets.b[0];
+  const calc = three
+    ? sets.a[1] + " &times; " + sets.b[1] + " &times; " + sets.c[1]
+    : sets.a[1] + " &times; " + sets.b[1];
+  return {
+    s:"Chance and data",
+    q:"There are " + listed + " to choose from for " + sets.ctx + ". One of each must be chosen.<br><br>How many different combinations are possible?",
+    o:q.o, a:q.a,
+    e:"Multiply the choices rather than adding them. Every one of the " + sets.a[1] + " " + sets.a[0] + " can be paired with every one of the " + sets.b[1] + " " + sets.b[0] + (three ? ", and each of those pairs with every one of the " + sets.c[1] + " " + sets.c[0] : "") + ", so the count is " + calc + " = " + n + ". Adding them gives " + sum + ", which is the classic trap, because adding counts the items rather than the ways of combining them.",
+    sig:"cb:"+sets.ctx+sets.a[1]+sets.b[1]+sets.c[1]+three
+  };
+}
+
+/* Q34, AU 16%: dot plot, average and related measures */
+function gDotPlot(){
+  const lo = ri(0,3);
+  const vals = [lo, lo+1, lo+2, lo+3, lo+4];
+  const freq = [ri(1,4), ri(2,6), ri(3,7), ri(1,5), ri(1,3)];
+  const n = freq.reduce((a,b)=>a+b,0);
+  let sum = 0; vals.forEach((v,i) => sum += v*freq[i]);
+  if(sum % n !== 0) return null;
+  const mean = sum/n;
+  const maxF = Math.max.apply(null, freq);
+  if(freq.filter(f => f === maxF).length !== 1) return null;
+  const mode = vals[freq.indexOf(maxF)];
+  const range = vals[4] - vals[0];
+  const what = pick(["mean","mode","range","total"]);
+  const ans = what === "mean" ? mean : what === "mode" ? mode : what === "range" ? range : n;
+  const q = mc(String(ans), [String(mean), String(mode), String(range), String(n), String(sum)]);
+  if(!q) return null;
+  const rows = vals.map((v,i) => [String(v), "&#9679;".repeat(freq[i]) + "  (" + freq[i] + ")"]);
+  const defs = {
+    mean:"add every value and divide by how many there are: " + sum + " &divide; " + n + " = " + mean,
+    mode:"find the value with the most dots above it, which is " + mode,
+    range:"subtract the smallest value from the largest: " + vals[4] + " &minus; " + vals[0] + " = " + range,
+    total:"count all the dots, since each dot is one student: " + freq.join(" + ") + " = " + n
+  };
+  return {
+    s:"Chance and data",
+    q:"The dot plot shows the number of pets owned by students in a class. Each dot represents one student.<br><br>What is the <b>" + (what === "total" ? "total number of students" : what) + "</b>?",
+    t:{h:["Number of pets","Students"], r:rows},
+    o:q.o, a:q.a,
+    e:"A dot plot stacks one dot for each result, so a value with 4 dots occurred 4 times and must be counted 4 times over. To find this answer, " + defs[what] + ". The frequent mistake is to treat the five values as five results and average those instead, which ignores how many students sit behind each one.",
+    sig:"dp:"+vals[0]+freq.join()+what
+  };
+}
+
+/* Q25, AU 24%: sequence built by adding a fraction, terms shown simplified */
+function gFracSequence(){
+  const d = pick([6,8,10,12]);
+  const inc = pick([1,2]);
+  if(d === 6 && inc === 2) return null;
+  const terms = [];
+  for(let k=1;k<=4;k++) terms.push(frac(k*inc, d));
+  const nextN = 5*inc;
+  if(nextN >= d) return null;
+  const ans = frac(nextN, d);
+  const q = mc(ans, [frac(nextN+inc, d), frac(4*inc, d), frac(nextN, d+inc), frac(nextN-inc, d)]);
+  if(!q) return null;
+  return {
+    s:"Algebra and patterns",
+    q:"Look at this sequence:<br><br>" + terms.join(", ") + ", ...<br><br>What is the next term?",
+    o:q.o, a:q.a,
+    e:"The terms are written in their simplest form, which hides the pattern. Rewrite them all over the same denominator: " + [1,2,3,4].map(k => (k*inc) + "/" + d).join(", ") + ". Now the rule is obvious, since each term adds " + frac(inc,d) + ". The next term is " + (5*inc) + "/" + d + ", which simplifies to " + ans + ". Putting fractions over a common denominator before looking for a pattern is the move that unlocks these.",
+    sig:"fs:"+d+inc
+  };
+}
+
+/* Q38, AU 37%: multiples in a range */
+function gMultiplesProblem(){
+  const m = pick([3,4,6,7,8,9]);
+  const hi = ri(6,20)*10;
+  const lo = ri(1,4)*10;
+  if(lo >= hi) return null;
+  const count = Math.floor(hi/m) - Math.floor((lo-1)/m);
+  if(count < 3) return null;
+  const first = Math.ceil(lo/m)*m;
+  const last = Math.floor(hi/m)*m;
+  const q = mc(String(count), [String(count+1), String(count-1), String(Math.floor(hi/m)), String(Math.round((hi-lo)/m))]);
+  if(!q) return null;
+  return {
+    s:"Algebra and patterns",
+    q:"Lockers are numbered from " + lo + " to " + hi + ".<br><br>How many of the locker numbers are multiples of " + m + "?",
+    o:q.o, a:q.a,
+    e:"Find the first and last multiples inside the range rather than listing everything. The first is " + first + " and the last is " + last + ". Counting the steps between them gives (" + last + " &minus; " + first + ") &divide; " + m + " = " + ((last-first)/m) + " steps, and the number of multiples is one more than the number of steps, which is " + count + ". Forgetting to add that one is the classic off-by-one error.",
+    sig:"mp:"+m+lo+hi
+  };
+}
+
+/* Q39, AU 11%: reasoning about odd, even and divisibility */
+const TRUE_STATEMENTS = [
+  "The sum of two odd numbers is always even.",
+  "The product of two odd numbers is always odd.",
+  "The sum of an odd number and an even number is always odd.",
+  "The product of two even numbers is always divisible by 4.",
+  "The sum of three odd numbers is always odd.",
+  "Any number ending in 0 is divisible by both 2 and 5."
+];
+const FALSE_STATEMENTS = [
+  "Every even number is divisible by 4.",
+  "The sum of two even numbers is always odd.",
+  "An odd number multiplied by an even number is always odd.",
+  "Every multiple of 4 is also a multiple of 8.",
+  "A number divisible by 2 and by 3 must be divisible by 12.",
+  "The sum of three odd numbers is always even.",
+  "Every odd number is prime."
+];
+
+function gOddEvenDiv(){
+  const t = pick(TRUE_STATEMENTS);
+  const q = mc(t, FALSE_STATEMENTS);
+  if(!q) return null;
+  return {
+    s:"Number and arithmetic",
+    q:"Which of these statements is <b>always</b> true?",
+    o:q.o, a:q.a,
+    e:"Test each statement with a couple of examples, and remember that one counterexample is enough to disprove a claim beginning with the word every or always. " + t + " That holds for every pair you try, whereas each of the other statements fails on at least one example, such as 6 being even but not divisible by 4, or 12 being a multiple of 4 but not of 8.",
+    sig:"oe:"+t
+  };
+}
+
+/* Q33 and Q5, AU 46% and 69%: nets and properties of solids */
+const NETS = [
+  {n:"cube", parts:"6 identical squares"},
+  {n:"square pyramid", parts:"1 square and 4 triangles"},
+  {n:"triangular prism", parts:"2 triangles and 3 rectangles"},
+  {n:"triangular pyramid", parts:"4 triangles"},
+  {n:"rectangular prism", parts:"6 rectangles that are not all the same size"},
+  {n:"pentagonal prism", parts:"2 pentagons and 5 rectangles"},
+  {n:"hexagonal prism", parts:"2 hexagons and 6 rectangles"}
+];
+
+function gNetShapes(){
+  const s = pick(NETS);
+  if(Math.random() < 0.5){
+    const q = mc(s.parts, NETS.map(x => x.parts));
+    if(!q) return null;
+    return {
+      s:"Space and geometry",
+      q:"Which set of flat shapes folds up to make " + art(s.n) + " " + s.n + "?",
+      o:q.o, a:q.a,
+      e:"A net needs exactly one flat shape for each face of the solid, so work out what the faces are before looking at the options. " + art(s.n).charAt(0).toUpperCase() + art(s.n).slice(1) + " " + s.n + " is made from " + s.parts + ". A prism always has two identical ends joined by rectangles, while a pyramid has one base and triangles meeting at a point.",
+      sig:"ns1:"+s.n
+    };
+  }
+  const q = mc(s.n, NETS.map(x => x.n));
+  if(!q) return null;
+  return {
+    s:"Space and geometry",
+    q:"A net is made of " + s.parts + ".<br><br>Which solid does it fold up to make?",
+    o:q.o, a:q.a,
+    e:"Match the flat shapes to the faces of each solid. " + s.parts.charAt(0).toUpperCase() + s.parts.slice(1) + " folds into " + art(s.n) + " " + s.n + ". Counting how many of each shape appears is what separates the options, since a prism needs two matching end faces while a pyramid needs only one base.",
+    sig:"ns2:"+s.n
+  };
+}
+
+/* Generators marked PRIORITY appear twice, which doubles how often they are
+   drawn. They target the question types missed in the 2026 paper. */
 const GENS = {
-  "Number and arithmetic":[gOrderOps,gFracAdd,gFracOf,gPercentOf,gPercentReverse,gPercentChange,gDecimalOp,gCompareNumbers,gRatioShare,gHCFLCM,gPrimes,gNegatives,gRemainderWord],
-  "Algebra and patterns":[gLinearPattern,gQuadPattern,gSolveEquation,gFunctionMachine,gMatchstick,gSubstitution,gBalance],
-  "Measures and units":[gRectDims,gCompositeArea,gTriangleArea,gVolumePrism,gCubesFit,gUnitConvert,gCapacityDivide,gElapsedTime,gTimetable,gTimeZone,gSpeed,gScaleMap],
-  "Space and geometry":[gAngles,gSolidProperties,gSymmetry,gCoordinates,gClockAngle,gPolygonAngle],
-  "Chance and data":[gMeanMissing,gMedianModeRange,gProbability,gDataTable,gMeanCompute]
+  "Number and arithmetic":[gOrderOps,gFracAdd,gFracOf,gPercentOf,gPercentReverse,gPercentChange,gDecimalOp,gCompareNumbers,gRatioShare,gHCFLCM,gPrimes,gNegatives,gRemainderWord,
+    gOddEvenDiv,gOddEvenDiv],
+  "Algebra and patterns":[gLinearPattern,gQuadPattern,gSolveEquation,gFunctionMachine,gMatchstick,gSubstitution,gBalance,
+    gFracSequence,gFracSequence,gMultiplesProblem,gMultiplesProblem],
+  "Measures and units":[gRectDims,gCompositeArea,gTriangleArea,gVolumePrism,gCubesFit,gUnitConvert,gCapacityDivide,gElapsedTime,gTimetable,gTimeZone,gSpeed,gScaleMap,
+    gTimeConvert,gTimeConvert,gTimeInterval,gTimeInterval,gScaleReading,gScaleReading,gGridArea,gGridArea,gCompositeVolume,gCompositeVolume],
+  "Space and geometry":[gAngles,gSolidProperties,gSolidProperties,gSymmetry,gCoordinates,gClockAngle,gPolygonAngle,
+    gNetShapes,gNetShapes],
+  "Chance and data":[gMeanMissing,gMedianModeRange,gProbability,gDataTable,gMeanCompute,
+    gCombinations,gCombinations,gDotPlot,gDotPlot]
 };
 
+/* Weighted toward Measures and Units, which scored 4/10 in the 2026 paper. */
 const QUOTA = [
-  ["Number and arithmetic",12],
+  ["Number and arithmetic",9],
   ["Algebra and patterns",7],
-  ["Measures and units",9],
+  ["Measures and units",12],
   ["Space and geometry",6],
   ["Chance and data",6]
 ];

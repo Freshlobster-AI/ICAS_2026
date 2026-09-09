@@ -1570,18 +1570,242 @@ const RESERVE = [
 /* ---------- paper assembly ---------- */
 RESERVE.forEach((q,i) => { q.sig = "r" + i; });
 
+/* ============================================================
+   TARGETED SCIENCE GENERATORS
+   Built against Lachlan's 2026 paper, one per missed question type.
+   ============================================================ */
+
+/* Q40, AU 14%: which switches to open in an electric circuit */
+function gSwitches(){
+  const n = ri(3,4);
+  const names = ["S1","S2","S3","S4"].slice(0,n);
+  const globes = ["G1","G2","G3","G4"].slice(0,n);
+  const target = ri(0,n-1);
+  const others = names.filter((_,i) => i !== target);
+  if(Math.random() < 0.5){
+    const ans = others.join(" and ");
+    const q = mc(ans, [
+      names[target],
+      names.join(", "),
+      others.slice(0,1).join(""),
+      names.filter((_,i)=>i!==((target+1)%n)).join(" and ")
+    ]);
+    if(!q) return null;
+    return {
+      s:"Forces and energy",
+      q:"A battery is connected to " + n + " globes, " + globes.join(", ") + ". Each globe sits on its own separate branch with its own switch, " + names.join(", ") + ".<br><br>Which switches must be <b>open</b> so that only " + globes[target] + " lights up?",
+      o:q.o, a:q.a,
+      e:"Each branch of a parallel circuit is its own complete path, so a switch controls only the globe on its own branch. Opening a switch breaks that branch and its globe goes out, while the others carry on. To leave only " + globes[target] + " lit, every other branch must be broken, so " + ans + " are opened and " + names[target] + " stays closed.",
+      sig:"sw1:"+n+target
+    };
+  }
+  const q = mc("All " + n + " globes go out.", [
+    "Only one globe goes out.",
+    "The globes become dimmer but stay lit.",
+    "Nothing changes.",
+    "Only the globes after the switch go out."
+  ]);
+  if(!q) return null;
+  return {
+    s:"Forces and energy",
+    q:"A battery is connected to " + n + " globes joined one after another in a single loop, with one switch in the loop.<br><br>What happens when the switch is opened?",
+    o:q.o, a:q.a,
+    e:"This is a series circuit, so there is only one path and the current has to pass through every globe in turn. Opening the switch anywhere in that loop breaks the single path, the current stops everywhere at once, and all " + n + " globes go out together. Position in the loop makes no difference.",
+    sig:"sw2:"+n
+  };
+}
+
+/* Q39, AU 12%: species richness against species abundance */
+function gQuadrat(){
+  const sp = sample(["daisies","clover","ryegrass","dandelions","moss","plantain","thistles"], 4);
+  const labels = ["A","B","C","D"];
+  const rows = [];
+  const rich = [], abund = [];
+  for(let i=0;i<4;i++){
+    const counts = sp.map(() => Math.random() < 0.35 ? 0 : ri(1,14));
+    const r = counts.filter(c => c > 0).length;
+    if(r === 0) return null;
+    rich.push(r);
+    abund.push(counts.reduce((a,b)=>a+b,0));
+    rows.push([labels[i]].concat(counts.map(String)));
+  }
+  const maxR = Math.max.apply(null, rich), maxA = Math.max.apply(null, abund);
+  if(rich.filter(x=>x===maxR).length !== 1) return null;
+  if(abund.filter(x=>x===maxA).length !== 1) return null;
+  const ri_ = rich.indexOf(maxR), ai = abund.indexOf(maxA);
+  if(ri_ === ai) return null;   // the two answers must differ, or the question tests nothing
+  const wantRich = Math.random() < 0.5;
+  const ans = labels[wantRich ? ri_ : ai];
+  const q = mc(ans, labels);
+  if(!q) return null;
+  return {
+    s:"Living things",
+    q:"Four quadrats were placed in a field and the plants inside each one were counted.<br><br>Which quadrat has the greatest species <b>" + (wantRich ? "richness" : "abundance") + "</b>?",
+    t:{h:["Quadrat"].concat(sp), r:rows},
+    o:q.o, a:q.a,
+    e:"These two words are easy to confuse and they measure different things. Richness is how many <i>different</i> species are present, counting each species once no matter how many individuals there are. Abundance is the <i>total number of individuals</i> across all species. Here the richness counts are " + rich.join(", ") + " and the abundance totals are " + abund.join(", ") + ", so quadrat " + labels[ri_] + " is richest while quadrat " + labels[ai] + " has the greatest abundance. The answer here is " + ans + ".",
+    sig:"qd:"+rows.map(r=>r.join("")).join()+wantRich
+  };
+}
+
+/* Q36, AU 51%: reading tree rings */
+function gTreeRings(){
+  const n = 6;
+  const widths = [];
+  for(let i=0;i<n;i++) widths.push(ri(2,9));
+  const mn = Math.min.apply(null, widths), mx = Math.max.apply(null, widths);
+  if(widths.filter(w=>w===mn).length !== 1) return null;
+  if(widths.filter(w=>w===mx).length !== 1) return null;
+  const startYear = ri(2010,2018);
+  const rows = widths.map((w,i) => [String(startYear+i), w + " mm"]);
+  const mode = pick(["drought","best","age"]);
+  let ans, question, why;
+  if(mode === "drought"){
+    ans = String(startYear + widths.indexOf(mn));
+    question = "In which year did the tree most likely experience a drought?";
+    why = "A tree adds one ring each year, and the width of a ring shows how much it grew. A narrow ring means poor growing conditions, such as a drought. The narrowest ring here is " + mn + " mm, in " + ans + ".";
+  } else if(mode === "best"){
+    ans = String(startYear + widths.indexOf(mx));
+    question = "In which year did the tree have the best growing conditions?";
+    why = "Each ring is one year of growth, and a wide ring means the tree grew a lot, which points to good conditions such as plenty of rain. The widest ring here is " + mx + " mm, in " + ans + ".";
+  } else {
+    ans = String(n) + " years";
+    question = "How old is the tree, based on the rings shown?";
+    why = "A tree produces exactly one ring for each year of its life, so counting the rings gives the age directly. There are " + n + " rings here, so the tree is " + n + " years old. The width of the rings tells you about conditions, not about age.";
+  }
+  // year questions get year options; the age question gets age options
+  const pool = mode === "age"
+    ? [n + " years", (n+1) + " years", (n-1) + " years", (n+2) + " years", (n-2) + " years"]
+    : rows.map(r => r[0]);
+  const q = mc(ans, pool);
+  if(!q) return null;
+  return {
+    s:"Living things",
+    q:"The table shows the width of each growth ring in a tree trunk.<br><br>" + question,
+    t:{h:["Year","Ring width"], r:rows},
+    o:q.o, a:q.a, e:why,
+    sig:"tr:"+widths.join()+mode
+  };
+}
+
+/* Q38, AU 31%: locating an earthquake epicentre */
+function gEpicentre(){
+  const st = sample(["Alton","Berry","Carlow","Dunmore","Eastvale"], 4);
+  const d = shuf([ri(20,60), ri(70,120), ri(130,180), ri(190,250)]);
+  const rows = st.map((s,i) => [s, d[i] + " km"]);
+  const mode = pick(["first","stations","strongest"]);
+  let ans, question, why;
+  const nearest = st[d.indexOf(Math.min.apply(null, d))];
+  if(mode === "first"){
+    ans = nearest;
+    question = "At which station would the earthquake waves arrive <b>first</b>?";
+    why = "Seismic waves spread outwards from the epicentre at a steady speed, so the shorter the distance, the sooner they arrive. " + nearest + " is closest at " + Math.min.apply(null,d) + " km, so it records the earthquake first.";
+  } else if(mode === "strongest"){
+    ans = nearest;
+    question = "At which station would the shaking most likely be <b>strongest</b>?";
+    why = "Seismic waves lose energy as they travel outwards, so shaking is generally strongest nearest the epicentre. " + nearest + " is the closest at " + Math.min.apply(null,d) + " km.";
+  } else {
+    ans = "Three";
+    question = "What is the smallest number of recording stations needed to pinpoint the epicentre on a map?";
+    why = "One station only tells you the distance, which places the epicentre somewhere on a circle around that station. Two circles cross at two possible points, so there is still a choice. A third circle passes through only one of those points, fixing the epicentre exactly. This method is called triangulation.";
+  }
+  // station questions get station options; the triangulation question gets counts
+  const pool = mode === "stations" ? ["One","Two","Three","Four","Five"] : st;
+  const q = mc(ans, pool);
+  if(!q) return null;
+  return {
+    s:"Earth and space",
+    q:"An earthquake was recorded at four stations. The table shows how far each station is from the epicentre.<br><br>" + question,
+    t:{h:["Station","Distance from epicentre"], r:rows},
+    o:q.o, a:q.a, e:why,
+    sig:"ep:"+st.join()+d.join()+mode
+  };
+}
+
+/* Q34, AU 32%: changing the independent variable to increase the effect */
+const DV_SCENARIOS = [
+  {iv:"the height of the ramp", dv:"how far the toy car rolls", ctx:"A student rolls a toy car down a ramp and measures how far it travels across the floor.",
+   more:"raise the ramp higher", ctrl:["use a heavier car","change to a rougher floor surface","use a longer ramp of the same height"],
+   why:"a higher ramp gives the car more stored energy at the top, so it is moving faster at the bottom and travels further"},
+  {iv:"the number of coils of wire", dv:"how many paperclips the electromagnet lifts", ctx:"A student builds an electromagnet by winding wire around a nail and counts how many paperclips it can lift.",
+   more:"wind more coils of wire around the nail", ctrl:["use a longer nail","use thicker paperclips","move the battery further away"],
+   why:"each extra coil adds to the magnetic field around the nail, so the magnet becomes stronger and holds more paperclips"},
+  {iv:"the mass hanging from the spring", dv:"how far the spring stretches", ctx:"A student hangs masses from a spring and measures how far it stretches.",
+   more:"hang a greater mass from the spring", ctrl:["use a wider spring","hang the mass more slowly","measure in millimetres instead of centimetres"],
+   why:"a greater mass pulls down with more force, and a spring stretches further as the force on it increases"},
+  {iv:"the concentration of the salt solution", dv:"how long the water takes to freeze", ctx:"A student dissolves salt in water and measures how long the water takes to freeze.",
+   more:"dissolve more salt in the water", ctrl:["use a larger container","stir the water more often","use colder tap water at the start"],
+   why:"dissolved salt interferes with water particles locking into ice, and the more salt there is, the longer freezing takes"},
+  {iv:"the surface area of the parachute", dv:"how long the parachute takes to fall", ctx:"A student drops parachutes of different sizes and times how long each takes to reach the ground.",
+   more:"make the parachute canopy larger", ctrl:["use lighter string","drop it from a lower height","fold the canopy before dropping it"],
+   why:"a larger canopy pushes against more air as it falls, which increases air resistance and slows the descent"}
+];
+
+function gDependentVar(){
+  const sc = pick(DV_SCENARIOS);
+  const q = mc("" + sc.more.charAt(0).toUpperCase() + sc.more.slice(1) + ".",
+    sc.ctrl.map(x => x.charAt(0).toUpperCase() + x.slice(1) + "."));
+  if(!q) return null;
+  return {
+    s:"Working scientifically",
+    q: sc.ctx + "<br><br>Which change would produce the <b>greatest effect</b> on " + sc.dv + "?",
+    o:q.o, a:q.a,
+    e:"Only one variable in an investigation is the one being deliberately changed, and here that is " + sc.iv + ". To increase the effect on the result you push that variable further, so the answer is to " + sc.more + ", because " + sc.why + ". Every other option alters something that was supposed to be held constant, which would spoil the fair test rather than strengthen the effect.",
+    sig:"dv:"+sc.iv
+  };
+}
+
+/* Q25, AU 15%: drawing a conclusion that the observations actually support */
+const CONCLUDE = [
+  {ctx:"A student left four cut apple slices out for one hour. The slice dipped in lemon juice went brown far more slowly than the other three, which were untreated.",
+   ok:"Lemon juice slowed the browning of these apple slices.",
+   bad:["Lemon juice stops all fruit from going brown.","Apple slices never go brown if they are treated.","Lemon juice makes apple slices taste better."]},
+  {ctx:"Seeds were planted in three pots. The pot on the sunny windowsill grew the tallest seedlings, the pot in the shade grew shorter ones, and the pot in the dark cupboard grew very pale, spindly ones.",
+   ok:"In this investigation, seedlings grew taller and greener with more light.",
+   bad:["All plants need direct sunlight to survive.","Light is the only thing that affects plant growth.","Plants grown in the dark always die within a week."]},
+  {ctx:"Two identical cups of hot water were left on a bench. The cup with a lid was still 8 degrees warmer than the uncovered cup after twenty minutes.",
+   ok:"The lid slowed the rate at which the water cooled.",
+   bad:["Lids keep water hot forever.","The lid added heat to the water.","Uncovered water cannot cool down at all."]},
+  {ctx:"A student tested three brands of battery in the same torch. Brand A lasted 9 hours, brand B lasted 7 hours and brand C lasted 4 hours.",
+   ok:"In this torch, brand A lasted longer than brands B and C.",
+   bad:["Brand A is the best battery for every device.","Expensive batteries always last longer.","Brand C batteries are faulty."]},
+  {ctx:"Ice cubes were placed in four cups of water at different temperatures. The ice melted fastest in the warmest water and slowest in the coldest water.",
+   ok:"Ice melted more quickly as the water temperature increased.",
+   bad:["Ice cannot melt in cold water.","Warm water destroys ice.","All solids melt faster when warmed."]}
+];
+
+function gConcludeObs(){
+  const sc = pick(CONCLUDE);
+  const q = mc(sc.ok, sc.bad);
+  if(!q) return null;
+  return {
+    s:"Working scientifically",
+    q: sc.ctx + "<br><br>Which conclusion is best supported by these observations?",
+    o:q.o, a:q.a,
+    e:"A conclusion may only say what the results actually show, and no more. The correct answer stays inside what was tested and describes what was seen. The others stretch beyond the evidence, using words such as all, always, never or every, or they claim something that was never measured at all. Watch for those words, because a single sweeping word is usually what makes an otherwise sensible statement wrong.",
+    sig:"co:"+sc.ok
+  };
+}
+
+/* Generators marked PRIORITY appear twice, which doubles how often they are
+   drawn. They target the question types missed in the 2026 paper. */
 const GENS = {
-  "Working scientifically":[gFairTest,gAnomaly,gInterp,gExtrap,gInverse,gOptimum,gVariable],
+  "Working scientifically":[gFairTest,gAnomaly,gInterp,gExtrap,gInverse,gOptimum,gVariable,
+    gConcludeObs,gConcludeObs,gDependentVar,gDependentVar],
   "Matter":[gSolubility,gState,gChangeType,gSeparation],
-  "Forces and energy":[gDensity,gCircuit,gEnergy,gMaterials,gForces],
-  "Earth and space":[gMoonPhase,gRockLayers,gPlanetData],
-  "Living things":[gFoodWeb,gLifeCycle,gClassification]
+  "Forces and energy":[gDensity,gCircuit,gEnergy,gMaterials,gForces,
+    gSwitches,gSwitches],
+  "Earth and space":[gMoonPhase,gRockLayers,gPlanetData,
+    gEpicentre,gEpicentre],
+  "Living things":[gFoodWeb,gLifeCycle,gClassification,
+    gQuadrat,gQuadrat,gTreeRings,gTreeRings]
 };
 
+/* Slight shift toward the strands holding the 2026 misses. */
 const QUOTA = [
   ["Working scientifically",12],
-  ["Matter",7],
-  ["Forces and energy",7],
+  ["Matter",6],
+  ["Forces and energy",8],
   ["Earth and space",7],
   ["Living things",7]
 ];
